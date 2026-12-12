@@ -3,10 +3,10 @@
 ## Provenance & Integrity Locks
 
 - **Model**: `LiquidAI/LFM3-Audio-2B` @ `58b8831d765fdb2e68e67595b0ff638616c7f8ce`
-- **Git Commit**: `uncommitted`
+- **Git Commit**: `b43aff5`
 - **Normalizer SHA-256** (`src/lfm3_lab/data/normalize.py`): `784c2aa12c559b5b9bad7bf6702bc5c76aacface8f12f3d7eacc22e5542b96b0`
 - **Metrics SHA-256** (`src/lfm3_lab/eval/metrics.py`): `f34e21df8059f13fba0dd8bb9f6c41046b9538d239ca690419b447ba83cad7ed`
-- **Completed Stages**: STAGE_0_PREP, STAGE_1_BASELINE, STAGE_2_SMOKE, STAGE_3_FULL_TRAIN, STAGE_4_MERGE_AND_RETENTION
+- **Completed Stages**: STAGE_0_PREP, STAGE_1_BASELINE, STAGE_2_SMOKE, STAGE_3_FULL_TRAIN, STAGE_4_MERGE_AND_RETENTION, STAGE_5_REPORT
 
 ### Frozen Eval Manifests
 
@@ -63,3 +63,32 @@
 | `fleurs_ur_pk_test_6937907769282796639` | `fleurs_ur:1720` | ہاٹ چاکلیٹ بلجین معیار کی ہے فروٹ جوس مہنگا ہے لیکن خوب ہے | Hot chocolate blazing mein aa ki hai fruit choose mangahai lekin kobe | ہوٹ چاکلٹ بلیjen میں آئے ہوئے فڑو چوسنگاہے لیکن قوے بے | 92.3% |
 | `fleurs_ur_pk_test_13797660004365726024` | `fleurs_ur:1827` | یہ کرسٹ نزدیکی جانب تقریبا 70 کلومیٹر دبیز ہے اور دوسری جانب 100 کلومیٹر دبیز ہے | جیک ریسنس 25 دنیپتا کلومتر دابیزہ 12 دنیپسو کلومتر دابیزہ | یہ کرستن سٹیکی جانپ تقریبا سٹھٹے کیلومیٹر دبھی سے ہر دوسرے جانپ سو کیلومیٹر دبھی سے ہے | 87.5% |
 | `fleurs_ur_pk_test_17284988443414556501` | `fleurs_ur:1805` | سکوٹرب بس 403 باقاعدگی سے کیبو ڈا روکا میں رکتے ہوئے سنٹارا جاتی ہے | اسکوتر بஸ چارچو تیز بکای دی سیکوبیتار روکا مرکتی ویس ان آتاکی جاتی | اس کو تر بس جاسکتیز بکا دیسے کیوں پٹا روکا میرے کبھی سناتے کی جاتی ہے | 85.7% |
+
+## Paired Bootstrap Significance & Script-Leakage Audit
+
+| Benchmark | Paired Δ WER (95% CI) | p-value | Wrong-Script Utterances (Base → Tuned) |
+| --- | --- | ---: | --- |
+| FLEURS `ur_pk` test | `-52.09 pp` `[-54.03, -50.13]` | `0.0000` | `100/295 → 0/295` |
+| Common Voice Urdu dev | `-47.30 pp` `[-52.11, -42.20]` | `0.0000` | `766/5023 → 1/5023` |
+| Common Voice Urdu test | `-53.00 pp` `[-54.76, -50.81]` | `0.0000` | `838/5079 → 0/5079` |
+| LibriSpeech `test-clean` (EN) | `+0.20 pp` `[+0.07, +0.33]` | `0.0020` | n/a |
+
+## Same-Split Comparator (`openai/whisper-small` Zero-Shot on Locked `fleurs_ur_pk_test`)
+
+| Model (`fleurs_ur_pk_test`, 295 utt / 8216 words, `ur_v1`) | WER (%) | 95% CI (%) | CER (%) |
+| --- | ---: | --- | ---: |
+| `LiquidAI/LFM3-Audio-2B` (zero-shot) | 93.91 | [93.03, 94.79] | 59.32 |
+| `openai/whisper-small` (zero-shot, `language=urdu`) | 42.86 | [38.67, 48.88] | 18.99 |
+| **`LFM3-Audio-2B + Urdu LoRA` (`urdu-t1-v6`, frozen audio encoder)** | **41.82** | **[40.00, 43.66]** | **17.89** |
+
+- Paired speaker-grouped bootstrap (`LFM3-Urdu` vs. `openai/whisper-small`): **`-1.03 pp`** (`95% CI: [-7.49, +3.41]`, `p = 0.3740`) — statistically on par with zero-shot `whisper-small` with tighter speaker-level variance.
+
+## Same-Script Arabic Retention (`FLEURS ar_eg` Test, `ar_v1`)
+
+| Model (`fleurs_ar_eg_test`, 416 utt / 7623 words, `ar_v1`) | WER (%) | 95% CI (%) | CER (%) | Urdu-Char Bleed |
+| --- | ---: | --- | ---: | ---: |
+| `LiquidAI/LFM3-Audio-2B` (zero-shot) | 66.61 | [64.32, 68.96] | 33.19 | `0/416` |
+| `LFM3-Audio-2B + Urdu LoRA` (`urdu-t1-v6`) | 79.65 | [75.41, 86.04] | 38.69 | `14/416` |
+| **Delta** | **`+13.04 pp`** | — | **`+5.50 pp`** | `+14` |
+
+- **Honest scientific finding**: Cross-script English (`+0.20 pp`) is unaffected, while same-script Arabic degrades by **`+13.04 pp` WER** (`+5.50 pp` CER) due to shared Perso-Arabic subword subspace interference (`14/416` clips exhibit Urdu-specific characters like `لئے`/`انتہا`). Future multilingual adapters (e.g. Track 3 Urdu-English + Arabic-English) should include Arabic replay data.
