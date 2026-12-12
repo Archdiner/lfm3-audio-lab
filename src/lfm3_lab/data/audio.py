@@ -168,7 +168,9 @@ def write_canonical_wav(
     """Atomically write canonical mono 16 kHz float32 WAV."""
     dest_path = Path(dest)
     dest_path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=dest_path.parent, prefix=f".{dest_path.name}.", suffix=".wav")
+    fd, tmp_name = tempfile.mkstemp(
+        dir=dest_path.parent, prefix=f".{dest_path.name}.", suffix=".wav"
+    )
     os.close(fd)
     tmp_path = Path(tmp_name)
     try:

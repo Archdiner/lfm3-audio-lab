@@ -622,9 +622,7 @@ def assert_relative_audio_paths(rows: Sequence[ManifestRow]) -> None:
             bad.append(f"{row.id}: {row.audio_path!r}")
     if bad:
         sample = ", ".join(bad[:5])
-        raise ValueError(
-            f"Manifest contains {len(bad)} non-relative audio_path(s) (e.g. {sample})"
-        )
+        raise ValueError(f"Manifest contains {len(bad)} non-relative audio_path(s) (e.g. {sample})")
 
 
 def _hydrate_tar_subset(
@@ -727,7 +725,9 @@ def materialize_missing_audio_for_manifests(
         if not needed:
             continue
         tar_local = Path(
-            hf_hub_download(cv_repo, f"audio/ur/{split_key}/ur_{split_key}_0.tar", repo_type="dataset")
+            hf_hub_download(
+                cv_repo, f"audio/ur/{split_key}/ur_{split_key}_0.tar", repo_type="dataset"
+            )
         )
         hydrated += _hydrate_tar_subset(tar_local, needed, repo_root=repo_root)
 
