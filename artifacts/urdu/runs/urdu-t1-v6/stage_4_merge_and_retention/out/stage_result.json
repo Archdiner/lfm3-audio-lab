@@ -1,0 +1,33 @@
+{
+  "stage": "STAGE_4_MERGE_AND_RETENTION",
+  "status": "passed",
+  "started_at": "2026-12-12T01:59:10.821455+00:00",
+  "finished_at": "2026-12-12T05:33:29.061641+00:00",
+  "gate_passed": true,
+  "metrics": {
+    "selected_alpha": 1.0,
+    "merge_triggered": false,
+    "english_degradation_pp": 0.20164713873323142,
+    "satisfies_retention_gate": true,
+    "final_fleurs_wer": 0.41820837390457644,
+    "final_en_wer": 0.03145695364238411
+  },
+  "artifacts": {
+    "selected_checkpoint": "/w/artifacts/urdu/stage3_lora_adapter/adapter_weights.pt",
+    "final_fleurs_ur_pk_test_report": "/w/out/final_fleurs_ur_pk_test_report.json",
+    "final_fleurs_ur_pk_test_predictions": "/w/out/final_fleurs_ur_pk_test_predictions.jsonl",
+    "final_fleurs_ur_pk_test_samples_25": "/w/out/final_fleurs_ur_pk_test_samples_25.json",
+    "final_librispeech_test_clean_report": "/w/out/final_librispeech_test_clean_report.json",
+    "final_librispeech_test_clean_predictions": "/w/out/final_librispeech_test_clean_predictions.jsonl",
+    "final_librispeech_test_clean_samples_25": "/w/out/final_librispeech_test_clean_samples_25.json",
+    "final_cv_ur_dev_report": "/w/out/final_cv_ur_dev_report.json",
+    "final_cv_ur_dev_predictions": "/w/out/final_cv_ur_dev_predictions.jsonl",
+    "final_cv_ur_dev_samples_25": "/w/out/final_cv_ur_dev_samples_25.json",
+    "final_cv_ur_test_report": "/w/out/final_cv_ur_test_report.json",
+    "final_cv_ur_test_predictions": "/w/out/final_cv_ur_test_predictions.jsonl",
+    "final_cv_ur_test_samples_25": "/w/out/final_cv_ur_test_samples_25.json",
+    "merge_decision": "/w/out/merge_decision.json",
+    "final_metrics": "/w/out/final_metrics.json"
+  },
+  "diagnosis": "English WER degradation +0.20 pp <= 1.00 pp; retaining full fine-tuned checkpoint."
+}

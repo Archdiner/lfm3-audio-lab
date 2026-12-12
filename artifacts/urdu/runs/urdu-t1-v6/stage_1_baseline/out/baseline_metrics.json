@@ -1,0 +1,70 @@
+{
+  "fleurs_ur_pk_test": {
+    "manifest_sha256": "795eb4f6828ad6ac29d6c73802035d021042017d9306c81d8771ac633c005c70",
+    "normalizer_version": "ur_v1",
+    "utterance_count": 295,
+    "word_count": 8216,
+    "wer": 0.939143135345667,
+    "cer": 0.5932235067951833,
+    "ci_95_low": 0.9303216560386002,
+    "ci_95_high": 0.9479103727235425,
+    "decoding_config": {
+      "prompt": "Perform ASR in Urdu.",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  },
+  "cv_ur_dev": {
+    "manifest_sha256": "73ac2feaa14ba8ef654b71280055bdeff76a5550d0515cdae3974c92cc5b067a",
+    "normalizer_version": "ur_v1",
+    "utterance_count": 5023,
+    "word_count": 45801,
+    "wer": 0.9566166677583459,
+    "cer": 0.5919090222198694,
+    "ci_95_low": 0.9301443401065448,
+    "ci_95_high": 0.9877740225894566,
+    "decoding_config": {
+      "prompt": "Perform ASR in Urdu.",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  },
+  "cv_ur_test": {
+    "manifest_sha256": "6cbe609a679bd81609582f049de4bd002193e35aa01d6c18a62727fcea687db9",
+    "normalizer_version": "ur_v1",
+    "utterance_count": 5079,
+    "word_count": 45237,
+    "wer": 0.9289961756968853,
+    "cer": 0.5231245189775996,
+    "ci_95_low": 0.9211963810210663,
+    "ci_95_high": 0.9389656512730482,
+    "decoding_config": {
+      "prompt": "Perform ASR in Urdu.",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  },
+  "librispeech_test_clean": {
+    "manifest_sha256": "8b5db318368e525551326b7c4b0fad736b8ef756957d650b96ab1f6576ebbc7a",
+    "normalizer_version": "en_v1",
+    "utterance_count": 2528,
+    "word_count": 47112,
+    "wer": 0.029440482255051793,
+    "cer": 0.01202826522763233,
+    "ci_95_low": 0.025675822944463963,
+    "ci_95_high": 0.033465218293744554,
+    "decoding_config": {
+      "prompt": "Perform ASR in English.",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  }
+}

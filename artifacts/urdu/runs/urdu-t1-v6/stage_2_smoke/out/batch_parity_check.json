@@ -1,0 +1,7 @@
+{
+  "batch_size": 8,
+  "checked_clips": 8,
+  "exact_matches": 8,
+  "passed": true,
+  "mismatches": []
+}

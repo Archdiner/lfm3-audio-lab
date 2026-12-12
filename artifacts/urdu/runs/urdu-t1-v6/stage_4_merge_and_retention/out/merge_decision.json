@@ -1,0 +1,10 @@
+{
+  "merge_triggered": false,
+  "selected_alpha": 1.0,
+  "selected_checkpoint": "/w/artifacts/urdu/stage3_lora_adapter/adapter_weights.pt",
+  "selected_target_wer": 0.41820837390457644,
+  "selected_english_wer": 0.03145695364238411,
+  "english_degradation_pp": 0.20164713873323142,
+  "satisfies_retention_gate": true,
+  "reason": "English WER degradation +0.20 pp <= 1.00 pp; retaining full fine-tuned checkpoint."
+}

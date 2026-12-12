@@ -1,0 +1,31 @@
+{
+  "stage": "STAGE_1_BASELINE",
+  "status": "passed",
+  "started_at": "2026-12-11T03:58:46.012788+00:00",
+  "finished_at": "2026-12-11T07:25:10.004019+00:00",
+  "gate_passed": true,
+  "metrics": {
+    "eval_batch_size": 1,
+    "fleurs_ur_pk_wer": 0.939143135345667,
+    "cv_ur_dev_wer": 0.9566166677583459,
+    "cv_ur_test_wer": 0.9289961756968853,
+    "librispeech_en_wer": 0.029440482255051793
+  },
+  "artifacts": {
+    "batch_parity_check": "/w/out/batch_parity_check.json",
+    "baseline_fleurs_ur_pk_test_report": "/w/out/baseline_fleurs_ur_pk_test_report.json",
+    "baseline_fleurs_ur_pk_test_predictions": "/w/out/baseline_fleurs_ur_pk_test_predictions.jsonl",
+    "baseline_fleurs_ur_pk_test_samples_25": "/w/out/baseline_fleurs_ur_pk_test_samples_25.json",
+    "baseline_cv_ur_dev_report": "/w/out/baseline_cv_ur_dev_report.json",
+    "baseline_cv_ur_dev_predictions": "/w/out/baseline_cv_ur_dev_predictions.jsonl",
+    "baseline_cv_ur_dev_samples_25": "/w/out/baseline_cv_ur_dev_samples_25.json",
+    "baseline_cv_ur_test_report": "/w/out/baseline_cv_ur_test_report.json",
+    "baseline_cv_ur_test_predictions": "/w/out/baseline_cv_ur_test_predictions.jsonl",
+    "baseline_cv_ur_test_samples_25": "/w/out/baseline_cv_ur_test_samples_25.json",
+    "baseline_librispeech_test_clean_report": "/w/out/baseline_librispeech_test_clean_report.json",
+    "baseline_librispeech_test_clean_predictions": "/w/out/baseline_librispeech_test_clean_predictions.jsonl",
+    "baseline_librispeech_test_clean_samples_25": "/w/out/baseline_librispeech_test_clean_samples_25.json",
+    "baseline_metrics": "/w/out/baseline_metrics.json"
+  },
+  "diagnosis": null
+}

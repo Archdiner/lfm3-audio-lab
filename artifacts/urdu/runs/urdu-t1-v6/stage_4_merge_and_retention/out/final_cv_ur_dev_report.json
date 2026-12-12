@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "73ac2feaa14ba8ef654b71280055bdeff76a5550d0515cdae3974c92cc5b067a",
+  "normalizer_version": "ur_v1",
+  "utterance_count": 5023,
+  "word_count": 45801,
+  "wer": 0.4835702277242855,
+  "cer": 0.28896899228536915,
+  "ci_95_low": 0.4248717069938529,
+  "ci_95_high": 0.5440125009089433,
+  "decoding_config": {
+    "prompt": "Perform ASR in Urdu.",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "temperature": 0.0,
+    "num_beams": 1
+  }
+}

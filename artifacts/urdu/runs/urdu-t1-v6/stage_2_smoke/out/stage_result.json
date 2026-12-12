@@ -1,0 +1,23 @@
+{
+  "stage": "STAGE_2_SMOKE",
+  "status": "passed",
+  "started_at": "2026-12-11T17:02:31.313956+00:00",
+  "finished_at": "2026-12-11T18:02:10.140817+00:00",
+  "gate_passed": true,
+  "metrics": {
+    "overfit_loss": 0.0031612122984370217,
+    "pilot_loss": 1.271863892674446,
+    "reload_parity_max_diff": 0.0,
+    "baseline_dev_wer": 0.9566166677583459,
+    "pilot_dev_wer": 0.7439138883430493,
+    "peak_vram_gb": 6.372337341308594,
+    "audio_min_per_gpu_min": 13.842287423954566
+  },
+  "artifacts": {
+    "smoke_cv_ur_dev_report": "/w/out/smoke_cv_ur_dev_report.json",
+    "smoke_cv_ur_dev_predictions": "/w/out/smoke_cv_ur_dev_predictions.jsonl",
+    "smoke_cv_ur_dev_samples_25": "/w/out/smoke_cv_ur_dev_samples_25.json",
+    "pilot_checkpoint": "/w/checkpoints/smoke_pilot/checkpoint-000200"
+  },
+  "diagnosis": "Stage 2 passed (overfit_loss=0.0032, parity_diff=0.00e+00, rel_wer_gain=22.23%)."
+}

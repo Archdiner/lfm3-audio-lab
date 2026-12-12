@@ -1,0 +1,112 @@
+[build-system]
+requires = ["hatchling>=1.25,<2.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lfm3-audio-lab"
+version = "0.1.0"
+description = "Research-grade ML repository for specializing LiquidAI/LFM3-Audio-2B across Urdu ASR, Hinglish ASR, and code-switched spoken tool calling."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "datasets>=3.2.0,<5.0.0",
+    "huggingface-hub>=0.28.0,<2.0.0",
+    "jinja2>=3.1.6,<4.0.0",
+    "jiwer>=3.0.4,<5.0.0",
+    "librosa>=0.10.2,<1.0.0",
+    "numpy>=1.26.4,<3.0.0",
+    "peft>=0.14.0,<1.0.0",
+    "pyarrow>=18.0.0,<27.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "soundfile>=0.12.1,<1.0.0",
+    "torch>=2.5.0,<3.0.0",
+    "transformers>=5.20.2,<6.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1.0,<3.0.0",
+    "mypy>=1.14.0,<2.0.0",
+    "pytest>=8.3.0,<10.0.0",
+    "ruff>=0.9.0,<1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lfm3_lab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_data.py" = ["RUF001"]
+"tests/test_pipeline.py" = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+disallow_any_generics = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "datasets",
+    "datasets.*",
+    "huggingface_hub",
+    "huggingface_hub.*",
+    "jiwer",
+    "jiwer.*",
+    "librosa",
+    "librosa.*",
+    "peft",
+    "peft.*",
+    "pyarrow",
+    "pyarrow.*",
+    "soundfile",
+    "soundfile.*",
+    "transformers",
+    "transformers.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.importlinter]
+root_packages = ["lfm3_lab"]
+
+[[tool.importlinter.contracts]]
+name = "Train never imports eval or ops"
+type = "forbidden"
+source_modules = ["lfm3_lab.train"]
+forbidden_modules = ["lfm3_lab.eval", "lfm3_lab.ops"]
+
+[[tool.importlinter.contracts]]
+name = "Data never imports train, eval, or ops"
+type = "forbidden"
+source_modules = ["lfm3_lab.data"]
+forbidden_modules = ["lfm3_lab.train", "lfm3_lab.eval", "lfm3_lab.ops"]
+
+[[tool.importlinter.contracts]]
+name = "Eval never imports train or ops"
+type = "forbidden"
+source_modules = ["lfm3_lab.eval"]
+forbidden_modules = ["lfm3_lab.train", "lfm3_lab.ops"]
+
+[[tool.importlinter.contracts]]
+name = "Schemas is a pure leaf module"
+type = "forbidden"
+source_modules = ["lfm3_lab.schemas"]
+forbidden_modules = [
+    "lfm3_lab.data",
+    "lfm3_lab.train",
+    "lfm3_lab.eval",
+    "lfm3_lab.ops",
+    "lfm3_lab.modeling",
+]

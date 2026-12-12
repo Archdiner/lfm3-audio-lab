@@ -1,0 +1,26 @@
+{
+  "batch_size": 8,
+  "checked_clips": 8,
+  "exact_matches": 5,
+  "passed": false,
+  "mismatches": [
+    {
+      "id": "fleurs_ur_pk_test_10032188829272002643",
+      "duration_s": "12.24",
+      "batch1": "اینکه دور مکافیبت لواس ازا مسلم نیه تاجاسا که بو آجی، اینکه سقونت اسحرو یا حزاد مه جوهادق باصانی پنچو جاسکتای، بنیسپتین مکامات که جو مدرن زمانیمه تامیر کیگه.",
+      "batchN": "اینکه دور مکافیبت لواس ازا مسلم نیه تاجاسا کی واچه اینکه سقونت اسحرو یا حزاث مه جوهادق بسانی پنچو جاسکتاهی بنیسپتین مکامات کی جو مدرن زمانیمه تامیر کیگه"
+    },
+    {
+      "id": "fleurs_ur_pk_test_10095499047464363355",
+      "duration_s": "6.24",
+      "batch1": "Till Pioneer Photographer Kesa che Agwa Shudgan ko Jull Rehak Karte Yagiatat, Jinn me Bachchur Bure Shamilte.",
+      "batchN": "Till Pioneer Photographer Kesa che Agwa Shudgan ko Jull Rehakardiya Gya tha, jinn me Bachchur Bure Shamilte."
+    },
+    {
+      "id": "fleurs_ur_pk_test_10125021012985362908",
+      "duration_s": "12.12",
+      "batch1": "Eskelam becha brome satar se dada astre se te istan chulate hain aur iske saath iske moke talve me data ki ek masi lari thi. Esk mein ye heke iske raste mein hai wala koishay isse bagne hi sakti.",
+      "batchN": "Eskelam becha brome satar se dada astre se te istan chulate hoi eske sat eske moke talve medato ki ek masi lari thi. Eski maine yeheke eske raste me aane wala koishay isse bagne hi sakti."
+    }
+  ]
+}

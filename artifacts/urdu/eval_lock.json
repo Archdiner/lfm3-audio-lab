@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-11T02:11:13.907815+00:00",
+  "normalizer_rel_path": "src/lfm3_lab/data/normalize.py",
+  "normalizer_sha256": "784c2aa12c559b5b9bad7bf6702bc5c76aacface8f12f3d7eacc22e5542b96b0",
+  "metrics_rel_path": "src/lfm3_lab/eval/metrics.py",
+  "metrics_sha256": "f34e21df8059f13fba0dd8bb9f6c41046b9538d239ca690419b447ba83cad7ed",
+  "manifest_sha256s": {
+    "artifacts/urdu/manifests/cv_ur_dev.jsonl": "73ac2feaa14ba8ef654b71280055bdeff76a5550d0515cdae3974c92cc5b067a",
+    "artifacts/urdu/manifests/cv_ur_test.jsonl": "6cbe609a679bd81609582f049de4bd002193e35aa01d6c18a62727fcea687db9",
+    "artifacts/urdu/manifests/fleurs_ur_pk_test.jsonl": "795eb4f6828ad6ac29d6c73802035d021042017d9306c81d8771ac633c005c70",
+    "artifacts/urdu/manifests/librispeech_test_clean.jsonl": "8b5db318368e525551326b7c4b0fad736b8ef756957d650b96ab1f6576ebbc7a"
+  }
+}

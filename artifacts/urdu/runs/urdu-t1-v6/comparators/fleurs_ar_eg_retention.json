@@ -1,0 +1,34 @@
+{
+  "benchmark": "fleurs_ar_eg_test",
+  "decoding_config": {
+    "prompt": "Perform ASR in Arabic.",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "temperature": 0.0,
+    "num_beams": 1
+  },
+  "baseline": {
+    "normalizer_version": "ar_v1",
+    "utterance_count": 416,
+    "word_count": 7623,
+    "wer": 0.6661419388692116,
+    "cer": 0.3319009851203401,
+    "raw_wer": 0.7111373475009839,
+    "raw_cer": 0.3615229929507436,
+    "ci_95_low": 0.6432307538482573,
+    "ci_95_high": 0.6895536397420977
+  },
+  "tuned": {
+    "normalizer_version": "ar_v1",
+    "utterance_count": 416,
+    "word_count": 7623,
+    "wer": 0.7965367965367965,
+    "cer": 0.3868711572306919,
+    "raw_wer": 0.8382526564344747,
+    "raw_cer": 0.4142266811040152,
+    "ci_95_low": 0.7540647946054091,
+    "ci_95_high": 0.8604158606135216
+  },
+  "wer_delta_pp": 13.039485766758496,
+  "cer_delta_pp": 5.4970172110351765
+}

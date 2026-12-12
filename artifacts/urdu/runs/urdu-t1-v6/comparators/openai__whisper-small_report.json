@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "795eb4f6828ad6ac29d6c73802035d021042017d9306c81d8771ac633c005c70",
+  "normalizer_version": "ur_v1",
+  "utterance_count": 295,
+  "word_count": 8216,
+  "wer": 0.42855404089581306,
+  "cer": 0.18994473072918058,
+  "ci_95_low": 0.38668823093214144,
+  "ci_95_high": 0.48882768747905886,
+  "decoding_config": {
+    "prompt": "openai/whisper-small (language=urdu, task=transcribe)",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "temperature": 0.0,
+    "num_beams": 1
+  }
+}

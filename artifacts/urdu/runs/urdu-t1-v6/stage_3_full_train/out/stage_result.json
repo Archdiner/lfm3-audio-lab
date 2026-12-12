@@ -1,0 +1,24 @@
+{
+  "stage": "STAGE_3_FULL_TRAIN",
+  "status": "passed",
+  "started_at": "2026-12-11T18:07:30.906771+00:00",
+  "finished_at": "2026-12-11T19:42:45.539407+00:00",
+  "gate_passed": true,
+  "metrics": {
+    "global_step": 914,
+    "final_loss": 0.6989306323230267,
+    "baseline_fleurs_wer": 0.939143135345667,
+    "tuned_fleurs_wer": 0.41820837390457644,
+    "relative_wer_gain": 0.5546915500259202,
+    "peak_vram_gb": 6.453811168670654,
+    "audio_min_per_gpu_min": 14.367701301401112
+  },
+  "artifacts": {
+    "stage3_fleurs_ur_pk_report": "/w/out/stage3_fleurs_ur_pk_report.json",
+    "stage3_fleurs_ur_pk_predictions": "/w/out/stage3_fleurs_ur_pk_predictions.jsonl",
+    "stage3_fleurs_ur_pk_samples_25": "/w/out/stage3_fleurs_ur_pk_samples_25.json",
+    "full_train_checkpoint": "/w/checkpoints/stage3/checkpoint-000914",
+    "stage3_lora_adapter": "/w/out/stage3_lora_adapter"
+  },
+  "diagnosis": "Stage 3 achieved 55.47% relative WER gain (>= 15.0% gate)."
+}

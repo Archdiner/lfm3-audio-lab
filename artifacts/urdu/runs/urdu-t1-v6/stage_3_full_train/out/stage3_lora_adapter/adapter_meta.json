@@ -1,0 +1,9 @@
+{
+  "step": 914,
+  "loss": 0.6989306323230267,
+  "tensor_count": 524,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "model_id": "LiquidAI/LFM3-Audio-2B",
+  "model_revision": "58b8831d765fdb2e68e67595b0ff638616c7f8ce"
+}
