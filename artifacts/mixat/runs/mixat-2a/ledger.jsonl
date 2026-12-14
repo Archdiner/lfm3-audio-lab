@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-12T20:45:44.024083+00:00", "box_name": "mixat-2a-sanity50", "stage": "MIXAT_SANITY_50", "attempt": 1, "cost_usd": 0.028949, "outcome": "ok", "stderr_tail": ""}
+{"timestamp": "2026-12-12T22:26:12.404012+00:00", "box_name": "mixat-2a-base", "stage": "MIXAT_BASELINE_FULL", "attempt": 1, "cost_usd": 0.25163, "outcome": "ok", "stderr_tail": ""}
+{"timestamp": "2026-12-12T23:32:46.877268+00:00", "box_name": "mixat-2a-arm-a", "stage": "MIXAT_ARM_A_FROZEN_PROJ", "attempt": 1, "cost_usd": 0.669559, "outcome": "ok", "stderr_tail": ""}
+{"timestamp": "2026-12-12T23:52:50.846996+00:00", "box_name": "mixat-2a-arm-b", "stage": "MIXAT_ARM_B_UNFROZEN_PROJ", "attempt": 1, "cost_usd": 0.762021, "outcome": "ok", "stderr_tail": ""}
+{"timestamp": "2026-12-13T00:23:05.666740+00:00", "box_name": "mixat-2a-ret-a", "stage": "MIXAT_RETENTION_ARM_A", "attempt": 1, "cost_usd": 0.084162, "outcome": "ok", "stderr_tail": ""}
+{"timestamp": "2026-12-13T00:42:15.343580+00:00", "box_name": "mixat-2a-ret-b", "stage": "MIXAT_RETENTION_ARM_B", "attempt": 1, "cost_usd": 0.142824, "outcome": "ok", "stderr_tail": ""}

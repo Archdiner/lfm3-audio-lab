@@ -25,6 +25,7 @@ DROPPED_AUDIO_OUTPUT_KEYS: frozenset[str] = frozenset(
 TASK_PROMPTS: Mapping[TaskType, str] = {
     "urdu_asr": "Perform ASR in Urdu.",
     "hinglish_asr": "Perform ASR in Hinglish.",
+    "ar_en_cs_asr": "Perform ASR.",
     "tool_calling": (
         "Respond with a native XML tool call matching the provided schema, or <no_action/>."
     ),

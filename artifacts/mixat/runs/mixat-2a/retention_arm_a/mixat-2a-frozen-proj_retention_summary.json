@@ -1,0 +1,46 @@
+{
+  "arm_name": "mixat-2a-frozen-proj",
+  "unfreeze_projector": false,
+  "loaded_tensor_count": 284,
+  "fleurs_ar_eg": {
+    "normalizer_version": "ar_v1",
+    "utterance_count": 416,
+    "word_count": 7623,
+    "wer": 0.7746294109930474,
+    "cer": 0.33489520239537385,
+    "raw_wer": 0.9100091827364555,
+    "raw_cer": 0.3923717764568095,
+    "ci_95_low": 0.7520628068780406,
+    "ci_95_high": 0.7960886849924279
+  },
+  "librispeech_canary": {
+    "canary_n": 500,
+    "report": {
+      "manifest_sha256": "8b5db318368e525551326b7c4b0fad736b8ef756957d650b96ab1f6576ebbc7a",
+      "normalizer_version": "en_v1",
+      "utterance_count": 500,
+      "word_count": 9915,
+      "wer": 0.026626323751891074,
+      "cer": 0.00831067074910142,
+      "ci_95_low": 0.021340087382904126,
+      "ci_95_high": 0.0331028102164632,
+      "decoding_config": {
+        "prompt": "Perform ASR in English.",
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": 0.0,
+        "num_beams": 1
+      }
+    },
+    "dual_scores": {
+      "raw_wer": 0.9970751386787695,
+      "raw_cer": 0.8156628568168419,
+      "norm_wer": 0.026626323751891074,
+      "norm_cer": 0.00831067074910142,
+      "utterance_count": 500,
+      "word_count": 9915,
+      "ci_95_low": 0.021340087382904126,
+      "ci_95_high": 0.0331028102164632
+    }
+  }
+}

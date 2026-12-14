@@ -1,0 +1,58 @@
+{
+  "model_id": "CohereLabs/cohere-transcribe-2.0-nano",
+  "language": "auto",
+  "manifest": "artifacts/mixat/manifests/mixat_p2_test.jsonl",
+  "manifest_sha256": "1fe93be501dadd3c6ab4fa734c55e20df1146ed2fb63a7b8bb80c2bb6270b184",
+  "normalizer_version": "ar_en_cs_v1",
+  "report": {
+    "manifest_sha256": "1fe93be501dadd3c6ab4fa734c55e20df1146ed2fb63a7b8bb80c2bb6270b184",
+    "normalizer_version": "ar_en_cs_v1",
+    "utterance_count": 1558,
+    "word_count": 40405,
+    "wer": 0.17272614775399084,
+    "cer": 0.06735854605633733,
+    "ci_95_low": 0.16675884629642315,
+    "ci_95_high": 0.17925058262092322,
+    "decoding_config": {
+      "prompt": "CohereLabs/cohere-transcribe-2.0-nano (language=auto)",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  },
+  "dual_scores": {
+    "raw_wer": 0.32958652144655187,
+    "raw_cer": 0.10907145564549019,
+    "norm_wer": 0.17272614775399084,
+    "norm_cer": 0.06735854605633733,
+    "utterance_count": 1558,
+    "word_count": 40405,
+    "ci_95_low": 0.16675884629642315,
+    "ci_95_high": 0.17925058262092322
+  },
+  "code_switching": {
+    "utterance_count": 1558,
+    "word_count": 40405,
+    "overall_wer": 0.17272614775399084,
+    "overall_cer": 0.06735854605633733,
+    "overall_ci_95_low": 0.16675884629642315,
+    "overall_ci_95_high": 0.17925058262092322,
+    "cs_utterance_count": 801,
+    "cs_word_count": 21792,
+    "cs_wer": 0.19842143906020557,
+    "cs_cer": 0.09054877484118312,
+    "cs_ci_95_low": 0.19028288214348862,
+    "cs_ci_95_high": 0.20697718660002412,
+    "mono_ar_utterance_count": 757,
+    "mono_ar_wer": 0.14264223929511632,
+    "swer": 0.3807782710890572,
+    "switch_point_token_count": 3829,
+    "switch_point_edits": 1458,
+    "script_collapse_rate": 0.45942571785268416,
+    "collapsed_total": 368,
+    "collapsed_to_arabic_only": 365,
+    "collapsed_to_latin_only": 3,
+    "collapsed_to_empty": 0
+  }
+}

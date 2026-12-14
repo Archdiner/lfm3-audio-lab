@@ -1,0 +1,152 @@
+{
+  "stage": "mixat_sanity_50",
+  "timestamp": "2026-12-12T20:44:58.977907+00:00",
+  "eval_lock_normalizer_sha256": "7607c0e02dd8318484cbd1360488c1b301bf7faa99abe0da15bdd12811b51f0a",
+  "eval_lock_metrics_sha256": "a857f941da71471162a662fc227be331157e7595b9fb9e7d32111668c25dfb82",
+  "clips_evaluated": 50,
+  "total_manifest_clips": 1558,
+  "ci_note": "Mixat Part 2 (ThinkWithHessa) is a single female speaker; 95% bootstrap CIs are computed at the utterance level.",
+  "report": {
+    "manifest_sha256": "1fe93be501dadd3c6ab4fa734c55e20df1146ed2fb63a7b8bb80c2bb6270b184",
+    "normalizer_version": "ar_en_cs_v1",
+    "utterance_count": 50,
+    "word_count": 1158,
+    "wer": 0.9058721934369602,
+    "cer": 0.564900426742532,
+    "ci_95_low": 0.8428327015269529,
+    "ci_95_high": 0.9764244120586167,
+    "decoding_config": {
+      "prompt": "Perform ASR.",
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1
+    }
+  },
+  "dual_scores": {
+    "raw_wer": 0.9506493506493506,
+    "raw_cer": 0.6534943917169974,
+    "norm_wer": 0.9058721934369602,
+    "norm_cer": 0.564900426742532,
+    "utterance_count": 50,
+    "word_count": 1158,
+    "ci_95_low": 0.8428327015269529,
+    "ci_95_high": 0.9764244120586167
+  },
+  "code_switching": {
+    "utterance_count": 50,
+    "word_count": 1158,
+    "overall_wer": 0.9058721934369602,
+    "overall_cer": 0.564900426742532,
+    "overall_ci_95_low": 0.8428327015269529,
+    "overall_ci_95_high": 0.9764244120586167,
+    "cs_utterance_count": 14,
+    "cs_word_count": 315,
+    "cs_wer": 0.7555555555555555,
+    "cs_cer": 0.4306803594351733,
+    "cs_ci_95_low": 0.6739813451153658,
+    "cs_ci_95_high": 0.8290366832181922,
+    "mono_ar_utterance_count": 36,
+    "mono_ar_wer": 0.9620403321470937,
+    "swer": 0.7719298245614035,
+    "switch_point_token_count": 57,
+    "switch_point_edits": 44,
+    "script_collapse_rate": 0.2857142857142857,
+    "collapsed_total": 4,
+    "collapsed_to_arabic_only": 2,
+    "collapsed_to_latin_only": 2,
+    "collapsed_to_empty": 0
+  },
+  "samples_10": [
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_102_1193980_1209015",
+      "language": "ar-en",
+      "duration_s": "15.04",
+      "raw_ref": "أو لأنه إختبار أو هذا عقابهم [oh my god] تعرفون شو اتذكرت اتذكرت يوم كنت صغيرة كانوا يقولون كنت أنا أسأل كنت أسأل كنت أقول إنه ليش الأجانب جوهم حلو ويسوون أي شي يابون ومستنسين في حياتهم",
+      "norm_ref": "او لانه اختبار او هذا عقابهم oh my god تعرفون شو اتذكرت اتذكرت يوم كنت صغيره كانوا يقولون كنت انا اسال كنت اسال كنت اقول انه ليش الاجانب جوهم حلو ويسوون اي شي يابون ومستنسين في حياتهم",
+      "raw_hyp": "وَلَنَّ أَختبَرَ أَوْ هَذَا قَبْهَمْ أَوْ مَيْغَاثَ فَمْشُ ذَكَرْتُ ذَكَرْتُ يَمْكِنْ تَزْغِيرَ كَانَ ي Guardian كان تَنَاسَئِلْ كَتَسَئِلْ كان تَغُلْ نَلِيشُ الْأَجَانِبْ جَوْهُمْ حَلُوٍ ووِسَوُنْ أَشْيَ يَبَوَّنُ مُسْتANْسٍ فَهِيَ أَتَمْ",
+      "norm_hyp": "ولن اختبر او هذا قبهم او ميغاث فمش ذكرت ذكرت يمكن تزغير كان ي guardian كان تناسئل كتسئل كان تغل نليش الاجانب جوهم حلو ووسون اشي يبون مست an س فهي اتم"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_103_1209015_1221088",
+      "language": "ar-en",
+      "duration_s": "12.07",
+      "raw_ref": "تعرفون شو هو الرد؟ الله اعطاهم هاي الأشيا كلها عشان هم حينه يستمتعون بالحياة [okay] ولكن يايينهم العقاب والعذاب.",
+      "norm_ref": "تعرفون شو هو الرد الله اعطاهم هاي الاشيا كلها عشان هم حينه يستمتعون بالحياه okay ولكن يايينهم العقاب والعذاب",
+      "raw_hyp": "The first one will read, Allahを与هم الخير أشيا كلها. أشانهم حينا. يستمعون بالhea. Okay. ولكن يainsهم العقاب والأداب.",
+      "norm_hyp": "the first one will read allahを与هم الخير اشيا كلها اشانهم حينا يستمعون بال hea okay ولكن ي ains هم العقاب والاداب"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_105_1236094_1251761",
+      "language": "ar-en",
+      "duration_s": "15.67",
+      "raw_ref": "يعني كل شي [fake] كل شي حلو في الحياة [fake] كل شي [trap] فخ فخ من الإله كان تخيلوا هاي أشياء انا كنت يعني مؤمنة فيها من الصغر",
+      "norm_ref": "يعني كل شي fake كل شي حلو في الحياه fake كل شي trap فخ فخ من الاله كان تخيلوا هاي اشياء انا كنت يعني مؤمنه فيها من الصغر",
+      "raw_hyp": "لا nickel شيفك، nickel شيلوف في حياتك، nickel trap فاخ فاخ من الإله كان. خير لوا. هاي أشيا أنا كنت يعني ما من فيهم من الصgar.",
+      "norm_hyp": "لا nickel شيفك nickel شيلوف في حياتك nickel trap فاخ فاخ من الاله كان خير لوا هاي اشيا انا كنت يعني ما من فيهم من الص gar"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_108_1265681_1279548",
+      "language": "ar-en",
+      "duration_s": "13.87",
+      "raw_ref": "وخذ مني وقت، وخذ مني جهد، وخذ مني تعب، وخذ مني إن أنا أحتاج إني أنا إحتجت إني أنا [I reach rock bottom, rock bottom] إني أنا أوصل أخس مرحلة في حياتي.",
+      "norm_ref": "وخذ مني وقت وخذ مني جهد وخذ مني تعب وخذ مني ان انا احتاج اني انا احتجت اني انا i reach rock bottom rock bottom اني انا اوصل اخس مرحله في حياتي",
+      "raw_hyp": "أخذ منني وكت، وأخذ منني جهد، وأخذ منني تعاب، وأخذ منني أنا أحتاجني أنا. أحتاجني أنا أريش رك bottom. رك bottom يعني أنا أصل chestmerhal fi حياتي.",
+      "norm_hyp": "اخذ منني وكت واخذ منني جهد واخذ منني تعاب واخذ منني انا احتاجني انا احتاجني انا اريش رك bottom رك bottom يعني انا اصل chestmerhal fi حياتي"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_109_1279548_1293430",
+      "language": "ar-en",
+      "duration_s": "13.88",
+      "raw_ref": "اللي خلتني غصبا عني أدخل داخل ال[deep inside] وأطلب من ربي انه يفهمني هذا الدين",
+      "norm_ref": "اللي خلتني غصبا عني ادخل داخل ال deep inside واطلب من ربي انه يفهمني هذا الدين",
+      "raw_hyp": "Elah letni qasban anni, atchal dakhil deep inside, u atlab min marrabi innay fahamni hada l-din.",
+      "norm_hyp": "elah letni qasban anni atchal dakhil deep inside u atlab min marrabi innay fahamni hada l din"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_117_1375304_1390730",
+      "language": "ar-en",
+      "duration_s": "15.43",
+      "raw_ref": "الأستخاره إنه يا الله هل ها الشي صح؟ هل هذا الطريتج صح ولا لا؟ وفي [signs] وعلامات. الحمدالله أذكر كنت أقول إن حب الإله غير مشروط.",
+      "norm_ref": "الاستخاره انه يا الله هل ها الشي صح هل هذا الطريتج صح ولا لا وفي signs وعلامات الحمدالله اذكر كنت اقول ان حب الاله غير مشروط",
+      "raw_hyp": "الاستحara أن يجرل. هل هذا صحيح؟ هل هذا الطريق صحيح ولا؟ وأفي signs upon mat. والهمد لا. أذكركنت goal أن الحب إلى غير مشروط.",
+      "norm_hyp": "الاستح ara ان يجرل هل هذا صحيح هل هذا الطريق صحيح ولا وافي signs upon mat والهمد لا اذكركنت goal ان الحب الي غير مشروط"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_119_1390825_1404720",
+      "language": "ar-en",
+      "duration_s": "13.90",
+      "raw_ref": "وياني يعني ياني [hate] وهجموا عليا الناس وكيف غير مشروط! وهذا كلام غلط ولا وفي شروط، وفي واحد، أثنين، ثلاث وفي بلا بلا بلا.",
+      "norm_ref": "وياني يعني ياني hate وهجموا عليا الناس وكيف غير مشروط وهذا كلام غلط ولا وفي شروط وفي واحد اثنين ثلاث وفي بلا بلا بلا",
+      "raw_hyp": "وَيَانِيَ يَانِيَ يَانِيَ هَيْتُ وَهجْمَ رَلَيْنَا سُكِفْ رِير مَشْرُوتُ وَهَدَكَرَ مَغَلَاةُ لَا وَفِشُرُوتُ فِي وَحِفْنِ ثَرَاثُ فِي وبلبلبل",
+      "norm_hyp": "وياني ياني ياني هيت وهجم رلينا سكف رير مشروت وهدكر مغلاه لا وفشروت في وحفن ثراث في وبلبلبل"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_101_1182601_1193980",
+      "language": "ar",
+      "duration_s": "11.38",
+      "raw_ref": "وهو ما يبي يبتليني إلا لأنه يحبني. وهو مريح حد ثاني أو مريح فلانة، وفلان لأنه عكس الحب يعني.",
+      "norm_ref": "وهو ما يبي يبتليني الا لانه يحبني وهو مريح حد ثاني او مريح فلانه وفلان لانه عكس الحب يعني",
+      "raw_hyp": "هم aby اطرني إلا أن يحبني. هم رايح. حathanى أوهم رايحflanوflan. لن أكسح الحب.",
+      "norm_hyp": "هم aby اطرني الا ان يحبني هم رايح ح athan ي اوهم رايح flan و flan لن اكسح الحب"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_104_1221088_1236094",
+      "language": "ar",
+      "duration_s": "15.01",
+      "raw_ref": "يعني أي شي كان زين في الحياة هاي كانوا يعني ينسبونه أنه هيه الله يعني الله يعطيهم اللي يبونه، الله سوى جي لأنه اختبار لأنه من بعد هذا الشي عذاب، وعقاب.",
+      "norm_ref": "يعني اي شي كان زين في الحياه هاي كانوا يعني ينسبونه انه هيه الله يعني الله يعطيهم اللي يبونه الله سوي جي لانه اختبار لانه من بعد هذا الشي عذاب وعقاب",
+      "raw_hyp": "And I say, Khan Zain, fil haiyah, kana yani insibuna, inna he, Allah yani, Allah yasi ya'ahim li ban, Allah sawachi, lan akhtibar, lan ba'd hadha shay, adab, uqab.",
+      "norm_hyp": "and i say khan zain fil haiyah kana yani insibuna inna he allah yani allah yasi ya ahim li ban allah sawachi lan akhtibar lan ba d hadha shay adab uqab"
+    },
+    {
+      "id": "mixat_p2_s00__ThinkWithHessa_10_107_1251820_1265681",
+      "language": "ar",
+      "duration_s": "13.86",
+      "raw_ref": "تخيلوا يعني فأنا متأكده إنه عالأقل نص المستمعين بيكونون حاسين فيا لأنه يعني نفس العادات و نفس التقاليد و نفس الكلام سمعناه في كل مكان",
+      "norm_ref": "تخيلوا يعني فانا متاكده انه عالاقل نص المستمعين بيكونون حاسين فيا لانه يعني نفس العادات و نفس التقاليد و نفس الكلام سمعناه في كل مكان",
+      "raw_hyp": "I want to educate the majority so that they can be honest, so that they do not lie, so that they do not talk, so that they do not speak in the right way.",
+      "norm_hyp": "i want to educate the majority so that they can be honest so that they do not lie so that they do not talk so that they do not speak in the right way"
+    }
+  ]
+}

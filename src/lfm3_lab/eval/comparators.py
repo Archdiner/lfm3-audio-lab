@@ -9,6 +9,7 @@ import re
 import tarfile
 import unicodedata
 from collections.abc import Sequence
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,7 @@ from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
 
 from lfm3_lab.data.audio import decode_and_validate_audio, sha256_file
 from lfm3_lab.data.qa import load_manifest_jsonl
-from lfm3_lab.eval.metrics import evaluate_asr
+from lfm3_lab.eval.metrics import evaluate_asr, evaluate_code_switching
 from lfm3_lab.modeling import (
     apply_lora_and_freeze_audio,
     default_device_and_dtype,
@@ -386,10 +387,105 @@ def evaluate_fleurs_ar_eg_retention(
     return summary
 
 
+def evaluate_cohere_transcribe_on_manifest(
+    *,
+    manifest_path: Path,
+    repo_root: Path,
+    model_id: str = "CohereLabs/cohere-transcribe-2.0-nano",
+    language: str | None = None,
+    out_dir: Path,
+) -> dict[str, Any]:
+    """Run Cohere Transcribe 2 Nano on a locked Mixat manifest and score with frozen ar_en_cs_v1."""
+    rows = load_manifest_jsonl(manifest_path)
+    manifest_sha = sha256_file(manifest_path)
+
+    if torch.cuda.is_available():
+        device = "cuda"
+        dtype = torch.bfloat16
+    elif torch.backends.mps.is_available():
+        device = "mps"
+        dtype = torch.float32
+    else:
+        device = "cpu"
+        dtype = torch.float32
+
+    logger.info(
+        "Loading %s on device=%s dtype=%s (language=%r) ...", model_id, device, dtype, language
+    )
+    processor: Any = AutoProcessor.from_pretrained(model_id)  # type: ignore[no-untyped-call]
+    model: Any = AutoModelForSpeechSeq2Seq.from_pretrained(model_id, dtype=dtype).to(device)
+    model.eval()
+
+    predictions_by_id: dict[str, str] = {}
+    for idx, row in enumerate(rows, start=1):
+        audio_path = Path(row.audio_path)
+        if not audio_path.is_absolute():
+            audio_path = repo_root / audio_path
+        decoded = decode_and_validate_audio(audio_path)
+        inputs = processor.apply_transcription_request(decoded.samples, language=language)
+        inputs = inputs.to(device=device, dtype=dtype)
+        with torch.inference_mode():
+            outputs = model.generate(**inputs)
+        decoded_texts = processor.decode(
+            outputs,
+            skip_special_tokens=True,
+            audio_chunk_index=inputs["audio_chunk_index"],
+        )
+        predictions_by_id[row.id] = str(decoded_texts[0]).strip()
+        if idx == 1 or idx % 100 == 0 or idx == len(rows):
+            logger.info("Cohere %s progress: %d/%d", model_id, idx, len(rows))
+
+    decoding_cfg = DecodingConfig(
+        prompt=f"{model_id} (language={language or 'auto'})",
+        max_new_tokens=256,
+        do_sample=False,
+        temperature=0.0,
+        num_beams=1,
+    )
+    report, dual_scores = evaluate_asr(
+        rows,
+        predictions_by_id,
+        manifest_sha256=manifest_sha,
+        normalizer_version="ar_en_cs_v1",
+        decoding_config=decoding_cfg,
+        ci_grouping="utterance",
+    )
+    cs_metrics = evaluate_code_switching(
+        rows,
+        predictions_by_id,
+        normalizer_version="ar_en_cs_v1",
+        ci_grouping="utterance",
+    )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = model_id.replace("/", "__")
+    summary: dict[str, Any] = {
+        "model_id": model_id,
+        "language": language or "auto",
+        "manifest": str(manifest_path),
+        "manifest_sha256": manifest_sha,
+        "normalizer_version": "ar_en_cs_v1",
+        "report": report.model_dump(mode="json"),
+        "dual_scores": asdict(dual_scores),
+        "code_switching": asdict(cs_metrics),
+    }
+    (out_dir / f"{slug}_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    pred_lines = [
+        json.dumps({"id": k, "prediction": v}, ensure_ascii=False)
+        for k, v in sorted(predictions_by_id.items())
+    ]
+    (out_dir / f"{slug}_predictions.jsonl").write_text(
+        "\n".join(pred_lines) + "\n", encoding="utf-8"
+    )
+    return summary
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(
-        description="Run Whisper comparator or FLEURS ar_eg retention."
+        description="Run Whisper/Cohere comparators or FLEURS ar_eg retention."
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -399,6 +495,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_w.add_argument("--model-id", type=str, default="openai/whisper-small")
     p_w.add_argument("--language", type=str, default="urdu")
     p_w.add_argument("--out-dir", type=Path, required=True)
+
+    p_c = sub.add_parser(
+        "cohere-transcribe", help="Evaluate CohereLabs/cohere-transcribe-2.0-nano on Mixat."
+    )
+    p_c.add_argument("--manifest", type=Path, required=True)
+    p_c.add_argument("--repo-root", type=Path, default=Path("."))
+    p_c.add_argument("--model-id", type=str, default="CohereLabs/cohere-transcribe-2.0-nano")
+    p_c.add_argument("--language", type=str, default=None)
+    p_c.add_argument("--out-dir", type=Path, required=True)
 
     p_ar = sub.add_parser("fleurs-ar-eg", help="Evaluate baseline vs Urdu LoRA on FLEURS ar_eg.")
     p_ar.add_argument("--adapter-weights", type=Path, required=True)
@@ -415,6 +520,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_dir=args.out_dir,
         )
         print(rep.model_dump_json(indent=2))
+        return 0
+    if args.cmd == "cohere-transcribe":
+        summary = evaluate_cohere_transcribe_on_manifest(
+            manifest_path=args.manifest,
+            repo_root=args.repo_root,
+            model_id=args.model_id,
+            language=args.language,
+            out_dir=args.out_dir,
+        )
+        print(json.dumps(summary["code_switching"], indent=2))
         return 0
     if args.cmd == "fleurs-ar-eg":
         summary = evaluate_fleurs_ar_eg_retention(
@@ -433,6 +548,9 @@ if __name__ == "__main__":
 
 __all__ = [
     "ARABIC_DECODING",
+    "_load_fleurs_ar_eg_items",
+    "_score_arabic_predictions",
+    "evaluate_cohere_transcribe_on_manifest",
     "evaluate_fleurs_ar_eg_retention",
     "evaluate_whisper_on_manifest",
     "normalize_ar_v1",

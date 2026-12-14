@@ -242,3 +242,91 @@ def test_arabic_normalizer_ar_v1_is_idempotent() -> None:
         once = normalize_ar_v1(text)
         assert once == normalize_ar_v1(once)
         assert "أ" not in once and "إ" not in once and "آ" not in once and "ى" not in once
+
+
+def test_switch_point_wer_cs_subset_collapse_and_utterance_ci() -> None:
+    from lfm3_lab.eval.metrics import (
+        compute_switch_point_wer,
+        evaluate_asr,
+        evaluate_code_switching,
+        switch_point_indices,
+    )
+    from lfm3_lab.schemas import DecodingConfig
+
+    # Reference: "انا في office اليوم" -> switches at (1->2) and (2->3) => indices {1, 2, 3}
+    ref_tokens = ["انا", "في", "office", "اليوم"]
+    assert switch_point_indices(ref_tokens) == {1, 2, 3}
+
+    # Exact match -> SWER == 0.0
+    swer_ok, edits_ok, sp_n = compute_switch_point_wer(
+        ["انا في office اليوم"], ["انا في office اليوم"]
+    )
+    assert swer_ok == 0.0 and edits_ok == 0 and sp_n == 3
+
+    # Error ONLY on non-switch token index 0 ("انا" -> "انت") -> SWER == 0.0!
+    swer_non_sp, edits_non_sp, _ = compute_switch_point_wer(
+        ["انا في office اليوم"], ["انت في office اليوم"]
+    )
+    assert swer_non_sp == 0.0 and edits_non_sp == 0
+
+    # Error on switch token index 2 ("office" -> "المكتب") -> 1 edit / 3 switch tokens
+    swer_one, edits_one, _ = compute_switch_point_wer(
+        ["انا في office اليوم"], ["انا في المكتب اليوم"]
+    )
+    assert edits_one == 1 and swer_one == pytest.approx(1.0 / 3.0)
+
+    # Full CodeSwitchingMetrics on single-speaker Mixat-style Part 2 rows
+    rows = [
+        ManifestRow(
+            id=f"m_{i}",
+            audio_path=f"artifacts/mixat/audio/test/m_{i}.wav",
+            audio_sha256=f"{i:064x}",
+            duration_s=4.0,
+            split="test",
+            source="mixat_p2",
+            license="CC-BY-NC-SA-4.0",
+            language="ar-en" if i < 3 else "ar",
+            speaker_group="mixat_p2:ThinkWithHessa",
+            raw_text=txt,
+            canonical_text=txt,
+            normalizer_version="ar_en_cs_v1",
+        )
+        for i, txt in enumerate(
+            [
+                "انا في office اليوم",  # CS: exact match
+                "هو قال okay يلا",  # CS: collapses to Arabic-only
+                "هذا deep inside قلبي",  # CS: collapses to Latin-only
+                "اليوم الجو جميل جدا",  # Mono Arabic: exact match
+            ]
+        )
+    ]
+    preds = {
+        "m_0": "انا في office اليوم",
+        "m_1": "هو قال اوكي يلا",  # collapsed to Arabic-only
+        "m_2": "this deep inside heart",  # collapsed to Latin-only
+        "m_3": "اليوم الجو جميل جدا",
+    }
+    cs = evaluate_code_switching(rows, preds, normalizer_version="ar_en_cs_v1", n_resamples=200)
+    assert cs.utterance_count == 4
+    assert cs.cs_utterance_count == 3
+    assert cs.mono_ar_utterance_count == 1
+    assert cs.mono_ar_wer == pytest.approx(0.0)
+    assert cs.collapsed_total == 2
+    assert cs.collapsed_to_arabic_only == 1
+    assert cs.collapsed_to_latin_only == 1
+    assert cs.collapsed_to_empty == 0
+    assert cs.script_collapse_rate == pytest.approx(2.0 / 3.0)
+    assert cs.swer > 0.0
+    # Single-speaker utterance-level bootstrap CI must NOT collapse to zero-width
+    assert cs.overall_ci_95_low < cs.overall_ci_95_high
+
+    rep, _ = evaluate_asr(
+        rows,
+        preds,
+        manifest_sha256="a" * 64,
+        normalizer_version="ar_en_cs_v1",
+        decoding_config=DecodingConfig(prompt="Perform ASR."),
+        ci_grouping="utterance",
+        n_resamples=200,
+    )
+    assert rep.ci_95_low < rep.ci_95_high

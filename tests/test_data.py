@@ -219,3 +219,25 @@ def test_qa_catches_invalid_schema_and_accepts_clean_manifest(tmp_path: Path) ->
     assert summary.split_counts == {"train": 1, "dev": 1}
     assert summary.unique_audio_hashes == 2
     assert summary.unique_speakers == 2
+
+
+def test_ar_en_cs_v1_normalizer_idempotent_and_script_boundary_symmetric() -> None:
+    samples = [
+        "أَهْلاً وَسَهْلاً في الـ[Business]، إلى أين؟",
+        "لا هذا هال[Ego] كان برا الموضوع فال[quitting was never an option].",
+        "تعرفون شو هو الرد؟ [Okay!] ولكن حياةً جميلةً في المستشفى.",
+        "و[Quit] مع إختبار آلإدارة",
+    ]
+    for sample in samples:
+        once = normalize_text(sample, "ar_en_cs_v1")
+        twice = normalize_text(once, "ar_en_cs_v1")
+        assert once == twice, f"Non-idempotent ar_en_cs_v1 on {sample!r}"
+        assert "[" not in once and "]" not in once
+        assert "\u0623" not in once and "\u0625" not in once and "\u0622" not in once
+        assert "\u0649" not in once and "\u0629" not in once
+
+    # Bracketed clitic, attached Latin, and spaced Latin all normalize identically
+    a = normalize_text("هال[Ego] و[Quit]!", "ar_en_cs_v1")
+    b = normalize_text("هالego وquit", "ar_en_cs_v1")
+    c = normalize_text("هال ego و quit", "ar_en_cs_v1")
+    assert a == b == c == "هال ego و quit"

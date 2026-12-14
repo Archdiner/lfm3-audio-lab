@@ -414,3 +414,88 @@ def test_apply_lora_strictly_excludes_audio_encoder_and_depth_decoder() -> None:
     for name, param in peft_model.named_parameters():
         if "audio_encoder" in name or "depth_decoder" in name:
             assert not param.requires_grad
+
+
+def test_arm_a_vs_arm_b_projector_unfreeze_and_differential_lr() -> None:
+    """Arm A freezes projector; Arm B unfreezes ONLY projector (5e-5) + LM LoRA (2e-4)."""
+    from lfm3_lab.modeling import apply_lora_and_freeze_audio, build_optimizer_param_groups
+    from lfm3_lab.train.collator import TASK_PROMPTS
+
+    assert TASK_PROMPTS["ar_en_cs_asr"] == "Perform ASR."
+
+    class MockFullLFM3(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.audio_encoder = nn.ModuleDict({"q_proj": nn.Linear(8, 8)})
+            self.audio_projector = nn.ModuleDict(
+                {
+                    "layer_norm": nn.LayerNorm(8),
+                    "linear_1": nn.Linear(8, 8),
+                    "linear_2": nn.Linear(8, 8),
+                }
+            )
+            self.depth_decoder = nn.ModuleDict({"q_proj": nn.Linear(8, 8)})
+            self.language_model = nn.ModuleDict(
+                {"q_proj": nn.Linear(8, 8), "gate_proj": nn.Linear(8, 8)}
+            )
+
+        def prepare_inputs_for_generation(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+            return {}
+
+    # Arm A: frozen projector
+    cfg_a = TrainConfig(
+        freeze_audio_encoder=True,
+        freeze_audio_codec=True,
+        unfreeze_projector=False,
+        lr=2e-4,
+        projector_lr=5e-5,
+    )
+    model_a = apply_lora_and_freeze_audio(MockFullLFM3(), cfg_a)
+    trainable_a = [n for n, p in model_a.named_parameters() if p.requires_grad]
+    assert trainable_a
+    assert all("language_model" in n and "lora_" in n.lower() for n in trainable_a)
+    assert not any(
+        "audio_encoder" in n or "audio_projector" in n or "depth_decoder" in n for n in trainable_a
+    )
+    groups_a = build_optimizer_param_groups(model_a, cfg_a)
+    assert len(groups_a) == 1
+    assert groups_a[0]["group_name"] == "lm_lora"
+    assert groups_a[0]["lr"] == pytest.approx(2e-4)
+
+    # Arm B: unfrozen full-rank projector (5e-5) + LM LoRA (2e-4); encoder/depth_decoder frozen
+    cfg_b = TrainConfig(
+        freeze_audio_encoder=True,
+        freeze_audio_codec=True,
+        unfreeze_projector=True,
+        lr=2e-4,
+        projector_lr=5e-5,
+    )
+    model_b = apply_lora_and_freeze_audio(MockFullLFM3(), cfg_b)
+    trainable_b = [n for n, p in model_b.named_parameters() if p.requires_grad]
+    proj_trainable = [n for n in trainable_b if "audio_projector" in n]
+    lm_trainable = [n for n in trainable_b if "language_model" in n]
+    assert proj_trainable, "Arm B must unfreeze audio_projector parameters"
+    assert lm_trainable, "Arm B must keep LM LoRA parameters trainable"
+    assert len(proj_trainable) + len(lm_trainable) == len(trainable_b)
+    # Projector must be full-rank (zero LoRA wrappers on audio_projector)
+    assert not any("lora_" in n.lower() for n in proj_trainable)
+    assert all("lora_" in n.lower() for n in lm_trainable)
+    # audio_encoder and depth_decoder must remain strictly frozen
+    for name, param in model_b.named_parameters():
+        if "audio_encoder" in name or "depth_decoder" in name:
+            assert not param.requires_grad
+
+    groups_b = build_optimizer_param_groups(model_b, cfg_b)
+    by_name = {g["group_name"]: g for g in groups_b}
+    assert set(by_name.keys()) == {"lm_lora", "audio_projector"}
+    assert by_name["lm_lora"]["lr"] == pytest.approx(2e-4)
+    assert by_name["audio_projector"]["lr"] == pytest.approx(5e-5)
+    assert len(by_name["audio_projector"]["params"]) == len(proj_trainable)
+
+    # Mechanical guard must reject accidentally unfrozen audio_encoder param
+    for name, param in model_b.named_parameters():
+        if "audio_encoder" in name:
+            param.requires_grad = True
+            break
+    with pytest.raises(RuntimeError, match="audio encoder parameter is trainable"):
+        build_optimizer_param_groups(model_b, cfg_b)

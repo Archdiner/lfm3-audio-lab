@@ -18,6 +18,7 @@ from lfm3_lab.schemas import PINNED_LFM3_REVISION, DecodingConfig, TrainConfig
 LFM3_MODEL_ID = "LiquidAI/LFM3-Audio-2B"
 
 _AUDIO_ENCODER_NAME_PARTS: tuple[str, ...] = ("audio_encoder", "audio_tower", "conformer")
+_AUDIO_PROJECTOR_NAME_PARTS: tuple[str, ...] = ("audio_projector",)
 _AUDIO_CODEC_NAME_PARTS: tuple[str, ...] = (
     "audio_tokenizer",
     "audio_codec",
@@ -66,23 +67,28 @@ def load_lfm3_model_and_processor(
 
 
 def freeze_audio_components(model: nn.Module, config: TrainConfig) -> int:
-    """Freeze audio encoder and/or codec parameters in place; return frozen parameter count."""
+    """Freeze audio encoder, codec/depth_decoder, and (unless unfrozen) audio_projector."""
     frozen = 0
     for name, param in model.named_parameters():
         lowered = name.lower()
         is_encoder = any(tok in lowered for tok in _AUDIO_ENCODER_NAME_PARTS)
         is_codec = any(tok in lowered for tok in _AUDIO_CODEC_NAME_PARTS)
-        if (config.freeze_audio_encoder and is_encoder) or (config.freeze_audio_codec and is_codec):
+        is_projector = any(tok in lowered for tok in _AUDIO_PROJECTOR_NAME_PARTS)
+        if (
+            (config.freeze_audio_encoder and is_encoder)
+            or (config.freeze_audio_codec and is_codec)
+            or (not config.unfreeze_projector and is_projector)
+        ):
             param.requires_grad = False
             frozen += 1
     return frozen
 
 
 def apply_lora_and_freeze_audio(model: nn.Module, config: TrainConfig) -> Any:
-    """Freeze audio encoder/codec per TrainConfig and attach LoRA adapters to LM modules only."""
+    """Attach LoRA strictly to LM modules; optionally unfreeze full-rank audio_projector."""
     freeze_audio_components(model, config)
 
-    excluded: list[str] = []
+    excluded: list[str] = list(_AUDIO_PROJECTOR_NAME_PARTS)
     if config.freeze_audio_encoder:
         excluded.extend(_AUDIO_ENCODER_NAME_PARTS)
     if config.freeze_audio_codec:
@@ -103,7 +109,64 @@ def apply_lora_and_freeze_audio(model: nn.Module, config: TrainConfig) -> Any:
     )
     peft_model = get_peft_model(model, lora_cfg)
     freeze_audio_components(peft_model, config)
+
+    for name, param in peft_model.named_parameters():
+        lowered = name.lower()
+        if any(tok in lowered for tok in _AUDIO_PROJECTOR_NAME_PARTS):
+            param.requires_grad = config.unfreeze_projector
     return peft_model
+
+
+def build_optimizer_param_groups(
+    model: nn.Module,
+    config: TrainConfig,
+) -> list[dict[str, Any]]:
+    """Build differential-LR optimizer param groups and enforce freeze invariants mechanically."""
+    lm_lora_params: list[nn.Parameter] = []
+    projector_params: list[nn.Parameter] = []
+
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        lowered = name.lower()
+        if config.freeze_audio_encoder and any(tok in lowered for tok in _AUDIO_ENCODER_NAME_PARTS):
+            raise RuntimeError(f"Invariant violation: audio encoder parameter is trainable: {name}")
+        if config.freeze_audio_codec and any(tok in lowered for tok in _AUDIO_CODEC_NAME_PARTS):
+            raise RuntimeError(f"Invariant violation: audio codec parameter is trainable: {name}")
+        if any(tok in lowered for tok in _AUDIO_PROJECTOR_NAME_PARTS):
+            if not config.unfreeze_projector:
+                raise RuntimeError(
+                    "Invariant violation: audio_projector trainable when "
+                    f"unfreeze_projector=False: {name}"
+                )
+            projector_params.append(param)
+        elif "lora_" in lowered:
+            lm_lora_params.append(param)
+        else:
+            raise RuntimeError(
+                f"Invariant violation: unexpected non-LoRA/non-projector trainable param: {name}"
+            )
+
+    if not lm_lora_params:
+        raise RuntimeError("No trainable LM LoRA parameters found")
+
+    groups: list[dict[str, Any]] = [
+        {"params": lm_lora_params, "lr": config.lr, "group_name": "lm_lora"}
+    ]
+    if config.unfreeze_projector:
+        if not projector_params:
+            raise RuntimeError(
+                "unfreeze_projector=True was requested, but zero audio_projector parameters "
+                "were found in the model"
+            )
+        groups.append(
+            {
+                "params": projector_params,
+                "lr": config.projector_lr,
+                "group_name": "audio_projector",
+            }
+        )
+    return groups
 
 
 def build_asr_conversation(
@@ -245,6 +308,7 @@ __all__ = [
     "apply_lora_and_freeze_audio",
     "build_asr_conversation",
     "build_asr_generation_kwargs",
+    "build_optimizer_param_groups",
     "default_device_and_dtype",
     "freeze_audio_components",
     "load_lfm3_model_and_processor",

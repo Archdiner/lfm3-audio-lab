@@ -8,8 +8,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SplitName = Literal["train", "dev", "test"]
-NormalizerVersion = Literal["ur_v1", "hinglish_v1", "en_v1"]
-TaskType = Literal["urdu_asr", "hinglish_asr", "tool_calling"]
+NormalizerVersion = Literal["ur_v1", "hinglish_v1", "en_v1", "ar_en_cs_v1"]
+TaskType = Literal["urdu_asr", "hinglish_asr", "ar_en_cs_asr", "tool_calling"]
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -30,7 +30,8 @@ DEFAULT_LORA_TARGET_MODULES: tuple[str, ...] = (
 )
 
 _AUDIO_ENCODER_KEYWORDS: tuple[str, ...] = ("audio_encoder", "audio_tower", "conformer")
-_AUDIO_CODEC_KEYWORDS: tuple[str, ...] = ("codec", "audio_codec", "mimi")
+_AUDIO_CODEC_KEYWORDS: tuple[str, ...] = ("codec", "audio_codec", "mimi", "depth_decoder")
+_AUDIO_PROJECTOR_KEYWORDS: tuple[str, ...] = ("audio_projector",)
 
 
 def _validate_sha256(value: str) -> str:
@@ -76,7 +77,9 @@ class TrainConfig(BaseModel):
     target_modules: tuple[str, ...] = DEFAULT_LORA_TARGET_MODULES
     freeze_audio_encoder: bool = True
     freeze_audio_codec: bool = True
+    unfreeze_projector: bool = False
     lr: float = Field(default=2e-4, gt=0.0, le=1e-1)
+    projector_lr: float = Field(default=5e-5, gt=0.0, le=1e-1)
     micro_batch_size: int = Field(default=2, ge=1)
     grad_accum: int = Field(default=8, ge=1)
     max_duration_s: float = Field(default=20.0, ge=0.5, le=30.0)
@@ -98,6 +101,11 @@ class TrainConfig(BaseModel):
             if self.freeze_audio_codec and any(key in lowered for key in _AUDIO_CODEC_KEYWORDS):
                 raise ValueError(
                     f"Module {mod!r} targets audio codec while freeze_audio_codec=True"
+                )
+            if any(key in lowered for key in _AUDIO_PROJECTOR_KEYWORDS):
+                raise ValueError(
+                    f"Module {mod!r} must not target audio_projector via LoRA; "
+                    "use unfreeze_projector=True for full-rank projector training"
                 )
         return self
 

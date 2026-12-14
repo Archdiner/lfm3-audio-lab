@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-12-12T20:36:57.536645+00:00",
+  "normalizer_rel_path": "src/lfm3_lab/data/normalize.py",
+  "normalizer_sha256": "7607c0e02dd8318484cbd1360488c1b301bf7faa99abe0da15bdd12811b51f0a",
+  "metrics_rel_path": "src/lfm3_lab/eval/metrics.py",
+  "metrics_sha256": "a857f941da71471162a662fc227be331157e7595b9fb9e7d32111668c25dfb82",
+  "manifest_sha256s": {
+    "artifacts/mixat/manifests/mixat_p2_test.jsonl": "1fe93be501dadd3c6ab4fa734c55e20df1146ed2fb63a7b8bb80c2bb6270b184"
+  }
+}

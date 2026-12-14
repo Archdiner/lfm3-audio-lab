@@ -213,6 +213,7 @@ def evaluate_asr(
     decoding_config: DecodingConfig,
     n_resamples: int = 1000,
     seed: int = 42,
+    ci_grouping: Literal["speaker", "utterance"] = "speaker",
 ) -> tuple[EvalReport, DualASRScores]:
     """Score predictions on raw and normalized text and return frozen EvalReport + DualASRScores."""
     if not rows:
@@ -227,14 +228,18 @@ def evaluate_asr(
     raw_hyps = [predictions_by_id[row.id] for row in rows]
     norm_refs = [normalize_text(row.raw_text, normalizer_version) for row in rows]
     norm_hyps = [normalize_text(predictions_by_id[row.id], normalizer_version) for row in rows]
-    speakers = [row.speaker_group for row in rows]
+    groups = (
+        [row.speaker_group for row in rows]
+        if ci_grouping == "speaker"
+        else [row.id for row in rows]
+    )
 
     raw_wer, raw_cer, _ = _corpus_wer_cer(raw_refs, raw_hyps)
     norm_wer, norm_cer, norm_word_count = _corpus_wer_cer(norm_refs, norm_hyps)
     ci_low, ci_high = speaker_grouped_bootstrap_ci(
         norm_refs,
         norm_hyps,
-        speakers,
+        groups,
         n_resamples=n_resamples,
         seed=seed,
     )
@@ -330,13 +335,247 @@ def diagnose_top_errors(
     return entries[:top_k]
 
 
+@dataclass(frozen=True, slots=True)
+class CodeSwitchingMetrics:
+    """Code-switching ASR metrics: overall WER/CER, CS-only WER, Switch-Point WER, and collapse."""
+
+    utterance_count: int
+    word_count: int
+    overall_wer: float
+    overall_cer: float
+    overall_ci_95_low: float
+    overall_ci_95_high: float
+    cs_utterance_count: int
+    cs_word_count: int
+    cs_wer: float
+    cs_cer: float
+    cs_ci_95_low: float
+    cs_ci_95_high: float
+    mono_ar_utterance_count: int
+    mono_ar_wer: float
+    swer: float
+    switch_point_token_count: int
+    switch_point_edits: int
+    script_collapse_rate: float
+    collapsed_total: int
+    collapsed_to_arabic_only: int
+    collapsed_to_latin_only: int
+    collapsed_to_empty: int
+
+
+def token_script(token: str) -> Literal["arabic", "latin", "other"]:
+    """Classify a normalized word token into Arabic, Latin, or other script."""
+    has_ar = False
+    has_lat = False
+    for ch in token:
+        fam = _script_family(ch)
+        if fam == "arabic":
+            has_ar = True
+        elif fam == "latin":
+            has_lat = True
+    if has_ar and not has_lat:
+        return "arabic"
+    if has_lat and not has_ar:
+        return "latin"
+    if has_ar:
+        return "arabic"
+    return "other"
+
+
+def is_code_switched_text(norm_text: str) -> bool:
+    """Return True if normalized text contains both Arabic and Latin word tokens."""
+    scripts = {token_script(tok) for tok in norm_text.split()}
+    return "arabic" in scripts and "latin" in scripts
+
+
+def switch_point_indices(ref_tokens: Sequence[str]) -> set[int]:
+    """Return reference word indices immediately straddling any Arabic<->Latin transition."""
+    scripts = [token_script(tok) for tok in ref_tokens]
+    # Track last non-'other' script token so neutral tokens (e.g. digits) do not hide a switch.
+    lang_positions: list[tuple[int, Literal["arabic", "latin"]]] = [
+        (idx, sc) for idx, sc in enumerate(scripts) if sc in ("arabic", "latin")
+    ]
+    indices: set[int] = set()
+    for pos in range(1, len(lang_positions)):
+        prev_idx, prev_sc = lang_positions[pos - 1]
+        curr_idx, curr_sc = lang_positions[pos]
+        if prev_sc != curr_sc:
+            indices.add(prev_idx)
+            indices.add(curr_idx)
+    return indices
+
+
+def compute_switch_point_wer(
+    norm_references: Sequence[str],
+    norm_hypotheses: Sequence[str],
+) -> tuple[float, int, int]:
+    """Compute Switch-Point WER (SWER) across Arabic<->Latin boundary reference tokens.
+
+    Returns (swer, switch_point_edits, switch_point_token_count).
+    An edit (substitution or deletion) is counted if it touches a switch-point reference index;
+    an insertion is counted if its reference anchor lies immediately adjacent to a switch-point
+    reference index (i.e. ref_start in sp_indices or (ref_start - 1) in sp_indices).
+    """
+    if len(norm_references) != len(norm_hypotheses):
+        raise ValueError(
+            "Reference/hypothesis length mismatch: "
+            f"{len(norm_references)} vs {len(norm_hypotheses)}"
+        )
+
+    total_sp_tokens = 0
+    total_sp_edits = 0
+    for ref, hyp in zip(norm_references, norm_hypotheses, strict=True):
+        ref_tokens = ref.split()
+        sp_idx = switch_point_indices(ref_tokens)
+        if not sp_idx:
+            continue
+        total_sp_tokens += len(sp_idx)
+        if not hyp.split():
+            total_sp_edits += len(sp_idx)
+            continue
+
+        aligned = jiwer.process_words(ref, hyp)
+        for chunk in aligned.alignments[0]:
+            if chunk.type == "equal":
+                continue
+            if chunk.type in ("substitute", "delete"):
+                touched = sum(
+                    1 for r_i in range(chunk.ref_start_idx, chunk.ref_end_idx) if r_i in sp_idx
+                )
+                if touched > 0:
+                    if chunk.type == "delete":
+                        total_sp_edits += touched
+                    else:
+                        # Count each touched reference token; if hyp span is longer than ref span,
+                        # cap at max(touched, hyp_len) only when entire chunk is switch-point.
+                        ref_len = chunk.ref_end_idx - chunk.ref_start_idx
+                        hyp_len = chunk.hyp_end_idx - chunk.hyp_start_idx
+                        extra_ins = max(0, hyp_len - ref_len) if touched == ref_len else 0
+                        total_sp_edits += touched + extra_ins
+            elif chunk.type == "insert" and (
+                chunk.ref_start_idx in sp_idx or (chunk.ref_start_idx - 1) in sp_idx
+            ):
+                total_sp_edits += chunk.hyp_end_idx - chunk.hyp_start_idx
+
+    swer = float(total_sp_edits) / float(total_sp_tokens) if total_sp_tokens > 0 else 0.0
+    return swer, total_sp_edits, total_sp_tokens
+
+
+def evaluate_code_switching(
+    rows: Sequence[ManifestRow],
+    predictions_by_id: Mapping[str, str],
+    *,
+    normalizer_version: NormalizerVersion = "ar_en_cs_v1",
+    ci_grouping: Literal["speaker", "utterance"] = "utterance",
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> CodeSwitchingMetrics:
+    """Compute overall WER, CS-only subset WER, Switch-Point WER, and Script-Collapse Rate."""
+    if not rows:
+        raise ValueError("Cannot evaluate code-switching metrics on an empty manifest")
+    missing = [row.id for row in rows if row.id not in predictions_by_id]
+    if missing:
+        raise KeyError(f"Missing predictions for {len(missing)} utterance(s), e.g.: {missing[:5]}")
+
+    norm_refs = [normalize_text(row.raw_text, normalizer_version) for row in rows]
+    norm_hyps = [normalize_text(predictions_by_id[row.id], normalizer_version) for row in rows]
+    groups = (
+        [row.speaker_group for row in rows]
+        if ci_grouping == "speaker"
+        else [row.id for row in rows]
+    )
+
+    overall_wer, overall_cer, overall_words = _corpus_wer_cer(norm_refs, norm_hyps)
+    overall_lo, overall_hi = speaker_grouped_bootstrap_ci(
+        norm_refs, norm_hyps, groups, n_resamples=n_resamples, seed=seed
+    )
+
+    cs_refs: list[str] = []
+    cs_hyps: list[str] = []
+    cs_groups: list[str] = []
+    mono_ar_refs: list[str] = []
+    mono_ar_hyps: list[str] = []
+
+    collapsed_ar_only = 0
+    collapsed_lat_only = 0
+    collapsed_empty = 0
+
+    for ref, hyp, grp in zip(norm_refs, norm_hyps, groups, strict=True):
+        ref_scripts = {token_script(tok) for tok in ref.split()}
+        if "arabic" in ref_scripts and "latin" in ref_scripts:
+            cs_refs.append(ref)
+            cs_hyps.append(hyp)
+            cs_groups.append(grp)
+            hyp_scripts = {token_script(tok) for tok in hyp.split()}
+            has_ar = "arabic" in hyp_scripts
+            has_lat = "latin" in hyp_scripts
+            if not (has_ar and has_lat):
+                if not hyp.strip():
+                    collapsed_empty += 1
+                elif has_ar:
+                    collapsed_ar_only += 1
+                elif has_lat:
+                    collapsed_lat_only += 1
+                else:
+                    collapsed_empty += 1
+        elif "arabic" in ref_scripts:
+            mono_ar_refs.append(ref)
+            mono_ar_hyps.append(hyp)
+
+    if cs_refs:
+        cs_wer, cs_cer, cs_words = _corpus_wer_cer(cs_refs, cs_hyps)
+        cs_lo, cs_hi = speaker_grouped_bootstrap_ci(
+            cs_refs, cs_hyps, cs_groups, n_resamples=n_resamples, seed=seed
+        )
+        collapsed_total = collapsed_ar_only + collapsed_lat_only + collapsed_empty
+        collapse_rate = float(collapsed_total) / float(len(cs_refs))
+    else:
+        cs_wer, cs_cer, cs_words, cs_lo, cs_hi = 0.0, 0.0, 0, 0.0, 0.0
+        collapsed_total = 0
+        collapse_rate = 0.0
+
+    mono_ar_wer = _corpus_wer_cer(mono_ar_refs, mono_ar_hyps)[0] if mono_ar_refs else 0.0
+    swer, sp_edits, sp_tokens = compute_switch_point_wer(norm_refs, norm_hyps)
+
+    return CodeSwitchingMetrics(
+        utterance_count=len(rows),
+        word_count=overall_words,
+        overall_wer=overall_wer,
+        overall_cer=overall_cer,
+        overall_ci_95_low=overall_lo,
+        overall_ci_95_high=overall_hi,
+        cs_utterance_count=len(cs_refs),
+        cs_word_count=cs_words,
+        cs_wer=cs_wer,
+        cs_cer=cs_cer,
+        cs_ci_95_low=cs_lo,
+        cs_ci_95_high=cs_hi,
+        mono_ar_utterance_count=len(mono_ar_refs),
+        mono_ar_wer=mono_ar_wer,
+        swer=swer,
+        switch_point_token_count=sp_tokens,
+        switch_point_edits=sp_edits,
+        script_collapse_rate=collapse_rate,
+        collapsed_total=collapsed_total,
+        collapsed_to_arabic_only=collapsed_ar_only,
+        collapsed_to_latin_only=collapsed_lat_only,
+        collapsed_to_empty=collapsed_empty,
+    )
+
+
 __all__ = [
     "CategorizedError",
+    "CodeSwitchingMetrics",
     "DualASRScores",
     "ErrorCategory",
     "PairedBootstrapResult",
+    "compute_switch_point_wer",
     "diagnose_top_errors",
     "evaluate_asr",
+    "evaluate_code_switching",
+    "is_code_switched_text",
     "paired_bootstrap_wer_diff",
     "speaker_grouped_bootstrap_ci",
+    "switch_point_indices",
+    "token_script",
 ]
