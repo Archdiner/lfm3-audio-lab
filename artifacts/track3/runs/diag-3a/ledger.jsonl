@@ -1,0 +1,4 @@
+{"t":"2026-12-14T02:35:13Z","event":"up","box":"diag3a","gpu":"rtx3090","usd_hr":0.2038,"budget_usd":0.95,"dseq":"1797215650921"}
+{"t":"2026-12-14T02:43:28Z","event":"pilot_ok_full_launched","box":"diag3a","note":"pilot: 24 AudioFC + 18 Part B per system; projected full ~60 min at $0.2038/h"}
+{"t":"2026-12-14T03:42:55Z","event":"down","box":"diag3a","cost_usd":0.231004,"usd_hr":0.204677,"cap_usd":1.0}
+{"t":"2026-12-14T03:42:55Z","event":"canary","active":0,"balance_usd":16.781202,"message":"0 active, all expected"}

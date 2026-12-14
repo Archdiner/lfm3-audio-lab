@@ -1,0 +1,1867 @@
+{
+  "alarm_query": {
+    "function": {
+      "description": "List or check the alarms that are currently set.",
+      "name": "alarm_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "alarm_type": {
+            "description": "The kind of alarm, such as wake up.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "alarm_remove": {
+    "function": {
+      "description": "Delete or turn off an existing alarm.",
+      "name": "alarm_remove",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "alarm_type": {
+            "description": "The kind of alarm, such as wake up.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "alarm_set": {
+    "function": {
+      "description": "Create a new alarm.",
+      "name": "alarm_set",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "alarm_type": {
+            "description": "The kind of alarm, such as wake up.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "audio_volume_down": {
+    "function": {
+      "description": "Lower the speaker volume.",
+      "name": "audio_volume_down",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "change_amount": {
+            "description": "The amount of a change, such as 20 percent.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "audio_volume_mute": {
+    "function": {
+      "description": "Mute the speaker or silence audio output.",
+      "name": "audio_volume_mute",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "audio_volume_other": {
+    "function": {
+      "description": "Other speaker volume requests, such as asking for the current level.",
+      "name": "audio_volume_other",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "change_amount": {
+            "description": "The amount of a change, such as 20 percent.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "audio_volume_up": {
+    "function": {
+      "description": "Raise the speaker volume.",
+      "name": "audio_volume_up",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "calendar_query": {
+    "function": {
+      "description": "Look up events or reminders on the calendar.",
+      "name": "calendar_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "calendar_remove": {
+    "function": {
+      "description": "Delete an event or reminder from the calendar.",
+      "name": "calendar_remove",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "meal_type": {
+            "description": "The a meal, such as dinner.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "calendar_set": {
+    "function": {
+      "description": "Add an event or reminder to the calendar.",
+      "name": "calendar_set",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          },
+          "meal_type": {
+            "description": "The a meal, such as dinner.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "cooking_recipe": {
+    "function": {
+      "description": "Find a recipe or cooking instructions.",
+      "name": "cooking_recipe",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "app_name": {
+            "description": "The name of an app.",
+            "type": "string"
+          },
+          "cooking_type": {
+            "description": "The cooking method.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "food_type": {
+            "description": "The kind of food or dish.",
+            "type": "string"
+          },
+          "ingredient": {
+            "description": "The a cooking ingredient.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          },
+          "meal_type": {
+            "description": "The a meal, such as dinner.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "datetime_convert": {
+    "function": {
+      "description": "Convert a time or date between time zones or formats.",
+      "name": "datetime_convert",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "time_zone": {
+            "description": "The a time zone.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "datetime_query": {
+    "function": {
+      "description": "Ask for the current date, time or day.",
+      "name": "datetime_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "time_zone": {
+            "description": "The a time zone.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "email_addcontact": {
+    "function": {
+      "description": "Add a person or email address to the contacts.",
+      "name": "email_addcontact",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "email_address": {
+            "description": "The an email address.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "personal_info": {
+            "description": "The a piece of personal contact information.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "email_query": {
+    "function": {
+      "description": "Check, search or read emails.",
+      "name": "email_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "email_folder": {
+            "description": "The an email folder, such as inbox.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "email_querycontact": {
+    "function": {
+      "description": "Look up details of a saved contact.",
+      "name": "email_querycontact",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "personal_info": {
+            "description": "The a piece of personal contact information.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "email_sendemail": {
+    "function": {
+      "description": "Write and send an email or reply to one.",
+      "name": "email_sendemail",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "email_address": {
+            "description": "The an email address.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "general_greet": {
+    "function": {
+      "description": "Greet the assistant or make small talk.",
+      "name": "general_greet",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "general_joke": {
+    "function": {
+      "description": "Ask the assistant to tell a joke.",
+      "name": "general_joke",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "joke_type": {
+            "description": "The kind of joke.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "general_quirky": {
+    "function": {
+      "description": "Chit-chat or an odd request that fits no other tool.",
+      "name": "general_quirky",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "food_type": {
+            "description": "The kind of food or dish.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          },
+          "news_topic": {
+            "description": "The news topic.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_cleaning": {
+    "function": {
+      "description": "Start or control a robot vacuum or cleaning device.",
+      "name": "iot_cleaning",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_coffee": {
+    "function": {
+      "description": "Make coffee with the connected coffee machine.",
+      "name": "iot_coffee",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "coffee_type": {
+            "description": "The kind of coffee.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_hue_lightchange": {
+    "function": {
+      "description": "Change the color or scene of the smart lights.",
+      "name": "iot_hue_lightchange",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "change_amount": {
+            "description": "The amount of a change, such as 20 percent.",
+            "type": "string"
+          },
+          "color_type": {
+            "description": "The a color.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_hue_lightdim": {
+    "function": {
+      "description": "Dim the smart lights.",
+      "name": "iot_hue_lightdim",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "change_amount": {
+            "description": "The amount of a change, such as 20 percent.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_hue_lightoff": {
+    "function": {
+      "description": "Turn the smart lights off.",
+      "name": "iot_hue_lightoff",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_hue_lighton": {
+    "function": {
+      "description": "Turn the smart lights on.",
+      "name": "iot_hue_lighton",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_hue_lightup": {
+    "function": {
+      "description": "Make the smart lights brighter.",
+      "name": "iot_hue_lightup",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "change_amount": {
+            "description": "The amount of a change, such as 20 percent.",
+            "type": "string"
+          },
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_wemo_off": {
+    "function": {
+      "description": "Switch off a smart plug or connected appliance.",
+      "name": "iot_wemo_off",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "iot_wemo_on": {
+    "function": {
+      "description": "Switch on a smart plug or connected appliance.",
+      "name": "iot_wemo_on",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "lists_createoradd": {
+    "function": {
+      "description": "Create a list or add an item to a list.",
+      "name": "lists_createoradd",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "lists_query": {
+    "function": {
+      "description": "Read or check the contents of a list.",
+      "name": "lists_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "app_name": {
+            "description": "The name of an app.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "lists_remove": {
+    "function": {
+      "description": "Remove an item from a list or delete a list.",
+      "name": "lists_remove",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "music_dislikeness": {
+    "function": {
+      "description": "Record that the user dislikes a song, artist or genre.",
+      "name": "music_dislikeness",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "music_genre": {
+            "description": "The music genre.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "music_likeness": {
+    "function": {
+      "description": "Record that the user likes a song, artist or genre.",
+      "name": "music_likeness",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "music_genre": {
+            "description": "The music genre.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "playlist_name": {
+            "description": "The name of a playlist.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "music_query": {
+    "function": {
+      "description": "Ask about the music that is playing, such as its title or artist.",
+      "name": "music_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "song_name": {
+            "description": "The title of a song.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "music_settings": {
+    "function": {
+      "description": "Change playback settings such as shuffle or repeat.",
+      "name": "music_settings",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "music_genre": {
+            "description": "The music genre.",
+            "type": "string"
+          },
+          "player_setting": {
+            "description": "The a playback setting.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "news_query": {
+    "function": {
+      "description": "Get news headlines or news on a topic.",
+      "name": "news_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "news_topic": {
+            "description": "The news topic.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "play_audiobook": {
+    "function": {
+      "description": "Play or resume an audiobook.",
+      "name": "play_audiobook",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "audiobook_author": {
+            "description": "The author of an audiobook.",
+            "type": "string"
+          },
+          "audiobook_name": {
+            "description": "The title of an audiobook.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "player_setting": {
+            "description": "The a playback setting.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "play_game": {
+    "function": {
+      "description": "Start a game.",
+      "name": "play_game",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "game_name": {
+            "description": "The name of a game.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "play_music": {
+    "function": {
+      "description": "Play music: a song, artist, album, genre or playlist.",
+      "name": "play_music",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "music_album": {
+            "description": "The name of an album.",
+            "type": "string"
+          },
+          "music_descriptor": {
+            "description": "The description of music.",
+            "type": "string"
+          },
+          "music_genre": {
+            "description": "The music genre.",
+            "type": "string"
+          },
+          "player_setting": {
+            "description": "The a playback setting.",
+            "type": "string"
+          },
+          "playlist_name": {
+            "description": "The name of a playlist.",
+            "type": "string"
+          },
+          "song_name": {
+            "description": "The title of a song.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "play_podcasts": {
+    "function": {
+      "description": "Play a podcast or podcast episode.",
+      "name": "play_podcasts",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "player_setting": {
+            "description": "The a playback setting.",
+            "type": "string"
+          },
+          "podcast_descriptor": {
+            "description": "The description of a podcast.",
+            "type": "string"
+          },
+          "podcast_name": {
+            "description": "The name of a podcast.",
+            "type": "string"
+          },
+          "radio_name": {
+            "description": "The name of a radio station.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "play_radio": {
+    "function": {
+      "description": "Play a radio station.",
+      "name": "play_radio",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "app_name": {
+            "description": "The name of an app.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "device_type": {
+            "description": "The a device or appliance.",
+            "type": "string"
+          },
+          "house_place": {
+            "description": "The a room or place in the house.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "music_genre": {
+            "description": "The music genre.",
+            "type": "string"
+          },
+          "radio_name": {
+            "description": "The name of a radio station.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "qa_currency": {
+    "function": {
+      "description": "Answer questions about currencies and exchange rates.",
+      "name": "qa_currency",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "currency_name": {
+            "description": "The name of a currency.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "qa_definition": {
+    "function": {
+      "description": "Define or explain a word or term.",
+      "name": "qa_definition",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "definition_word": {
+            "description": "The word or term to define.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "qa_factoid": {
+    "function": {
+      "description": "Answer a general knowledge question.",
+      "name": "qa_factoid",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "artist_name": {
+            "description": "The name of a music artist.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "list_name": {
+            "description": "The name of a list.",
+            "type": "string"
+          },
+          "news_topic": {
+            "description": "The news topic.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "qa_maths": {
+    "function": {
+      "description": "Solve a math question or calculation.",
+      "name": "qa_maths",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "qa_stock": {
+    "function": {
+      "description": "Get a stock price or market information.",
+      "name": "qa_stock",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "news_topic": {
+            "description": "The news topic.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "recommendation_events": {
+    "function": {
+      "description": "Recommend events or things to do.",
+      "name": "recommendation_events",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "movie_type": {
+            "description": "The movie genre.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "recommendation_locations": {
+    "function": {
+      "description": "Recommend places such as restaurants or shops.",
+      "name": "recommendation_locations",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "food_type": {
+            "description": "The kind of food or dish.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "recommendation_movies": {
+    "function": {
+      "description": "Recommend movies to watch.",
+      "name": "recommendation_movies",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "movie_name": {
+            "description": "The title of a movie.",
+            "type": "string"
+          },
+          "movie_type": {
+            "description": "The movie genre.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "social_post": {
+    "function": {
+      "description": "Post a message or complaint on social media.",
+      "name": "social_post",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "weather_descriptor": {
+            "description": "The weather condition, such as rain.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "social_query": {
+    "function": {
+      "description": "Check updates or activity on social media.",
+      "name": "social_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          },
+          "media_type": {
+            "description": "The a media or social platform.",
+            "type": "string"
+          },
+          "person": {
+            "description": "The name of a person.",
+            "type": "string"
+          },
+          "relation": {
+            "description": "The relationship to the user, such as mom.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "takeaway_order": {
+    "function": {
+      "description": "Order takeaway food or delivery.",
+      "name": "takeaway_order",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "drink_type": {
+            "description": "The kind of drink.",
+            "type": "string"
+          },
+          "food_type": {
+            "description": "The kind of food or dish.",
+            "type": "string"
+          },
+          "ingredient": {
+            "description": "The a cooking ingredient.",
+            "type": "string"
+          },
+          "meal_type": {
+            "description": "The a meal, such as dinner.",
+            "type": "string"
+          },
+          "order_type": {
+            "description": "The order type, such as delivery or takeaway.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "takeaway_query": {
+    "function": {
+      "description": "Ask about a takeaway order or restaurant delivery options.",
+      "name": "takeaway_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "food_type": {
+            "description": "The kind of food or dish.",
+            "type": "string"
+          },
+          "meal_type": {
+            "description": "The a meal, such as dinner.",
+            "type": "string"
+          },
+          "order_type": {
+            "description": "The order type, such as delivery or takeaway.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "transport_query": {
+    "function": {
+      "description": "Ask about public transport schedules or trips.",
+      "name": "transport_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "description": "The name of a business or restaurant.",
+            "type": "string"
+          },
+          "business_type": {
+            "description": "The type of business, such as pharmacy.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          },
+          "transport_name": {
+            "description": "The name of a train, bus or flight.",
+            "type": "string"
+          },
+          "transport_type": {
+            "description": "The mode of transport, such as train.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "transport_taxi": {
+    "function": {
+      "description": "Book a taxi or ride.",
+      "name": "transport_taxi",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          },
+          "transport_agency": {
+            "description": "The transport company.",
+            "type": "string"
+          },
+          "transport_type": {
+            "description": "The mode of transport, such as train.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "transport_ticket": {
+    "function": {
+      "description": "Book a train, bus or plane ticket.",
+      "name": "transport_ticket",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          },
+          "transport_descriptor": {
+            "description": "The description of a transport option.",
+            "type": "string"
+          },
+          "transport_name": {
+            "description": "The name of a train, bus or flight.",
+            "type": "string"
+          },
+          "transport_type": {
+            "description": "The mode of transport, such as train.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "transport_traffic": {
+    "function": {
+      "description": "Ask about traffic conditions on the road.",
+      "name": "transport_traffic",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  "weather_query": {
+    "function": {
+      "description": "Get the weather or forecast.",
+      "name": "weather_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The a date or day.",
+            "type": "string"
+          },
+          "event_name": {
+            "description": "The name of an event or reminder.",
+            "type": "string"
+          },
+          "general_frequency": {
+            "description": "The how often something happens, such as every day.",
+            "type": "string"
+          },
+          "place_name": {
+            "description": "The name of a place or location.",
+            "type": "string"
+          },
+          "time": {
+            "description": "The a clock time.",
+            "type": "string"
+          },
+          "timeofday": {
+            "description": "The part of the day, such as morning.",
+            "type": "string"
+          },
+          "weather_descriptor": {
+            "description": "The weather condition, such as rain.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+}

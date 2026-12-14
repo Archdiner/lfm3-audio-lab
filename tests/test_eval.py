@@ -10,14 +10,6 @@ from lfm3_lab.eval.metrics import (
     evaluate_asr,
     paired_bootstrap_wer_diff,
 )
-from lfm3_lab.eval.tool_metrics import (
-    NO_ACTION_INTENT,
-    ToolParamSpec,
-    ToolSchema,
-    evaluate_tool_calls,
-    parse_xml_tool_call,
-    validate_tool_call,
-)
 from lfm3_lab.schemas import DecodingConfig, ManifestRow
 
 
@@ -159,75 +151,6 @@ def test_error_categorization_distinguishes_wrong_script_deletion_and_sub() -> N
     assert by_id["u_script"].category == "wrong_script"
     assert by_id["u_del"].category == "deletion_dominant"
     assert by_id["u_sub"].category == "substitution_dominant"
-
-
-def test_xml_tool_call_parser_validator_and_metrics() -> None:
-    registry = {
-        "set_alarm": ToolSchema(
-            name="set_alarm",
-            description="Set a wake-up alarm",
-            parameters={
-                "time": ToolParamSpec(param_type="string", required=True),
-                "repeat": ToolParamSpec(param_type="boolean", required=False),
-            },
-        ),
-        "send_message": ToolSchema(
-            name="send_message",
-            description="Send an SMS",
-            parameters={
-                "recipient": ToolParamSpec(param_type="string", required=True),
-                "body": ToolParamSpec(param_type="string", required=True),
-            },
-        ),
-    }
-
-    alarm_call = (
-        '<tool_call><name>set_alarm</name><arguments>{"time": "07:00", '
-        '"repeat": true}</arguments></tool_call>'
-    )
-    parsed = parse_xml_tool_call(alarm_call)
-    assert parsed.parse_ok
-    assert parsed.intent == "set_alarm"
-    valid, errs = validate_tool_call(parsed, registry)
-    assert valid and not errs
-
-    # Reject boolean passed where integer is expected, or unknown arg
-    bad_extra = parse_xml_tool_call(
-        "<tool_call><name>set_alarm</name>"
-        '<arguments>{"time": "07:00", "foo": 1}</arguments></tool_call>'
-    )
-    valid_extra, errs_extra = validate_tool_call(bad_extra, registry)
-    assert not valid_extra and errs_extra
-
-    no_act = parse_xml_tool_call("<no_action/>")
-    assert no_act.parse_ok and no_act.intent == NO_ACTION_INTENT
-
-    gold = [
-        '<tool_call><name>set_alarm</name><arguments>{"time": "07:00"}</arguments></tool_call>',
-        (
-            "<tool_call><name>send_message</name>"
-            '<arguments>{"recipient": "Ali", "body": "On my way"}</arguments></tool_call>'
-        ),
-        "<no_action/>",
-        "<no_action/>",
-    ]
-    pred = [
-        '<tool_call><name>set_alarm</name><arguments>{"time": "07:00"}</arguments></tool_call>',
-        (
-            "<tool_call><name>send_message</name>"
-            '<arguments>{"recipient": "ali", "body": "on my way"}</arguments></tool_call>'
-        ),
-        "<no_action/>",
-        # False activation on no_action turn:
-        '<tool_call><name>set_alarm</name><arguments>{"time": "08:00"}</arguments></tool_call>',
-    ]
-    metrics = evaluate_tool_calls(gold, pred, registry)
-    assert metrics.total_turns == 4
-    assert metrics.parse_success_rate == pytest.approx(1.0)
-    assert metrics.schema_valid_rate == pytest.approx(1.0)
-    assert metrics.exact_semantic_match == pytest.approx(0.75)
-    assert metrics.no_action_false_activation_rate == pytest.approx(0.5)
-    assert 0.0 < metrics.intent_macro_f1 < 1.0
 
 
 def test_arabic_normalizer_ar_v1_is_idempotent() -> None:

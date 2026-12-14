@@ -37,3 +37,6 @@ lfm-stage-*.tgz
 *.mp3
 *.flac
 .DS_Store
+artifacts/track3/runs/*/raw/*slurp_tn*
+artifacts/track3/runs/*/failure_candidates.jsonl
+artifacts/track3/runs/*/raw/asr_slurp_tn.jsonl
