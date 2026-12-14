@@ -40,3 +40,4 @@ lfm-stage-*.tgz
 artifacts/track3/runs/*/raw/*slurp_tn*
 artifacts/track3/runs/*/failure_candidates.jsonl
 artifacts/track3/runs/*/raw/asr_slurp_tn.jsonl
+artifacts/track3/runs/*/examples.jsonl
