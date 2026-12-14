@@ -50,6 +50,8 @@ from lfm3_lab.eval.slurp_tools import (
 
 SEED_PREFIX = "diag-3a"
 PART_B_PER_SOURCE = 300
+# CC BY-NC-ND 4.0: committed manifests carry no labels; gold is rebuilt from the local cache.
+LABELS_NOT_COMMITTED: frozenset[str] = frozenset({"slurp_tn"})
 AUDIOFC_PARQUET = PinnedFile(AUDIOFC_DATASET, "dataset", AUDIOFC_REVISION, "data/v1.0.parquet")
 AUDIOFC_TAKE_ALL = (
     "clarification_required",
@@ -195,19 +197,19 @@ def build_part_b(out_dir: Path, metadata: Path) -> dict[PartBSource, list[dict[s
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(row.audio_bytes)
             transcripts.append({"id": row.item_id, "transcript": row.transcript})
-            manifest.append(
-                {
-                    "item_id": row.item_id,
-                    "source": source,
-                    "row_index": row.row_index,
-                    "speaker_group": row.speaker_group,
-                    "audio_relpath": str(rel),
-                    "audio_sha256": hashlib.sha256(row.audio_bytes).hexdigest(),
-                    "gold_intent": row.intent,
-                    "gold_call_sha256": call_sha256(gold_call(row.intent, row.slots)),
-                    "candidate_tools": candidate_tool_names(row.item_id, row.intent, names),
-                }
-            )
+            entry: dict[str, Any] = {
+                "item_id": row.item_id,
+                "source": source,
+                "row_index": row.row_index,
+                "speaker_group": row.speaker_group,
+                "audio_relpath": str(rel),
+                "audio_sha256": hashlib.sha256(row.audio_bytes).hexdigest(),
+                "candidate_tools": candidate_tool_names(row.item_id, row.intent, names),
+            }
+            if source not in LABELS_NOT_COMMITTED:
+                entry["gold_intent"] = row.intent
+                entry["gold_call_sha256"] = call_sha256(gold_call(row.intent, row.slots))
+            manifest.append(entry)
         _write_jsonl(out_dir / "manifests" / f"partb_{source}.jsonl", manifest)
         manifests[source] = manifest
     _write_jsonl(out_dir / "audio" / "partb" / "gold_transcripts.jsonl", transcripts)

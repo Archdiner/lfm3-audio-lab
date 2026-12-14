@@ -27,10 +27,16 @@ class PinnedFile:
     revision: str
     filename: str
 
+    local_only: bool = False
+
     def local_path(self) -> Path:
         return Path(
             hf_hub_download(
-                self.repo_id, self.filename, repo_type=self.repo_type, revision=self.revision
+                self.repo_id,
+                self.filename,
+                repo_type=self.repo_type,
+                revision=self.revision,
+                local_files_only=self.local_only,
             )
         )
 
@@ -48,7 +54,10 @@ SOURCE_FILES: dict[PartBSource, tuple[PinnedFile, ...]] = {
         PinnedFile(_MASSIVE[0], "dataset", _MASSIVE[1], f"ar-SA/test-0000{i}-of-00003.parquet")
         for i in range(3)
     ),
-    "slurp_tn": (PinnedFile(_TN[0], "dataset", _TN[1], "data/test-00000-of-00001.parquet"),),
+    # Read-only from the local HF cache: SLURP-TN is never re-downloaded or redistributed.
+    "slurp_tn": (
+        PinnedFile(_TN[0], "dataset", _TN[1], "data/test-00000-of-00001.parquet", local_only=True),
+    ),
 }
 
 SLURP_METADATA_URL = (

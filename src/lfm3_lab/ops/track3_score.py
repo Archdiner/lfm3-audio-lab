@@ -196,7 +196,7 @@ def score_part_b(raw: Path, track3: Path, out_dir: Path) -> dict[str, Any]:
         for item in manifest:
             row = upstream[item["item_id"]]
             call = gold_call(row.intent, row.slots)
-            if call_sha256(call) != item["gold_call_sha256"]:
+            if "gold_call_sha256" in item and call_sha256(call) != item["gold_call_sha256"]:
                 raise RuntimeError(f"gold drift for {item['item_id']}")
             golds[item["item_id"]] = call
         group_of = {m["item_id"]: m["speaker_group"] for m in manifest}
