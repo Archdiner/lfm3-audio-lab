@@ -26,43 +26,54 @@ encoder?**
 **Yes—decisively on multilingual spoken tool calling and abstention decision boundaries, with one
 clean, diagnosable trade-off on out-of-ontology JSON-Schema formatting:**
 
-1. **Zero-shot Tunisian Arabic–English code-switching (`SLURP-TN`, unseen dialect & dataset)**:
-   Native `s2a` reaches **`62.3%` tool accuracy** (`+39.0 pp ✓` vs base `23.3%`, **`+38.7 pp ✓` vs
-   Track 2A ASR LoRA `Arm A` `23.7%`**, **`+32.7 pp ✓` vs the Cohere→1.7B cascade `29.7%`**, and
-   `+19.3 pp` above even the zero-shot gold-text oracle `43.0%`), **`24.7%` exact call**
-   (`+22.0 pp ✓` vs `Arm A`, `+14.7 pp ✓` vs cascade), and **`17.0%` Arabic-script slot
-   preservation** (`0.0% → 17.0%`, `+7.1 pp ✓` vs cascade).
-2. **Speaker-disjoint Saudi Arabic (`Speech-MASSIVE ar-SA`, `0` speaker overlap)**:
+1. **Zero-shot Tunisian Arabic–English code-switching (`SLURP-TN`, unseen dialect & dataset; `6`
+   scenarios / `13` intents, `11` speakers)**:
+   Native `s2a` reaches **`62.3%` tool accuracy** (`+39.0 pp ✓` `[+25.9, +52.5]` vs base `23.3%`,
+   **`+38.7 pp ✓` vs Track 2A ASR LoRA `Arm A` `23.7%`**), **`24.7%` exact call** (`+22.0 pp ✓` vs
+   `Arm A`), and **`17.0%` Arabic-script slot preservation** (`0.0% → 17.0%`). Zero-shot text
+   reference baselines (`oracle` `43.0%`, Cohere `cascade` `29.7%`) are shown for context; equal-
+   ontology fine-tuned text controls (`oracle_ft` / `cascade_ft`) are queued next so cascade
+   comparisons do not conflate SLURP ontology adaptation with audio-to-action transfer. Note that
+   `SLURP-TN` covers `6` of `18` SLURP domains (`13` intents) across `11` speakers, so `62.3%` vs
+   `ar-SA`'s `43.7%` reflects a narrower label space and wider CI rather than Tunisian being easier.
+2. **Speaker-disjoint Saudi Arabic (`Speech-MASSIVE ar-SA`, `18` scenarios / `54` intents, `0`
+   speaker overlap)**:
    With only `505` positive Saudi Arabic speech clips (~43 min total Arabic audio) and a **frozen
    audio encoder**, native `s2a` jumps from `16.3%` (base) and `18.0%` (`Arm A`) to **`43.7%` tool
-   accuracy** (`+25.7 pp ✓` vs `Arm A`, matching/edging past the Cohere cascade at `40.7%`,
-   `+3.0 pp`, n.s.), **`11.0%` exact call** (`+9.3 pp ✓` vs `Arm A`, matching cascade `10.0%`), and
-   **`18.5%` Arabic-script slot preservation** (`0.0% → 18.5%`, `+7.2 pp ✓` vs cascade).
-   **Implication**: Track 3A's Arabic collapse was *not* purely an audio-encoder bottleneck—most of
-   the gap to the cascade was a decoder routing & script-translation habit that ASR-only LoRA
-   (`Arm A`) failed to bridge, while direct S2A SFT unlocked it in 1 epoch.
+   accuracy** (`+25.7 pp ✓` vs `Arm A`, matching the zero-shot Cohere cascade reference at `40.7%`,
+   `+3.0 pp`, n.s.), **`11.0%` exact call** (`+9.3 pp ✓` vs `Arm A`), and **`18.5%` Arabic-script
+   slot preservation** (`0.0% → 18.5%`). Tool routing and Arabic-script preservation broke through
+   first; full slot recall remains early-stage (`65.5%` marginal slot omission across `n=93`
+   correct-tool items vs base `79.5%` on `n=39`; paired `−26.8 pp ✓` on the `n=28` common
+   correct-tool intersection).
 3. **English ASR retention (`LibriSpeech test-clean[:500]`)**:
-   **`2.11% → 2.11%` WER (`+0.00 pp`, `p = 1.000`, CER `0.83% → 0.79%`)**—zero catastrophic ASR
-   forgetting, significantly cleaner than `Arm A` (`2.66%`, `s2a − Arm A = −0.55 pp ✓`, `p = 0.000`).
+   **`2.11% → 2.11%` WER (`+0.00 pp`, `p = 1.000`, CER `0.83% → 0.79%`)**—zero catastrophic English
+   ASR forgetting, significantly cleaner than `Arm A` (`2.66%`, `s2a − Arm A = −0.55 pp ✓`,
+   `p = 0.000`). *Note*: English ASR retention does not guarantee Arabic ASR retention; `FLEURS
+   ar_eg` (`416` clips) is queued next alongside `oracle_ft` / `cascade_ft`.
 4. **Out-of-ontology AudioFC (`400` scenarios) — Decision boundary up, strict JSON formatting down**:
    - **Anti-shortcut decision learning worked**: `decision_accuracy` rose **`78.2% → 83.2%`
      (`+5.0 pp ✓`, `p = 0.002`)**, `abstention_accuracy` jumped **`32.5% → 50.4%` (`+17.9 pp ✓`)**,
-     `no_applicable_tool` jumped **`75.0% → 97.5%`**, and `false_abstention_rate` held flat at
-     **`2.8% → 3.2%` (`+0.4 pp`, `p = 0.870`)**.
+     `no_applicable_tool` jumped **`75.0% → 97.5%`** (`39/40`), and `false_abstention_rate` held
+     flat at **`2.8% → 3.2%` (`+0.4 pp`, `p = 0.870`)**.
    - **Clarification cliff**: `clarification_gate_pass` rose **`11.7% → 33.3%` (`+21.7 pp ✓`)** vs
-     `base_clarify` (`13.3%`). Our deterministic `clarification_grounded_pass` scorer caught that 8
-     of 20 passes were generic `"no available tool"` refusals (mostly on vehicle `level` tools),
-     leaving **`12/60 = 20.0%` genuinely grounded missing-parameter questions** (`+8.3 pp`, nearly
-     doubling base `11.7%` and generalizing zero-shot to unseen parameter names like
-     `departure_date`, `relative_humidity_percent`, `check_out`, and `position_percent`).
+     `base_clarify` (`13.3%`). Our deterministic `clarification_grounded_pass` scorer caught that `8`
+     of `20` passes were generic `"no available tool"` refusals (7 on vehicle `level` tools,
+     reflecting stronger refusal eagerness), leaving **`12/60 = 20.0%` genuinely grounded
+     missing-parameter questions** (`+8.3 pp`, `95% CI [−3.3, +21.7]`, `p = 0.196`—encouraging
+     directional zero-shot transfer to unseen parameter names like `departure_date`,
+     `relative_humidity_percent`, `check_out`, and `position_percent`, not yet statistically
+     significant on `n=60`).
    - **Honest negative finding (`local_gate_pass`: `63.7% → 47.2%`, `−16.5 pp ✓`)**:
-     `structured_args_all_exact` dropped `66.8% → 42.1%` (`−24.7 pp ✓`), and parallel/sequential
-     tasks dropped (`single_turn_parallel_calls` `70.0% → 30.0%`, `multi_turn_parallel_calls`
-     `81.0% → 19.0%`, `sequential_dependent_calls` `60.0% → 39.0%`). Inspection of the failed calls
-     exposes one clear root cause: **SLURP's verbatim lowercase spoken strings** (`"october twelve"`,
+     `structured_args_all_exact` dropped `66.8% → 42.1%` (`−24.7 pp ✓`), and parallel/sequential/
+     confirmation tasks dropped (`single_turn_parallel_calls` `70.0% → 30.0%`,
+     `multi_turn_parallel_calls` `81.0% → 19.0%`, `confirmation_required` `60.0% → 27.5%`,
+     `sequential_dependent_calls` `60.0% → 39.0%`). Inspection of the failed calls exposes two
+     clean causes: (1) **SLURP's verbatim lowercase spoken strings** (`"october twelve"`,
      `"tomorrow at nine thirty am"`, `"four"`, `"usd"`, `"wh-2026-8847"`) bled into the AudioFC
      harness prompt, failing strict JSON-Schema validators (`format: "date"`, `type: "integer"`,
-     `^[A-Z]{3}$`), while SLURP's single-call distribution attenuated parallel/sequential calling.
+     `^[A-Z]{3}$`), and (2) the training mix had zero confirmation turns and zero sequential
+     tool-chaining traces.
 
 ---
 
@@ -196,16 +207,20 @@ eliminate two confounders in the initial `af2db78` draft:
 
 ---
 
-## Clear Next Architectural Step (Track 3C)
+## Clear Next Architectural Steps (Controls First, Then Track 3C)
 
-This experiment answers the core architectural question cleanly: **native speech-to-action post-training
-with a frozen audio encoder is decisively superior to ASR-only LoRA (`+25.7 pp` Saudi Arabic,
-`+38.7 pp` zero-shot Tunisian CS, `0.00 pp` English ASR loss) and matches or beats a dedicated
-commercial-ASR cascade on Arabic/Tunisian spoken tool calling.**
+This experiment establishes cleanly that **native speech-to-action post-training with a frozen audio
+encoder is decisively superior to ASR-only LoRA (`+25.7 pp` Saudi Arabic, `+38.7 pp` zero-shot
+Tunisian CS, `0.00 pp` English ASR loss)**. Before launching Track 3C, run two cheap controls
+(already wired in `src/lfm3_lab/ops/s2a_controls.py` and `barge/s2a_run.sh`):
 
-The AudioFC failure mode is equally clear and directly fixable in a follow-up **Track 3C** without
-touching the audio encoder:
-- **Never train SLURP verbatim-lowercase strings under the AudioFC `harness` prompt**—separate
-  schema-typed ISO-8601/integer/enum targets (from typed text/synthetic-speech tool calling +
-  multi-call/confirmation/sequential replay) from SLURP's verbatim string ontology, OR weight-merge
-  `s2a` with base (`alpha ∈ {0.5, 0.7}`) as a $0 retention sweep first!
+1. **Equal-ontology text control (`oracle_ft` & `cascade_ft`, ~$0.20)**: Fine-tune `LFM3-1.7B`
+   (text-only LoRA, 1 epoch = 195 steps) on the exact 3,115 `s2a-3b` gold transcripts and score on
+   locked Part B gold and `diag-3a` Cohere ASR transcripts, removing the zero-shot ontology confound.
+2. **Bilingual Arabic ASR canary (`FLEURS ar_eg`, 416 clips) + Linear Merge Sweep (`alpha ∈ {0.5,
+   0.7}`, ~$0.20)**: Verify whether `s2a` preserves Arabic ASR on demand and measure how much of
+   AudioFC's `63.7%` gate recovers for free via weight merging.
+3. **Track 3C (only if needed after merge sweep)**: Strictly separate prompt contracts (`partb` =
+   SLURP verbatim strings only; zero SLURP positives under `harness`) and add text-only
+   strictly-typed JSON-Schema replay (ISO-8601 dates, native ints/bools, enums, uppercase IDs,
+   parallel/sequential chains, confirmation turns) before investing in any synthetic TTS.
