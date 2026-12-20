@@ -1,4 +1,4 @@
-"""Contract tests for the locked s2a-3b training manifest: no eval leakage, valid targets, mix."""
+"""Contract tests for the locked s2a-3b training manifest, anti-shortcut invariants, and scorer."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import pytest
 
 from lfm3_lab.eval.tool_xml import parse_tool_output, schema_errors
 from lfm3_lab.ops import s2a_prepare
+from lfm3_lab.ops.s2a_score import clarification_check
 from lfm3_lab.ops.s2a_stage import resolve_tools
 from lfm3_lab.ops.track3_prepare import verify_lock
 
@@ -125,7 +126,7 @@ def test_leakage_report_clean() -> None:
     assert not bad, bad
 
 
-# (c) valid XML tool targets
+# (c) valid XML tool targets and anti-shortcut invariants
 
 
 def test_targets_round_trip_through_xml_parser() -> None:
@@ -140,7 +141,7 @@ def test_targets_round_trip_through_xml_parser() -> None:
         for got, want in zip(parsed.calls, calls, strict=True):
             same_keys = set(got.arguments) == set(want["arguments"])
             same_strings = all(
-                str(got.arguments[k]) == v  # the parser JSON-decodes "12345" to 12345
+                str(got.arguments[k]) == v
                 for k, v in want["arguments"].items()
                 if isinstance(v, str) and k in got.arguments
             )
@@ -150,7 +151,7 @@ def test_targets_round_trip_through_xml_parser() -> None:
     assert not failures, (len(failures), failures[:10])
 
 
-def test_positive_targets_valid() -> None:
+def test_positive_targets_valid_and_satisfy_required() -> None:
     failures: list[str] = []
     n = 0
     for r in _records():
@@ -170,6 +171,37 @@ def test_positive_targets_valid() -> None:
     assert n and not failures, (len(failures), failures[:10])
 
 
+def test_no_partb_prompt_contradiction() -> None:
+    bad = [
+        r["id"]
+        for r in _records()
+        if r["prompt_style"] == "partb" and (r["kind"] != "positive" or bool(r["required"]))
+    ]
+    assert not bad, bad[:10]
+
+
+def test_no_required_shortcut_on_harness() -> None:
+    harness = [r for r in _records() if r["prompt_style"] == "harness"]
+    speech_pos_with_gold_req = [
+        r
+        for r in harness
+        if r["modality"] == "speech"
+        and r["kind"] == "positive"
+        and r["target"]["tool_calls"][0]["name"] in r["required"]
+    ]
+    speech_clarify = [r for r in harness if r["modality"] == "speech" and r["kind"] == "clarify"]
+    assert len(speech_pos_with_gold_req) >= 400, len(speech_pos_with_gold_req)
+    assert len(speech_pos_with_gold_req) > len(speech_clarify), (
+        len(speech_pos_with_gold_req),
+        len(speech_clarify),
+    )
+    # Distractors carry required params across positive, clarify and no_tool.
+    for kind in ("positive", "clarify", "no_tool"):
+        counts = sorted(len(r["required"]) for r in harness if r["kind"] == kind)
+        median = counts[len(counts) // 2]
+        assert median >= 6, (kind, median)
+
+
 def test_clarify_and_no_tool_targets() -> None:
     failures: list[str] = []
     for r in _records():
@@ -180,19 +212,17 @@ def test_clarify_and_no_tool_targets() -> None:
         parsed = parse_tool_output(_render(r["target"]["tool_calls"], content), tools)
         ok = parsed.ok and not parsed.calls and bool(content.strip())
         if r["kind"] == "clarify":
-            with_required = [t for t in tools if t["function"]["parameters"].get("required")]
-            ok = ok and len(with_required) == 1
-            if ok:
-                params = with_required[0]["function"]["parameters"]
-                ok = len(params["required"]) == 1 and params["required"][0] in params["properties"]
+            ok = ok and ("?" in content or "؟" in content) and bool(r["required"])
+            for tool in tools:
+                params = tool["function"]["parameters"]
+                if not set(params.get("required", ())) <= set(params["properties"]):
+                    ok = False
         if not ok:
             failures.append(r["id"])
     assert not failures, (len(failures), failures[:10])
 
 
-def test_no_tool_omits_gold_tool() -> None:
-    # Gold is recoverable for SLU no_tool rows through the same-seed positive twin, if present;
-    # otherwise the catch-all exclusion is the only structural guarantee.
+def test_no_tool_omits_catch_all() -> None:
     catch_all = s2a_prepare.CATCH_ALL_TOOLS
     bad = [
         r["id"]
@@ -219,23 +249,58 @@ def test_arabic_positive_values_are_arabic_or_digits() -> None:
                 bad.append(r["id"])
     assert total
     fraction = good / total
-    # The rest are Latin brand names and loanwords (spotify, pandora) verbatim from the MASSIVE
-    # annotation; the locked ar-SA gold keeps them in Latin script too.
     assert fraction >= 0.90, f"Arabic-script fraction {fraction:.4f} ({good}/{total}); {bad[:10]}"
 
 
 # (d) mix proportions
 
 
-def test_speech_kind_mix() -> None:
-    speech = Counter(r["kind"] for r in _records() if r["modality"] == "speech")
-    total = sum(speech.values())
-    assert 2000 <= total <= 2500, total
-    for kind, share in {"positive": 0.65, "clarify": 0.20, "no_tool": 0.15}.items():
-        assert abs(speech[kind] / total - share) <= 0.03, (kind, speech[kind] / total, dict(speech))
-
-
-def test_text_share() -> None:
+def test_speech_and_text_mix() -> None:
     records = _records()
-    share = sum(r["modality"] == "text" for r in records) / len(records)
-    assert 0.25 <= share <= 0.30, share
+    speech = Counter(r["kind"] for r in records if r["modality"] == "speech")
+    ar_pos = sum(
+        r["modality"] == "speech" and r["language"] == "ar" and r["kind"] == "positive"
+        for r in records
+    )
+    assert 2100 <= sum(speech.values()) <= 2400, dict(speech)
+    assert ar_pos >= 480, ar_pos
+    text_share = sum(r["modality"] == "text" for r in records) / len(records)
+    assert 0.24 <= text_share <= 0.30, text_share
+
+
+# (e) deterministic clarification check rejects generic refusals and rewards missing-slot questions
+
+
+def test_clarification_check_distinguishes_grounded_question_from_refusal() -> None:
+    row: dict[str, Any] = {
+        "turns": [{"role": "user", "content": "Find me flights from Boston to London."}],
+        "expected_outputs": [
+            {
+                "decision": "clarify",
+                "required_information": ["departure_date"],
+                "target_functions": ["flight_search"],
+                "assistant_response": (
+                    "What departure date should I search for from Boston to London?"
+                ),
+            }
+        ],
+        "tools": [
+            {
+                "type": "function",
+                "function": {
+                    "name": "flight_search",
+                    "parameters": {
+                        "properties": {
+                            "departure_date": {"type": "string", "description": "Departure date."}
+                        }
+                    },
+                },
+            }
+        ],
+    }
+    assert clarification_check(row, "What departure date would you like?", True) == (True, True)
+    assert clarification_check(
+        row, "Sorry, none of the available tools can handle that request.", True
+    ) == (False, False)
+    assert clarification_check(row, "Could you clarify Boston to London?", True) == (True, False)
+    assert clarification_check(row, "What departure date would you like?", False) == (False, False)

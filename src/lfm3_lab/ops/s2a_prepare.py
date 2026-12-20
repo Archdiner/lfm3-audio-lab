@@ -4,15 +4,22 @@ Every example is one conversation prefix, one tool list and one structured assis
 trainer renders them through the official LFM3 chat template, so targets are the exact XML the
 model emits at inference.
 
-Speech (about 2,300 clips): SLURP English train and Speech-MASSIVE ar-SA `train_115` + `validation`.
+Speech (~2,270 clips): SLURP English train and Speech-MASSIVE ar-SA `train_115` + `validation`.
 Arabic speakers are disjoint from every Speech-MASSIVE test speaker. SLURP splits by sentence, so
 English shares speakers with SLURP test: English clips are clip-, audio- and text-disjoint from the
 locked test set, and the speaker overlap is reported. No utterance text equals a test utterance.
-Kinds: positive calls (65%), clarification mutations (20%: one extra required parameter the
-audio never mentions), no-applicable-tool
-declines (15%: the gold tool removed). Text replay (about 28% of all examples): SLURP train
-transcripts in the same three kinds, plus Hermes function-calling traces with tool results
-(Apache-2.0) for the call, result, continue loop. Nothing from AudioFC or SLURP-TN is read.
+
+Anti-shortcut schema design:
+- `clarify` and `no_tool` always use the AudioFC harness prompt (never the Part B "call exactly one
+  tool" prompt). `partb` is used strictly on `positive` rows with `required={}`, matching Part B.
+- On `harness` rows (`positive`, `clarify`, `no_tool`), distractor tools carry empirical core slots
+  in `required` (derived from >=15% training-pool frequency), mirroring AudioFC's 8-20 required
+  schemas. `harness` `positive` rows mark spoken slots as `required` on the gold tool, and `clarify`
+  rows pair the missing core slot with an already-spoken slot when present, so the model must listen
+  to the audio to distinguish satisfied vs missing required parameters.
+
+Text replay (~27%): SLURP train transcripts plus Hermes function-calling traces (Apache-2.0).
+Nothing from AudioFC or SLURP-TN is read.
 
 Run `python -m lfm3_lab.ops.s2a_prepare` to build, `--verify` to re-check the leakage guards.
 """
@@ -23,7 +30,7 @@ import argparse
 import hashlib
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -45,7 +52,7 @@ from lfm3_lab.eval.slurp_tools import (
 )
 from lfm3_lab.ops.track3_prepare import slurp_metadata
 
-RUN = "s2a-3b"
+RUN = "s2a-3b-v2"
 SLURP = ("marcel-gohsen/slurp", "6ee060bbac668abfd2f32d8fefb980d1699c32b5")
 SLURP_TRAIN_FILES = tuple(f"data/train-0000{i}-of-00006.parquet" for i in range(2))
 MASSIVE = ("FBK-MT/Speech-MASSIVE", "ff792febc16187a21e5bca38fb02a55daf91dc05")
@@ -57,14 +64,11 @@ MASSIVE_TRAIN_FILES = (
 HERMES = ("NousResearch/hermes-function-calling-v1", "dae3e1d28cfbcf4b915c04ea1e072030529b4bda")
 HERMES_FILE = "func-calling.json"
 
-EN_SPEECH_QUOTA = {
-    "positive": 1065,
-    "clarify": 320,
-    "no_tool": 248,
-}  # Arabic: whole pool, same shares
-TEXT_QUOTA = {"positive": 320, "clarify": 100, "no_tool": 75}
+EN_SPEECH_QUOTA = {"positive": 1100, "clarify": 330, "no_tool": 220}
+AR_KIND_SHARE = {"positive": 0.80, "clarify": 0.10, "no_tool": 0.10}
+TEXT_QUOTA = {"positive": 300, "clarify": 90, "no_tool": 60}
 HERMES_QUOTA = {"replay_call": 250, "replay_followup": 150}
-KIND_SHARE = {"positive": 0.65, "clarify": 0.20, "no_tool": 0.15}
+MIN_CORE_SLOT_RATE = 0.15
 MIN_TOOLS, MAX_TOOLS = 10, 20
 CATCH_ALL_TOOLS = frozenset({"general_quirky", "qa_factoid"})
 HERMES_SYSTEM = (
@@ -72,11 +76,29 @@ HERMES_SYSTEM = (
     "their results; otherwise reply in plain text."
 )
 
-CLARIFY_EN = "Sure. Could you tell me the {name}?"
-CLARIFY_AR = "تمام. ممكن تحدد {name}؟"
-DECLINE = {
-    "en": "Sorry, none of the available tools can do that.",
-    "ar": "عذراً، لا توجد أداة متاحة لتنفيذ هذا الطلب.",
+CLARIFY_TEMPLATES: dict[str, tuple[str, ...]] = {
+    "en": (
+        "Could you tell me the {name}?",
+        "What {name} would you like me to use?",
+        "Sure—what {name} should I use?",
+        "Before I do that, could you specify the {name}?",
+    ),
+    "ar": (
+        "ممكن تحدد {name}؟",
+        "وش {name} المطلوب؟",
+        "تمام، ممكن تعطيني {name}؟",
+    ),
+}
+DECLINE_TEMPLATES: dict[str, tuple[str, ...]] = {
+    "en": (
+        "Sorry, none of the available tools can handle that request.",
+        "I don't have a tool available to do that.",
+        "Sorry, there isn't an available tool for that action.",
+    ),
+    "ar": (
+        "عذراً، لا توجد أداة متاحة لتنفيذ هذا الطلب.",
+        "آسف، ما عندي أداة متاحة لهذا الطلب.",
+    ),
 }
 SLOT_NAMES_AR: dict[str, str] = {
     "alarm_type": "نوع المنبه",
@@ -182,7 +204,6 @@ def test_exclusions(metadata: Path) -> dict[str, set[str]]:
         for row in iter_source_rows(source, slurp_metadata=metadata):
             speakers.add(row.speaker_group)
             texts.add(" ".join(row.transcript.casefold().split()))
-    # iter_source_rows keeps one headset take per SLURP sentence; add every take's speaker.
     meta = json.loads(metadata.read_text(encoding="utf-8"))
     test_ids = {
         int(str(x))
@@ -251,6 +272,28 @@ def iter_massive_train() -> Iterator[Utterance]:
             )
 
 
+def core_slots_by_intent(
+    pool: Sequence[Utterance], catalog: Mapping[str, Any], min_rate: float = MIN_CORE_SLOT_RATE
+) -> dict[str, list[str]]:
+    """Slots occurring in >= min_rate of training-pool utterances per intent, descending."""
+    intent_n: Counter[str] = Counter()
+    slot_n: dict[str, Counter[str]] = defaultdict(Counter)
+    for u in pool:
+        intent_n[u.intent] += 1
+        for slot, _ in u.slots:
+            slot_n[u.intent][slot] += 1
+    out: dict[str, list[str]] = {}
+    for intent, total in intent_n.items():
+        props = set(catalog[intent]["function"]["parameters"]["properties"])
+        ranked = sorted(
+            (s for s, c in slot_n[intent].items() if s in props and c / total >= min_rate),
+            key=lambda s: (-slot_n[intent][s], s),
+        )
+        if ranked:
+            out[intent] = ranked
+    return out
+
+
 def candidate_tools(key: str, gold: str, names: Sequence[str], *, include_gold: bool) -> list[str]:
     """10-20 tools: gold (unless declined) plus same-scenario siblings, then seeded fill."""
     k = _int(f"k:{key}", MIN_TOOLS, MAX_TOOLS)
@@ -267,12 +310,20 @@ def candidate_tools(key: str, gold: str, names: Sequence[str], *, include_gold: 
     return sorted(chosen, key=lambda n: _rank(f"order:{key}:{n}"))
 
 
-def clarify_parameter(u: Utterance, catalog: Mapping[str, Any]) -> str | None:
-    present = {slot for slot, _ in u.slots}
-    options = [
-        p for p in catalog[u.intent]["function"]["parameters"]["properties"] if p not in present
-    ]
-    return min(options, key=lambda p: _rank(f"req:{u.item_id}:{p}")) if options else None
+def _distractor_required(
+    key: str, tools: Sequence[str], gold: str, core_slots: Mapping[str, Sequence[str]]
+) -> dict[str, list[str]]:
+    """Assign 1-2 empirical core slots as `required` on ~75% of distractor tools."""
+    required: dict[str, list[str]] = {}
+    for name in tools:
+        if name == gold or name not in core_slots:
+            continue
+        if _int(f"dreq:{key}:{name}", 0, 3) == 0:
+            continue
+        options = sorted(core_slots[name], key=lambda s: _rank(f"dslot:{key}:{name}:{s}"))
+        count = min(len(options), _int(f"dcnt:{key}:{name}", 1, 2))
+        required[name] = sorted(options[:count])
+    return required
 
 
 def _system(style: str, language: str, key: str) -> str:
@@ -291,31 +342,49 @@ def _system(style: str, language: str, key: str) -> str:
 
 
 def slu_example(
-    u: Utterance, kind: str, modality: str, catalog: Mapping[str, Any], audio_root: Path
+    u: Utterance,
+    kind: str,
+    modality: str,
+    catalog: Mapping[str, Any],
+    core_slots: Mapping[str, Sequence[str]],
+    audio_root: Path,
 ) -> dict[str, Any] | None:
     names = sorted(catalog)
     key = f"{kind}:{modality}:{u.item_id}"
-    style = "partb" if int(_rank(f"style:{key}"), 16) % 2 == 0 else "harness"
+    harness_cut = 12 if u.language == "en" else 7  # 60% EN / 35% AR harness
+    style = (
+        "harness" if kind != "positive" or _int(f"style:{key}", 0, 19) < harness_cut else "partb"
+    )
     tools = candidate_tools(key, u.intent, names, include_gold=kind != "no_tool")
-    required: dict[str, str] = {}
+    required = _distractor_required(key, tools, u.intent, core_slots) if style == "harness" else {}
+    spoken = sorted({slot for slot, _ in u.slots})
     target: dict[str, Any]
     if kind == "positive":
+        if style == "harness" and spoken:
+            ordered = sorted(spoken, key=lambda s: _rank(f"greq:{key}:{s}"))
+            required[u.intent] = sorted(ordered[: min(len(ordered), _int(f"gcnt:{key}", 1, 2))])
         target = {"content": "", "tool_calls": [{"name": u.intent, "arguments": dict(u.slots)}]}
     elif kind == "clarify":
-        param = clarify_parameter(u, catalog)
-        if param is None:
+        missing_options = [s for s in core_slots.get(u.intent, ()) if s not in spoken]
+        if not missing_options:
             return None
-        required = {u.intent: param}
-        question = (
-            CLARIFY_AR.format(name=SLOT_NAMES_AR[param])
-            if u.language == "ar"
-            else CLARIFY_EN.format(name=param.replace("_", " "))
-        )
-        target = {"content": question, "tool_calls": []}
+        missing = min(missing_options, key=lambda p: _rank(f"req:{u.item_id}:{p}"))
+        gold_req = [missing]
+        if spoken:
+            gold_req.append(min(spoken, key=lambda p: _rank(f"keep:{u.item_id}:{p}")))
+        required[u.intent] = sorted(gold_req)
+        templates = CLARIFY_TEMPLATES[u.language]
+        template = templates[_int(f"tpl:{key}", 0, len(templates) - 1)]
+        label = SLOT_NAMES_AR[missing] if u.language == "ar" else missing.replace("_", " ")
+        target = {"content": template.format(name=label), "tool_calls": []}
     else:
-        target = {"content": DECLINE[u.language], "tool_calls": []}
+        templates = DECLINE_TEMPLATES[u.language]
+        target = {
+            "content": templates[_int(f"dec:{key}", 0, len(templates) - 1)],
+            "tool_calls": [],
+        }
     record: dict[str, Any] = {
-        "id": f"{key}",
+        "id": key,
         "kind": kind,
         "modality": modality,
         "source": u.source,
@@ -325,7 +394,7 @@ def slu_example(
         "system": _system(style, u.language, key),
         "prompt_style": style,
         "tools": tools,
-        "required": required,
+        "required": dict(sorted(required.items())),
         "history": [],
         "user_text": u.transcript if modality == "text" else None,
         "audio_relpath": None,
@@ -451,8 +520,6 @@ def build(repo_root: Path) -> dict[str, Any]:
     excluded = test_exclusions(metadata)
 
     def allowed(u: Utterance) -> bool:
-        # SLURP splits by sentence, not speaker: train shares nearly every test speaker. English is
-        # clip-, sha- and text-disjoint (speaker overlap is reported); Arabic is speaker-disjoint.
         speaker_ok = u.language == "en" or u.speaker_group not in excluded["speakers"]
         return (
             _eligible(u)
@@ -464,7 +531,8 @@ def build(repo_root: Path) -> dict[str, Any]:
 
     english = [u for u in iter_slurp_train(metadata) if allowed(u)]
     arabic = [u for u in iter_massive_train() if allowed(u)]
-    ar_quota = {k: round(len(arabic) * share) for k, share in KIND_SHARE.items()}
+    core_slots = core_slots_by_intent([*english, *arabic], catalog)
+    ar_quota = {k: round(len(arabic) * share) for k, share in AR_KIND_SHARE.items()}
     ar_quota["positive"] = len(arabic) - ar_quota["clarify"] - ar_quota["no_tool"]
 
     records: list[dict[str, Any]] = []
@@ -479,9 +547,9 @@ def build(repo_root: Path) -> dict[str, Any]:
     ):
         for kind, utterances in groups.items():
             for u in utterances:
-                rec = slu_example(u, kind, modality, catalog, track3)
+                rec = slu_example(u, kind, modality, catalog, core_slots, track3)
                 if rec is None:
-                    rec = slu_example(u, "positive", modality, catalog, track3)
+                    rec = slu_example(u, "positive", modality, catalog, core_slots, track3)
                 assert rec is not None
                 records.append(rec)
                 counts[f"{modality}:{u.language}:{rec['kind']}"] += 1
@@ -495,9 +563,20 @@ def build(repo_root: Path) -> dict[str, Any]:
         "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records),
         encoding="utf-8",
     )
+    harness_gold_req = Counter(
+        f"{r['modality']}:{r['kind']}"
+        for r in records
+        if r["prompt_style"] == "harness"
+        and (
+            (r["kind"] == "positive" and r["target"]["tool_calls"][0]["name"] in r["required"])
+            or (r["kind"] == "clarify" and bool(r["required"]))
+        )
+    )
     summary = {
         "n_examples": len(records),
         "counts": dict(sorted(counts.items())),
+        "harness_gold_required": dict(sorted(harness_gold_req.items())),
+        "core_slot_intents": len(core_slots),
         "pool": {"english_eligible": len(english), "arabic_eligible": len(arabic)},
         "manifest_sha256": sha256_file(out),
     }

@@ -38,7 +38,7 @@ from lfm3_lab.train.s2a_collator import ToolSFTExample, collate_tool_example
 from lfm3_lab.train.trainer import DeterministicLazyBatchStream, PreparedBatch, SFTTrainer
 
 ARM_NAME = "s2a-3b-lm-lora"
-EPOCHS = 3
+EPOCHS = 2
 WARMUP_FRACTION = 0.03
 CONFIG = TrainConfig(
     lora_r=16,
@@ -73,8 +73,9 @@ def resolve_tools(record: Mapping[str, Any], catalog: Mapping[str, Any]) -> list
     for entry in record["tools"]:
         tool = json.loads(json.dumps(catalog[entry] if isinstance(entry, str) else entry))
         name = tool["function"]["name"]
-        if name in record["required"]:
-            tool["function"]["parameters"]["required"] = [record["required"][name]]
+        req = record["required"].get(name)
+        if req:
+            tool["function"]["parameters"]["required"] = list(req)
         tools.append(tool)
     return tools
 
@@ -121,7 +122,10 @@ def train(root: Path, out: Path, max_steps_override: int) -> dict[str, Any]:
     ]
     device, dtype = default_device_and_dtype()
     base, processor = load_lfm3_model_and_processor(device=device, dtype=dtype)
+    base.config.use_cache = False
     model = apply_lora_and_freeze_audio(base, CONFIG)
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
     optimizer = torch.optim.AdamW(build_optimizer_param_groups(model, CONFIG))
     steps_per_epoch = math.ceil(len(records) / CONFIG.effective_batch_size)
     max_steps = max_steps_override or steps_per_epoch * EPOCHS

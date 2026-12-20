@@ -40,20 +40,23 @@ assert hashlib.sha256(open(path, "rb").read()).hexdigest() == pin["sha256"]
 print(path)
 PY
 )
-    log start:eval
+    SHARDS=$(python3 -c "import torch; gb = torch.cuda.get_device_properties(0).total_memory / 1024**3; print(3 if gb >= 22 else 2)")
+    log "start:eval:shards=$SHARDS"
     pids=()
-    for i in 0 1 2; do
-      "${S2A[@]}" eval --out "$OUT/raw" --audiofc-parquet "$PARQUET" --shard $i --num-shards 3 > "$LOGS/eval.$i.log" 2>&1 & pids+=($!)
+    for ((i = 0; i < SHARDS; i++)); do
+      "${S2A[@]}" eval --out "$OUT/raw" --audiofc-parquet "$PARQUET" --shard "$i" --num-shards "$SHARDS" > "$LOGS/eval.$i.log" 2>&1 & pids+=($!)
     done
     rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
     log "end:eval:rc=$rc"
+    (( rc == 0 )) || exit "$rc"
     log start:canary
     CAN=("${S2A[@]}" canary --out "$OUT/canary" --librispeech-manifest artifacts/urdu/manifests/librispeech_test_clean.jsonl --canary-n 500)
     rc=0
     "${CAN[@]}" --system base > "$LOGS/canary.base.log" 2>&1 || rc=1
     pids=()
-    for sys in arm_a s2a; do "${CAN[@]}" --system $sys > "$LOGS/canary.$sys.log" 2>&1 & pids+=($!); done
+    for sys in arm_a s2a; do "${CAN[@]}" --system "$sys" > "$LOGS/canary.$sys.log" 2>&1 & pids+=($!); done
     for p in "${pids[@]}"; do wait "$p" || rc=1; done
-    log "end:canary:rc=$rc" ;;
+    log "end:canary:rc=$rc"
+    (( rc == 0 )) || exit "$rc" ;;
 esac
 log "phase_done:$PHASE"

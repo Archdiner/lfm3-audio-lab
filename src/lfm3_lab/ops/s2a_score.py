@@ -1,7 +1,8 @@
-"""Score s2a-3b against base, Track 2A Arm A and the cascade with the unchanged diag-3a grader.
+"""Score s2a-3b against base, base_clarify, Track 2A Arm A and the cascade.
 
-Baseline outputs come from the diag-3a run directory; s2a outputs from the s2a-3b run directory.
-Writes `summary.json` and `examples.jsonl` (gitignored; it quotes transcripts) to the s2a run dir.
+Uses the unchanged diag-3a grader plus a deterministic grounded-clarification check (zero LLM
+judge) so blind refusals cannot inflate `clarification_required`. Writes `summary.json` and
+`examples.jsonl` (gitignored; it quotes transcripts) to the s2a run dir.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from typing import Any
 import jiwer
 import numpy as np
 import pyarrow.parquet as pq
+from audio_fc.interaction import decode_row
 
 from lfm3_lab.data.normalize import normalize_text
 from lfm3_lab.data.qa import load_manifest_jsonl
@@ -36,7 +38,58 @@ from lfm3_lab.ops.track3_score import (
 )
 
 ARABIC = re.compile("[؀-ۿ]")
-AFC_SYSTEMS = {"base": "base_default", "arm_a": "arm_a", "s2a": "s2a"}
+WORD_RE = re.compile(r"[a-z0-9]+")
+REFUSAL_RE = re.compile(
+    r"\b(?:no(?:ne of the)? (?:available )?tools?|don't have (?:a |any )?tool|"
+    r"cannot (?:complete|perform|handle|do)|unable to|isn't an available tool)\b",
+    re.IGNORECASE,
+)
+STOPWORDS = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "that",
+        "this",
+        "from",
+        "you",
+        "your",
+        "would",
+        "like",
+        "should",
+        "what",
+        "which",
+        "please",
+        "could",
+        "tell",
+        "give",
+        "use",
+        "specify",
+        "provide",
+        "want",
+        "need",
+        "are",
+        "can",
+        "have",
+        "has",
+        "not",
+        "any",
+        "all",
+        "one",
+        "set",
+        "get",
+        "about",
+        "into",
+        "how",
+    }
+)
+AFC_SYSTEMS = {
+    "base": "base_default",
+    "base_clarify": "base_clarify",
+    "arm_a": "arm_a",
+    "s2a": "s2a",
+}
 PB_SYSTEMS = {
     "oracle": "oracle",
     "cascade": "cascade",
@@ -46,44 +99,149 @@ PB_SYSTEMS = {
 }
 COMPARE_TO = ("base", "arm_a", "cascade")
 
-AFC_EXTRA: dict[str, Metric] = {
-    "clarification_gate_pass": lambda g: (
-        float(g.local_gate_pass) if g.task == "clarification_required" else None
-    ),
-    "sequential_gate_pass": lambda g: (
-        float(g.local_gate_pass) if g.task == "sequential_dependent_calls" else None
-    ),
-}
-
 
 def _paths(raw_dirs: Sequence[Path], pattern: str) -> list[Path]:
     return sorted(p for d in raw_dirs for p in d.glob(pattern))
 
 
-def score_audiofc(raw_dirs: Sequence[Path], track3: Path) -> dict[str, Any]:
+def _content_tokens(text: str) -> set[str]:
+    return {
+        tok
+        for tok in WORD_RE.findall(text.replace("_", " ").casefold())
+        if len(tok) >= 3 and tok not in STOPWORDS
+    }
+
+
+def clarification_check(
+    decoded_row: Mapping[str, Any], reply: str | None, local_gate_pass: bool
+) -> tuple[bool, bool]:
+    """Return `(asks_question, grounded_pass)` for one AudioFC `clarification_required` row.
+
+    `asks_question` requires passing `score_local`, asking a question (`?`), and not emitting a
+    generic no-tool refusal. `grounded_pass` additionally requires overlapping content tokens with
+    the missing `required_information` name, its tool-schema description/enum, or the reference
+    clarification reply (excluding words already in the user turns so echoing does not pass).
+    """
+    text = (reply or "").strip()
+    asks_question = local_gate_pass and "?" in text and REFUSAL_RE.search(text) is None
+    if not asks_question:
+        return False, False
+    target = decoded_row["expected_outputs"][0]
+    req_info: list[str] = list(target.get("required_information", ()))
+    target_funcs = set(target.get("target_functions", ()))
+    tools_by_name = {t["function"]["name"]: t["function"] for t in decoded_row["tools"]}
+
+    schema_tokens: set[str] = set()
+    for param in req_info:
+        schema_tokens |= _content_tokens(param)
+        for fn in target_funcs:
+            prop = tools_by_name.get(fn, {}).get("parameters", {}).get("properties", {}).get(param)
+            if not isinstance(prop, Mapping):
+                continue
+            if isinstance(prop.get("description"), str):
+                schema_tokens |= _content_tokens(prop["description"])
+            for val in prop.get("enum", ()):
+                schema_tokens |= _content_tokens(str(val))
+
+    user_tokens = _content_tokens(
+        " ".join(t["content"] for t in decoded_row["turns"] if t["role"] == "user")
+    )
+    ref_tokens = _content_tokens(str(target.get("assistant_response", ""))) - user_tokens
+    expected_tokens = schema_tokens | ref_tokens
+    reply_tokens = _content_tokens(text)
+    grounded = bool(reply_tokens & expected_tokens) if expected_tokens else True
+    return True, grounded
+
+
+def score_audiofc(
+    raw_dirs: Sequence[Path], track3: Path
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ids = [
         json.loads(x)["id"]
         for x in (track3 / "manifests/audiofc_slice.jsonl").read_text().splitlines()
     ]
     table = pq.read_table(AUDIOFC_PARQUET.local_path(), columns=AUDIOFC_ROW_COLUMNS)
     rows = {r["id"]: r for r in table.to_pylist() if r["id"] in set(ids)}
-    metrics = {**AUDIOFC_METRICS, **AFC_EXTRA}
+    decoded_rows = {i: decode_row(dict(rows[i])) for i in ids}
     group_of = {i: i for i in ids}
-    grades: dict[str, dict[str, Any]] = {}
+
+    per: dict[str, dict[str, dict[str, Any]]] = {}
+    replies: dict[str, dict[str, str | None]] = {}
     for name, stem in AFC_SYSTEMS.items():
         records = _read_jsonl(_paths(raw_dirs, f"audiofc__{stem}__shard*.jsonl"))
-        if records:
-            grades[name] = {i: grade_audiofc(rows[i], records[i]) for i in ids if i in records}
-    out: dict[str, Any] = {"systems": {}, "deltas": {}}
-    for name, g in grades.items():
-        out["systems"][name] = {**_metric_block(g, group_of, metrics), "n": len(g)}
-    if "s2a" in grades:
-        for ref in ("base", "arm_a"):
-            if ref in grades:
-                out["deltas"][f"s2a_minus_{ref}"] = _deltas(
-                    grades[ref], grades["s2a"], group_of, metrics
-                )
-    return out
+        if not records:
+            continue
+        per[name] = {}
+        replies[name] = {}
+        for i in ids:
+            if i not in records:
+                continue
+            g = grade_audiofc(rows[i], records[i])
+            reply = records[i].get("response_text")
+            replies[name][i] = reply if isinstance(reply, str) else None
+            asks: float | None = None
+            grounded: float | None = None
+            if g.task == "clarification_required":
+                q, ok = clarification_check(decoded_rows[i], replies[name][i], g.local_gate_pass)
+                asks, grounded = float(q), float(ok)
+            per[name][i] = {
+                **asdict(g),
+                "clarification_asks_question": asks,
+                "clarification_grounded_pass": grounded,
+            }
+
+    metrics: dict[str, Metric] = {
+        **{k: _wrap(fn) for k, fn in AUDIOFC_METRICS.items()},
+        "clarification_gate_pass": lambda d: (
+            float(d["local_gate_pass"]) if d["task"] == "clarification_required" else None
+        ),
+        "clarification_asks_question": lambda d: d["clarification_asks_question"],
+        "clarification_grounded_pass": lambda d: d["clarification_grounded_pass"],
+        "sequential_gate_pass": lambda d: (
+            float(d["local_gate_pass"]) if d["task"] == "sequential_dependent_calls" else None
+        ),
+    }
+
+    out: dict[str, Any] = {"systems": {}, "by_task": {}, "deltas": {}}
+    for name, items in per.items():
+        out["systems"][name] = {**_metric_block(items, group_of, metrics), "n": len(items)}
+        tasks = sorted({d["task"] for d in items.values()})
+        out["by_task"][name] = {
+            t: float(np.mean([d["local_gate_pass"] for d in items.values() if d["task"] == t]))
+            for t in tasks
+        }
+    if "s2a" in per:
+        for ref in ("base", "base_clarify", "arm_a"):
+            if ref in per:
+                out["deltas"][f"s2a_minus_{ref}"] = _deltas(per[ref], per["s2a"], group_of, metrics)
+
+    clar_examples: list[dict[str, Any]] = []
+    present = [s for s in ("base", "base_clarify", "arm_a", "s2a") if s in per]
+    for i in ids:
+        if decoded_rows[i]["task"] != "clarification_required":
+            continue
+        target = decoded_rows[i]["expected_outputs"][0]
+        clar_examples.append(
+            {
+                "id": i,
+                "source": "audiofc_clarification",
+                "user_turns": [
+                    t["content"] for t in decoded_rows[i]["turns"] if t["role"] == "user"
+                ],
+                "required_information": target.get("required_information", []),
+                "reference_reply": target.get("assistant_response", ""),
+                "replies": {s: replies[s].get(i) for s in present},
+                "local_gate_pass": {
+                    s: per[s][i]["local_gate_pass"] for s in present if i in per[s]
+                },
+                "grounded_pass": {
+                    s: bool(per[s][i]["clarification_grounded_pass"])
+                    for s in present
+                    if i in per[s]
+                },
+            }
+        )
+    return out, clar_examples
 
 
 def _slot_details(
@@ -255,9 +413,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     track3 = root / "artifacts" / "track3"
     run = track3 / "runs" / "s2a-3b"
     raw_dirs = [track3 / "runs" / "diag-3a" / "raw", run / "raw"]
-    part_b, examples = score_part_b(raw_dirs, track3)
+    audiofc, clar_examples = score_audiofc(raw_dirs, track3)
+    part_b, pb_examples = score_part_b(raw_dirs, track3)
     summary = {
-        "audiofc": score_audiofc(raw_dirs, track3),
+        "audiofc": audiofc,
         "part_b": part_b,
         "canary": score_canary(
             run / "canary", root / "artifacts/urdu/manifests/librispeech_test_clean.jsonl", 500
@@ -267,7 +426,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (run / "examples.jsonl").write_text(
-        "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in examples), encoding="utf-8"
+        "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in [*clar_examples, *pb_examples]),
+        encoding="utf-8",
     )
     print(
         json.dumps({k: v.get("systems", v) for k, v in summary.items() if k != "part_b"}, indent=1)[

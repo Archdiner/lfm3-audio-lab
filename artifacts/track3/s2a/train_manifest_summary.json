@@ -1,19 +1,26 @@
 {
+  "core_slot_intents": 53,
   "counts": {
-    "speech:ar:clarify": 118,
-    "speech:ar:no_tool": 93,
-    "speech:ar:positive": 410,
-    "speech:en:clarify": 310,
-    "speech:en:no_tool": 248,
-    "speech:en:positive": 1075,
-    "text:en:clarify": 97,
-    "text:en:no_tool": 75,
-    "text:en:positive": 323,
+    "speech:ar:clarify": 48,
+    "speech:ar:no_tool": 62,
+    "speech:ar:positive": 511,
+    "speech:en:clarify": 245,
+    "speech:en:no_tool": 220,
+    "speech:en:positive": 1185,
+    "text:en:clarify": 71,
+    "text:en:no_tool": 60,
+    "text:en:positive": 319,
     "text:en:replay_call": 250,
     "text:en:replay_followup": 150
   },
-  "manifest_sha256": "14c4ff294635da5483cae5e7bfe088739a56d953412cb8f8bf56fd8d5c9b8e22",
-  "n_examples": 3149,
+  "harness_gold_required": {
+    "speech:clarify": 293,
+    "speech:positive": 561,
+    "text:clarify": 71,
+    "text:positive": 124
+  },
+  "manifest_sha256": "65c3fef8076e4cbdb2130e3d6540a3e59b84c40e95938e03a598a9694b49679f",
+  "n_examples": 3121,
   "pool": {
     "arabic_eligible": 621,
     "english_eligible": 3275
