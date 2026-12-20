@@ -38,7 +38,7 @@ from lfm3_lab.train.s2a_collator import ToolSFTExample, collate_tool_example
 from lfm3_lab.train.trainer import DeterministicLazyBatchStream, PreparedBatch, SFTTrainer
 
 ARM_NAME = "s2a-3b-lm-lora"
-EPOCHS = 2
+EPOCHS = 1  # measured: loss drops 1.55 -> 0.181 by step 173 (0.89 ep); 1 ep = 195 steps
 WARMUP_FRACTION = 0.03
 CONFIG = TrainConfig(
     lora_r=16,
