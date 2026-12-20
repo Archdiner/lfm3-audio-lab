@@ -9,9 +9,11 @@ export PYTHONPATH="$W/src:$W/third_party/audio_fc" HF_HOME="$W/.cache/huggingfac
 if [[ ! -f "$W/.deps_ok" ]]; then
   (apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev libsndfile1 ffmpeg >/dev/null) || true
   python3 -m pip install --no-cache-dir -q "transformers==5.27.1" "jinja2>=3.1.6,<4" "peft>=0.14,<1" \
-    "accelerate>=1.1,<2" "huggingface-hub>=1.31,<3" "soundfile>=0.12.1,<1" "librosa>=0.10.2,<1" \
-    "soxr>=0.5,<2" "pydantic>=2.10,<3" "pyarrow>=18,<27" "jsonschema>=4.23,<5" "rfc3339-validator>=0.1.4,<1" \
-    "safetensors>=0.4,<1" "openai>=1.60,<3" "jiwer>=3.0.4,<5" "datasets>=3.2,<5"
+    "accelerate>=1.1,<2" "huggingface-hub>=1.31,<3" "Brotli>=1.2.0" "soundfile>=0.12.1,<1" \
+    "librosa>=0.10.2,<1" "soxr>=0.5,<2" "pydantic>=2.10,<3" "pyarrow>=18,<27" \
+    "jsonschema>=4.23,<5" "rfc3339-validator>=0.1.4,<1" "safetensors>=0.4,<1" "openai>=1.60,<3" \
+    "jiwer>=3.0.4,<5" "datasets>=3.2,<5"
+  python3 -m pip uninstall -y -q torchvision torchaudio >/dev/null 2>&1 || true
   touch "$W/.deps_ok"
 fi
 python3 -c "import torch,transformers;print('torch',torch.__version__,'transformers',transformers.__version__,torch.cuda.get_device_name(0))" | tee "$OUT/env.txt"

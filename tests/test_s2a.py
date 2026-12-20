@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from lfm3_lab.data.audio import AudioValidationError, decode_and_validate_audio
 from lfm3_lab.eval.tool_xml import parse_tool_output, schema_errors
 from lfm3_lab.ops import s2a_prepare
 from lfm3_lab.ops.s2a_score import clarification_check
@@ -304,3 +305,17 @@ def test_clarification_check_distinguishes_grounded_question_from_refusal() -> N
     ) == (False, False)
     assert clarification_check(row, "Could you clarify Boston to London?", True) == (True, False)
     assert clarification_check(row, "What departure date would you like?", False) == (False, False)
+
+
+def test_speech_audio_clips_pass_validation() -> None:
+    if not (TRACK3 / "audio" / "s2a_train").exists():
+        pytest.skip("artifacts/track3/audio/s2a_train missing")
+    bad: list[str] = []
+    for r in _records():
+        if r["modality"] != "speech":
+            continue
+        try:
+            decode_and_validate_audio(TRACK3 / r["audio_relpath"], max_duration_s=30.0)
+        except AudioValidationError as exc:
+            bad.append(f"{r['id']}: {exc}")
+    assert not bad, (len(bad), bad[:5])

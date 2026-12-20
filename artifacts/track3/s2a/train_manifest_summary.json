@@ -3,7 +3,7 @@
   "counts": {
     "speech:ar:clarify": 48,
     "speech:ar:no_tool": 62,
-    "speech:ar:positive": 511,
+    "speech:ar:positive": 505,
     "speech:en:clarify": 245,
     "speech:en:no_tool": 220,
     "speech:en:positive": 1185,
@@ -15,14 +15,14 @@
   },
   "harness_gold_required": {
     "speech:clarify": 293,
-    "speech:positive": 561,
+    "speech:positive": 560,
     "text:clarify": 71,
     "text:positive": 124
   },
-  "manifest_sha256": "65c3fef8076e4cbdb2130e3d6540a3e59b84c40e95938e03a598a9694b49679f",
-  "n_examples": 3121,
+  "manifest_sha256": "14869cb034654f754710d57667e45d5f4cc46b1a71e113ad45e67b56f9ea7b51",
+  "n_examples": 3115,
   "pool": {
-    "arabic_eligible": 621,
+    "arabic_eligible": 615,
     "english_eligible": 3275
   }
 }

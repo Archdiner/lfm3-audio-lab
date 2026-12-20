@@ -40,7 +40,7 @@ import pyarrow.parquet as pq
 from audio_fc.interaction import CONTEXT_PROMPT, SUBMISSION_PROMPT
 from huggingface_hub import hf_hub_download
 
-from lfm3_lab.data.audio import sha256_file
+from lfm3_lab.data.audio import AudioValidationError, decode_and_validate_audio_bytes, sha256_file
 from lfm3_lab.data.track3_sources import SOURCE_FILES, iter_source_rows
 from lfm3_lab.eval.slurp_tools import (
     INTENT_DESCRIPTIONS,
@@ -521,13 +521,21 @@ def build(repo_root: Path) -> dict[str, Any]:
 
     def allowed(u: Utterance) -> bool:
         speaker_ok = u.language == "en" or u.speaker_group not in excluded["speakers"]
-        return (
+        if not (
             _eligible(u)
             and {slot for slot, _ in u.slots}
             <= set(catalog[u.intent]["function"]["parameters"]["properties"])
             and speaker_ok
             and " ".join(u.transcript.casefold().split()) not in excluded["texts"]
-        )
+        ):
+            return False
+        try:
+            decode_and_validate_audio_bytes(
+                u.audio_bytes, source_name=u.item_id, max_duration_s=30.0
+            )
+        except AudioValidationError:
+            return False
+        return True
 
     english = [u for u in iter_slurp_train(metadata) if allowed(u)]
     arabic = [u for u in iter_massive_train() if allowed(u)]
