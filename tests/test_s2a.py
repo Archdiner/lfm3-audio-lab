@@ -14,6 +14,7 @@ import pytest
 from lfm3_lab.data.audio import AudioValidationError, decode_and_validate_audio
 from lfm3_lab.eval.tool_xml import parse_tool_output, schema_errors
 from lfm3_lab.ops import s2a_prepare
+from lfm3_lab.ops.s2a_controls import scale_lora_state
 from lfm3_lab.ops.s2a_score import clarification_check
 from lfm3_lab.ops.s2a_stage import resolve_tools
 from lfm3_lab.ops.track3_prepare import verify_lock
@@ -319,3 +320,16 @@ def test_speech_audio_clips_pass_validation() -> None:
         except AudioValidationError as exc:
             bad.append(f"{r['id']}: {exc}")
     assert not bad, (len(bad), bad[:5])
+
+
+def test_scale_lora_state_matches_linear_weight_merge() -> None:
+    import torch
+
+    w0 = torch.randn(4, 6)
+    a = torch.randn(2, 6)
+    b = torch.randn(4, 2)
+    alpha = 0.7
+    scaled = scale_lora_state({"layer.lora_A.weight": a, "layer.lora_B.weight": b}, alpha)
+    merged_via_lora = w0 + scaled["layer.lora_B.weight"] @ scaled["layer.lora_A.weight"]
+    merged_direct = (1.0 - alpha) * w0 + alpha * (w0 + b @ a)
+    assert torch.allclose(merged_via_lora, merged_direct, atol=1e-5)

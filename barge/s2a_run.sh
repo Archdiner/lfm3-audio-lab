@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# s2a-3b box runner. Usage: s2a_run.sh pilot|train|eval. Every stage resumes from its own output.
+# s2a-3b box runner. Usage: s2a_run.sh pilot|train|eval|text_control|ar_canary|merge.
 set -euo pipefail
-PHASE="${1:?pilot|train|eval}"
+PHASE="${1:?pilot|train|eval|text_control|ar_canary|merge}"
 W=/w; OUT="$W/out"; LOGS="$OUT/logs"
 mkdir -p "$OUT" "$LOGS" "$W/adapters/s2a"
 cd "$W"
@@ -19,6 +19,19 @@ fi
 python3 -c "import torch,transformers;print('torch',torch.__version__,'transformers',transformers.__version__,torch.cuda.get_device_name(0))" | tee "$OUT/env.txt"
 log() { echo "{\"t\":$(date +%s),\"event\":\"$1\"}" >> "$OUT/timeline.jsonl"; }
 S2A=(python3 -m lfm3_lab.ops.s2a_stage --root "$W")
+CTRL=(python3 -m lfm3_lab.ops.s2a_controls --root "$W")
+
+fetch_audiofc_parquet() {
+  python3 - <<'PY'
+import hashlib, json
+from huggingface_hub import hf_hub_download
+lock = json.load(open("artifacts/track3/eval_lock.json"))
+pin = next(u for u in lock["upstream_data"] if u["repo_id"] == "LiquidAI/audio-fc")
+path = hf_hub_download(pin["repo_id"], pin["file"], repo_type="dataset", revision=pin["revision"])
+assert hashlib.sha256(open(path, "rb").read()).hexdigest() == pin["sha256"]
+print(path)
+PY
+}
 
 case "$PHASE" in
   pilot)
@@ -32,16 +45,7 @@ case "$PHASE" in
     "${S2A[@]}" audit --out "$OUT/train" > "$OUT/train/audit.json"
     log end:train:rc=0 ;;
   eval)
-    PARQUET=$(python3 - <<'PY'
-import hashlib, json
-from huggingface_hub import hf_hub_download
-lock = json.load(open("artifacts/track3/eval_lock.json"))
-pin = next(u for u in lock["upstream_data"] if u["repo_id"] == "LiquidAI/audio-fc")
-path = hf_hub_download(pin["repo_id"], pin["file"], repo_type="dataset", revision=pin["revision"])
-assert hashlib.sha256(open(path, "rb").read()).hexdigest() == pin["sha256"]
-print(path)
-PY
-)
+    PARQUET=$(fetch_audiofc_parquet)
     SHARDS=$(python3 -c "import torch; gb = torch.cuda.get_device_properties(0).total_memory / 1024**3; print(3 if gb >= 22 else 2)")
     log "start:eval:shards=$SHARDS"
     pids=()
@@ -59,6 +63,26 @@ PY
     for sys in arm_a s2a; do "${CAN[@]}" --system "$sys" > "$LOGS/canary.$sys.log" 2>&1 & pids+=($!); done
     for p in "${pids[@]}"; do wait "$p" || rc=1; done
     log "end:canary:rc=$rc"
+    (( rc == 0 )) || exit "$rc" ;;
+  text_control)
+    log start:text_control
+    "${CTRL[@]}" text-control --out "$OUT/controls" --transcripts "$W/controls/train_transcripts.json" --asr-dir "$W/controls/asr" > "$LOGS/text_control.log" 2>&1 || { log end:text_control:rc=1; exit 1; }
+    log end:text_control:rc=0 ;;
+  ar_canary)
+    log start:ar_canary
+    "${CTRL[@]}" ar-canary --out "$OUT/canary" > "$LOGS/ar_canary.log" 2>&1 || { log end:ar_canary:rc=1; exit 1; }
+    log end:ar_canary:rc=0 ;;
+  merge)
+    ALPHA="${2:?alpha required, e.g. 0.5 or 0.7}"
+    PARQUET=$(fetch_audiofc_parquet)
+    SHARDS=$(python3 -c "import torch; gb = torch.cuda.get_device_properties(0).total_memory / 1024**3; print(3 if gb >= 22 else 2)")
+    log "start:merge:alpha=$ALPHA:shards=$SHARDS"
+    pids=()
+    for ((i = 0; i < SHARDS; i++)); do
+      "${CTRL[@]}" merge-eval --out "$OUT/raw" --audiofc-parquet "$PARQUET" --alpha "$ALPHA" --shard "$i" --num-shards "$SHARDS" > "$LOGS/merge_${ALPHA}.$i.log" 2>&1 & pids+=($!)
+    done
+    rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
+    log "end:merge:alpha=$ALPHA:rc=$rc"
     (( rc == 0 )) || exit "$rc" ;;
 esac
 log "phase_done:$PHASE"

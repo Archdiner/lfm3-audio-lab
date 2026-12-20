@@ -41,7 +41,17 @@ def target_message(target: Mapping[str, Any]) -> dict[str, Any]:
     return message
 
 
-def _render(processor: Any, conversation: list[dict[str, Any]], tools: Any, *, prompt: bool) -> Any:
+def _render(
+    processor: Any,
+    conversation: list[dict[str, Any]],
+    tools: Any,
+    *,
+    prompt: bool,
+    enable_thinking: bool | None = None,
+) -> Any:
+    kwargs: dict[str, Any] = {}
+    if enable_thinking is not None:
+        kwargs["enable_thinking"] = enable_thinking
     return processor.apply_chat_template(
         conversation,
         tools=tools,
@@ -49,17 +59,26 @@ def _render(processor: Any, conversation: list[dict[str, Any]], tools: Any, *, p
         tokenize=True,
         return_dict=True,
         return_tensors="pt",
+        **kwargs,
     )
 
 
-def collate_tool_example(processor: Any, example: ToolSFTExample) -> dict[str, torch.Tensor]:
+def collate_tool_example(
+    processor: Any,
+    example: ToolSFTExample,
+    *,
+    enable_thinking: bool | None = None,
+) -> dict[str, torch.Tensor]:
     """Batch of one: input_ids, attention_mask, labels and any audio input features."""
-    prompt = _render(processor, example.conversation, example.tools, prompt=True)
+    prompt = _render(
+        processor, example.conversation, example.tools, prompt=True, enable_thinking=enable_thinking
+    )
     full = _render(
         processor,
         [*example.conversation, target_message(example.target)],
         example.tools,
         prompt=False,
+        enable_thinking=enable_thinking,
     )
     prompt_ids = torch.as_tensor(prompt["input_ids"]).reshape(-1)
     full_ids = torch.as_tensor(full["input_ids"]).reshape(-1)

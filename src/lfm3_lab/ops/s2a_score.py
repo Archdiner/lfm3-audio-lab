@@ -89,15 +89,21 @@ AFC_SYSTEMS = {
     "base_clarify": "base_clarify",
     "arm_a": "arm_a",
     "s2a": "s2a",
+    "s2a_a50": "s2a_a50",
+    "s2a_a70": "s2a_a70",
 }
 PB_SYSTEMS = {
     "oracle": "oracle",
+    "oracle_ft": "oracle_ft",
     "cascade": "cascade",
+    "cascade_ft": "cascade_ft",
     "base": "native_base_default",
     "arm_a": "native_arm_a",
     "s2a": "native_s2a",
+    "s2a_a50": "native_s2a_a50",
+    "s2a_a70": "native_s2a_a70",
 }
-COMPARE_TO = ("base", "arm_a", "cascade")
+COMPARE_TO = ("base", "arm_a", "cascade", "cascade_ft", "oracle_ft")
 
 
 def _paths(raw_dirs: Sequence[Path], pattern: str) -> list[Path]:
@@ -210,10 +216,14 @@ def score_audiofc(
             t: float(np.mean([d["local_gate_pass"] for d in items.values() if d["task"] == t]))
             for t in tasks
         }
-    if "s2a" in per:
+    for cand in ("s2a", "s2a_a50", "s2a_a70"):
+        if cand not in per:
+            continue
         for ref in ("base", "base_clarify", "arm_a"):
             if ref in per:
-                out["deltas"][f"s2a_minus_{ref}"] = _deltas(per[ref], per["s2a"], group_of, metrics)
+                out["deltas"][f"{cand}_minus_{ref}"] = _deltas(
+                    per[ref], per[cand], group_of, metrics
+                )
 
     clar_examples: list[dict[str, Any]] = []
     present = [s for s in ("base", "base_clarify", "arm_a", "s2a") if s in per]
@@ -313,11 +323,13 @@ def score_part_b(
         block: dict[str, Any] = {"systems": {}, "deltas": {}}
         for name, items in per.items():
             block["systems"][name] = {**_metric_block(items, group_of, metrics), "n": len(items)}
-        if "s2a" in per:
+        for cand in ("s2a", "s2a_a50", "s2a_a70"):
+            if cand not in per:
+                continue
             for ref in COMPARE_TO:
                 if ref in per:
-                    block["deltas"][f"s2a_minus_{ref}"] = _deltas(
-                        per[ref], per["s2a"], group_of, metrics
+                    block["deltas"][f"{cand}_minus_{ref}"] = _deltas(
+                        per[ref], per[cand], group_of, metrics
                     )
         out[source] = block
         for i in golds:
