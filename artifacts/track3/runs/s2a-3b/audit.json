@@ -1,0 +1,7 @@
+{
+  "tensors": 284,
+  "params": 15747840,
+  "non_lora": [],
+  "frozen_part_tensors": [],
+  "non_finite": []
+}
