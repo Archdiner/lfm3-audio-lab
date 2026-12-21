@@ -1,0 +1,10 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+  "examples": 3115,
+  "epochs": 1,
+  "global_step": 195,
+  "final_loss": 0.14126744258101098,
+  "peak_vram_gb": 10.293807983398438,
+  "train_seconds": 1836.6507450969948
+}

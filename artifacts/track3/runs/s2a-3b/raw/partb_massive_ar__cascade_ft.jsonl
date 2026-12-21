@@ -1,0 +1,300 @@
+{"id": "massive_ar_10053", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.41721514298114926, "truncated": false}
+{"id": "massive_ar_10076", "text": "<tool_call>\n<function=qa_definition>\n<parameter=definition_word>\nباكربونات الصوديوم و baking powder\n</parameter>\n</function>\n</tool_call>", "n_tokens": 28, "seconds": 0.9042761790042277, "truncated": false}
+{"id": "massive_ar_10080", "text": "<tool_call>\n<function=cooking_recipe>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.420184774993686, "truncated": false}
+{"id": "massive_ar_10125", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nالخبز والشواء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7762113189965021, "truncated": false}
+{"id": "massive_ar_10171", "text": "<tool_call>\n<function=cooking_recipe>\n<parameter=food_type>\nالمطازيز\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7663152830209583, "truncated": false}
+{"id": "massive_ar_10260", "text": "<tool_call>\n<function=play_game>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37409242600551806, "truncated": false}
+{"id": "massive_ar_10263", "text": "<tool_call>\n<function=play_game>\n<parameter=game_name>\nالشطرنج\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.695512312988285, "truncated": false}
+{"id": "massive_ar_10276", "text": "<tool_call>\n<function=play_game>\n<parameter=game_name>\nbattleship\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7129042710002977, "truncated": false}
+{"id": "massive_ar_10333", "text": "<tool_call>\n<function=play_game>\n<parameter=game_name>\nبابجي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6533107129798736, "truncated": false}
+{"id": "massive_ar_10352", "text": "<tool_call>\n<function=play_audiobook>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42213159301900305, "truncated": false}
+{"id": "massive_ar_10451", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.41220113800955005, "truncated": false}
+{"id": "massive_ar_10497", "text": "<tool_call>\n<function=lists_query>\n<parameter=list_name>\nفنادق الخمسة نجوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 25, "seconds": 0.8121600520098582, "truncated": false}
+{"id": "massive_ar_10534", "text": "<tool_call>\n<function=lists_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6221117899985984, "truncated": false}
+{"id": "massive_ar_10679", "text": "<tool_call>\n<function=lists_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6241373090015259, "truncated": false}
+{"id": "massive_ar_10776", "text": "<tool_call>\n<function=lists_createoradd>\n<parameter=list_name>\nقائمة تتسوق من البقالة الجاهزة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 32, "seconds": 1.0466330950148404, "truncated": false}
+{"id": "massive_ar_10786", "text": "<tool_call>\n<function=lists_remove>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6440584489901084, "truncated": false}
+{"id": "massive_ar_10828", "text": "<tool_call>\n<function=lists_remove>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.396395237010438, "truncated": false}
+{"id": "massive_ar_1084", "text": "<tool_call>\n<function=news_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3489043620065786, "truncated": false}
+{"id": "massive_ar_10843", "text": "<tool_call>\n<function=lists_remove>\n<parameter=list_name>\nالمقاضي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6824282319867052, "truncated": false}
+{"id": "massive_ar_10938", "text": "<tool_call>\n<function=lists_remove>\n<parameter=list_name>\nالبقالة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7057875890168361, "truncated": false}
+{"id": "massive_ar_10956", "text": "<tool_call>\n<function=lists_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.36905599301098846, "truncated": false}
+{"id": "massive_ar_10979", "text": "<tool_call>\n<function=lists_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3719603749923408, "truncated": false}
+{"id": "massive_ar_10996", "text": "<tool_call>\n<function=lists_createoradd>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4211975400103256, "truncated": false}
+{"id": "massive_ar_11146", "text": "<tool_call>\n<function=lists_createoradd>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42607389099430293, "truncated": false}
+{"id": "massive_ar_11172", "text": "<tool_call>\n<function=lists_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37317156099015847, "truncated": false}
+{"id": "massive_ar_11259", "text": "<tool_call>\n<function=play_podcasts>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.46444923599483445, "truncated": false}
+{"id": "massive_ar_11265", "text": "<tool_call>\n<function=alarm_remove>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43623750799451955, "truncated": false}
+{"id": "massive_ar_11322", "text": "<tool_call>\n<function=play_podcasts>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6910888930142391, "truncated": false}
+{"id": "massive_ar_11366", "text": "<tool_call>\n<function=play_audiobook>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4444088339805603, "truncated": false}
+{"id": "massive_ar_11376", "text": "<tool_call>\n<function=play_podcasts>\n<parameter=time>\nabris\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6958289030008018, "truncated": false}
+{"id": "massive_ar_11417", "text": "<tool_call>\n<function=play_podcasts>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.4697913290001452, "truncated": false}
+{"id": "massive_ar_11455", "text": "<tool_call>\n<function=play_radio>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.398312295001233, "truncated": false}
+{"id": "massive_ar_11505", "text": "<tool_call>\n<function=play_podcasts>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.45231014900491573, "truncated": false}
+{"id": "massive_ar_11563", "text": "<tool_call>\n<function=recommendation_events>\n<parameter=place_name>\nالرياض\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7442400739819277, "truncated": false}
+{"id": "massive_ar_11650", "text": "<tool_call>\n<function=recommendation_events>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.4576781349896919, "truncated": false}
+{"id": "massive_ar_11720", "text": "<tool_call>\n<function=recommendation_events>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.4541650579776615, "truncated": false}
+{"id": "massive_ar_11733", "text": "<tool_call>\n<function=recommendation_movies>\n<parameter=movie_name>\nحد الطار\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7791743620182388, "truncated": false}
+{"id": "massive_ar_11767", "text": "<tool_call>\n<function=recommendation_events>\n<parameter=date>\nالدم نهاية هذا الأسبوع\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.791549957008101, "truncated": false}
+{"id": "massive_ar_11858", "text": "<tool_call>\n<function=recommendation_movies>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.4540028579940554, "truncated": false}
+{"id": "massive_ar_11947", "text": "<tool_call>\n<function=recommendation_locations>\n<parameter=business_type>\nالمطاعم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7664693749975413, "truncated": false}
+{"id": "massive_ar_11987", "text": "<tool_call>\n<function=recommendation_movies>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.45364229698316194, "truncated": false}
+{"id": "massive_ar_1205", "text": "<tool_call>\n<function=alarm_remove>\n<parameter=alarm_type>\nمنبه\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7511304240033496, "truncated": false}
+{"id": "massive_ar_12073", "text": "<tool_call>\n<function=recommendation_events>\n</function>\n</tool_call>", "n_tokens": 13, "seconds": 0.46264668702497147, "truncated": false}
+{"id": "massive_ar_12159", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4237827619945165, "truncated": false}
+{"id": "massive_ar_12182", "text": "<tool_call>\n<function=qa_maths>\n<parameter=general_frequency>\nمئة واحد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7632274699863046, "truncated": false}
+{"id": "massive_ar_12240", "text": "<tool_call>\n<function=transport_traffic>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4292422059806995, "truncated": false}
+{"id": "massive_ar_12254", "text": "<tool_call>\n<function=transport_query>\n<parameter=place_name>\nالمدينة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6624415740079712, "truncated": false}
+{"id": "massive_ar_12339", "text": "<tool_call>\n<function=calendar_query>\n<parameter=date>\nالثلاثة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6399407499993686, "truncated": false}
+{"id": "massive_ar_12340", "text": "<tool_call>\n<function=transport_query>\n<parameter=transport_type>\nقطار\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6390105469909031, "truncated": false}
+{"id": "massive_ar_12366", "text": "<tool_call>\n<function=transport_ticket>\n<parameter=place_name>\nالرياض مكة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7384531869902276, "truncated": false}
+{"id": "massive_ar_12446", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3733940919919405, "truncated": false}
+{"id": "massive_ar_1247", "text": "<tool_call>\n<function=takeaway_query>\n<parameter=business_name>\nبيتزاراتي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7232885289995465, "truncated": false}
+{"id": "massive_ar_12553", "text": "<tool_call>\n<function=transport_taxi>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4248594359960407, "truncated": false}
+{"id": "massive_ar_12608", "text": "<tool_call>\n<function=transport_taxi>\n<parameter=date>\nالاثنين\n</parameter>\n<parameter=time>\nالظهر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9297621750156395, "truncated": false}
+{"id": "massive_ar_12672", "text": "<tool_call>\n<function=transport_query>\n<parameter=place_name>\nالمدينة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6730539000127465, "truncated": false}
+{"id": "massive_ar_12693", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43062975199427456, "truncated": false}
+{"id": "massive_ar_12779", "text": "<tool_call>\n<function=transport_taxi>\n<parameter=transport_type>\nأوبر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7326809499936644, "truncated": false}
+{"id": "massive_ar_12789", "text": "<tool_call>\n<function=general_greet>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3927527699852362, "truncated": false}
+{"id": "massive_ar_128", "text": "<tool_call>\n<function=datetime_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3671178439981304, "truncated": false}
+{"id": "massive_ar_12883", "text": "<tool_call>\n<function=transport_query>\n<parameter=date>\nخميس مشيط\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6665612409997266, "truncated": false}
+{"id": "massive_ar_12905", "text": "<tool_call>\n<function=transport_taxi>\n<parameter=timeofday>\nالصباح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.74015810500714, "truncated": false}
+{"id": "massive_ar_1300", "text": "<tool_call>\n<function=audio_volume_up>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.41506322199711576, "truncated": false}
+{"id": "massive_ar_13031", "text": "<tool_call>\n<function=recommendation_locations>\n<parameter=business_type>\nمحل بيتزا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.780584419000661, "truncated": false}
+{"id": "massive_ar_13150", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43534833399462514, "truncated": false}
+{"id": "massive_ar_13192", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=date>\nستمائة وخمسة وعشرين\n</parameter>\n</function>\n</tool_call>", "n_tokens": 26, "seconds": 0.8403002389823087, "truncated": false}
+{"id": "massive_ar_13215", "text": "<tool_call>\n<function=general_greet>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40214590201503597, "truncated": false}
+{"id": "massive_ar_13221", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.432149959000526, "truncated": false}
+{"id": "massive_ar_13222", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4172885709849652, "truncated": false}
+{"id": "massive_ar_13310", "text": "<tool_call>\n<function=qa_maths>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4285962129943073, "truncated": false}
+{"id": "massive_ar_13341", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42659893399104476, "truncated": false}
+{"id": "massive_ar_13359", "text": "<tool_call>\n<function=qa_maths>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4213438500009943, "truncated": false}
+{"id": "massive_ar_13457", "text": "<tool_call>\n<function=calendar_query>\n<parameter=event_name>\nالمناسبة المحددة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7141567970102187, "truncated": false}
+{"id": "massive_ar_13567", "text": "<tool_call>\n<function=qa_currency>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.36947631498333067, "truncated": false}
+{"id": "massive_ar_13625", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.41162008498213254, "truncated": false}
+{"id": "massive_ar_13630", "text": "<tool_call>\n<function=recommendation_events>\n<parameter=event_name>\nحديقة حيوان\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7980466570006683, "truncated": false}
+{"id": "massive_ar_1371", "text": "<tool_call>\n<function=news_query>\n<parameter=media_type>\nالصفحة الرئيسية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7153254529985134, "truncated": false}
+{"id": "massive_ar_13780", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=person>\nالمحمد علي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6951101610029582, "truncated": false}
+{"id": "massive_ar_13847", "text": "<tool_call>\n<function=qa_currency>\n<parameter=currency_name>\nالمال مصر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6977295139804482, "truncated": false}
+{"id": "massive_ar_13974", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39732113099307753, "truncated": false}
+{"id": "massive_ar_14", "text": "<tool_call>\n<function=general_joke>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39474335001432337, "truncated": false}
+{"id": "massive_ar_1401", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4027825950179249, "truncated": false}
+{"id": "massive_ar_14126", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3855003679927904, "truncated": false}
+{"id": "massive_ar_14138", "text": "<tool_call>\n<function=qa_definition>\n<parameter=definition_word>\nالجحيم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6815241599979345, "truncated": false}
+{"id": "massive_ar_14142", "text": "<tool_call>\n<function=qa_stock>\n<parameter=business_name>\nالريال السعودي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6968790889950469, "truncated": false}
+{"id": "massive_ar_14169", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3782113839988597, "truncated": false}
+{"id": "massive_ar_1427", "text": "<tool_call>\n<function=iot_hue_lightchange>\n<parameter=color_type>\nأزرق\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.745854620996397, "truncated": false}
+{"id": "massive_ar_1428", "text": "<tool_call>\n<function=iot_hue_lightchange>\n<parameter=color_type>\nحمراء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7321075980144087, "truncated": false}
+{"id": "massive_ar_14382", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=place_name>\nبناء Empire State\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6923256490263157, "truncated": false}
+{"id": "massive_ar_14440", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=place_name>\nمصر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6564214550016914, "truncated": false}
+{"id": "massive_ar_14449", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.38870180200319737, "truncated": false}
+{"id": "massive_ar_14461", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.41635460799443536, "truncated": false}
+{"id": "massive_ar_14465", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4277046390052419, "truncated": false}
+{"id": "massive_ar_14505", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=person>\nرئيس الوزراء الحالي روسيا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6923664289934095, "truncated": false}
+{"id": "massive_ar_14509", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=person>\nالمهاتما غاندي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.779886484000599, "truncated": false}
+{"id": "massive_ar_1458", "text": "<tool_call>\n<function=weather_query>\n<parameter=place_name>\nالكويت\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6616760070028249, "truncated": false}
+{"id": "massive_ar_14608", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.400376930978382, "truncated": false}
+{"id": "massive_ar_14919", "text": "<tool_call>\n<function=qa_stock>\n<parameter=business_name>\nأسهم ميجا تيل\n</parameter>\n<parameter=date>\nالأسبوع الماضي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 33, "seconds": 1.0577067840204109, "truncated": false}
+{"id": "massive_ar_14967", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4322426760045346, "truncated": false}
+{"id": "massive_ar_15055", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3967568539956119, "truncated": false}
+{"id": "massive_ar_1516", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=food_type>\nنقانق\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7216209150210489, "truncated": false}
+{"id": "massive_ar_15231", "text": "<tool_call>\n<function=social_post>\n<parameter=media_type>\nإنستغرام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7006674980220851, "truncated": false}
+{"id": "massive_ar_15304", "text": "<tool_call>\n<function=social_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.616390857991064, "truncated": false}
+{"id": "massive_ar_15459", "text": "<tool_call>\n<function=social_post>\n<parameter=media_type>\nتويتر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.629207257006783, "truncated": false}
+{"id": "massive_ar_1549", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43214570501004346, "truncated": false}
+{"id": "massive_ar_15565", "text": "<tool_call>\n<function=social_post>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3716066009947099, "truncated": false}
+{"id": "massive_ar_15598", "text": "<tool_call>\n<function=social_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3745678449922707, "truncated": false}
+{"id": "massive_ar_15656", "text": "<tool_call>\n<function=social_post>\n<parameter=business_name>\nكارفور\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6434172210283577, "truncated": false}
+{"id": "massive_ar_15732", "text": "<tool_call>\n<function=social_post>\n<parameter=business_name>\nسامسونج\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6681643630145118, "truncated": false}
+{"id": "massive_ar_15747", "text": "<tool_call>\n<function=email_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3722658639890142, "truncated": false}
+{"id": "massive_ar_1575", "text": "<tool_call>\n<function=iot_cleaning>\n<parameter=device_type>\nالمكنسة الكهربائية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7721266330045182, "truncated": false}
+{"id": "massive_ar_15792", "text": "<tool_call>\n<function=calendar_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6394471130042803, "truncated": false}
+{"id": "massive_ar_15802", "text": "<tool_call>\n<function=email_sendemail>\n<parameter=date>\nالليلة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6594113330065738, "truncated": false}
+{"id": "massive_ar_15987", "text": "<tool_call>\n<function=email_addcontact>\n<parameter=email_address>\nجديد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6839489840203896, "truncated": false}
+{"id": "massive_ar_16050", "text": "<tool_call>\n<function=email_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37848685300559737, "truncated": false}
+{"id": "massive_ar_16056", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4205228330101818, "truncated": false}
+{"id": "massive_ar_16096", "text": "<tool_call>\n<function=email_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3614003050024621, "truncated": false}
+{"id": "massive_ar_16098", "text": "<tool_call>\n<function=email_query>\n<parameter=person>\nندى\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6313028050062712, "truncated": false}
+{"id": "massive_ar_16162", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40328058501472697, "truncated": false}
+{"id": "massive_ar_16201", "text": "<tool_call>\n<function=email_sendemail>\n<parameter=person>\nمحمد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6578606360126287, "truncated": false}
+{"id": "massive_ar_16280", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40599767700769007, "truncated": false}
+{"id": "massive_ar_16317", "text": "<tool_call>\n<function=email_query>\n<parameter=person>\nسعاد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6312367259815801, "truncated": false}
+{"id": "massive_ar_16401", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4058280659955926, "truncated": false}
+{"id": "massive_ar_16461", "text": "<tool_call>\n<function=email_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.38121209500241093, "truncated": false}
+{"id": "massive_ar_16496", "text": "<tool_call>\n<function=email_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3917602830042597, "truncated": false}
+{"id": "massive_ar_16506", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4143398150044959, "truncated": false}
+{"id": "massive_ar_1666", "text": "<tool_call>\n<function=news_query>\n<parameter=date>\nالست ساعات الماضية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6763822500070091, "truncated": false}
+{"id": "massive_ar_16780", "text": "<tool_call>\n<function=email_sendemail>\n<parameter=email_address>\nomorali@gmail.com\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7601554880093317, "truncated": false}
+{"id": "massive_ar_16955", "text": "<tool_call>\n<function=email_sendemail>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4250908230023924, "truncated": false}
+{"id": "massive_ar_16992", "text": "<tool_call>\n<function=email_query>\n<parameter=person>\nمريم القرشي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6952786849869881, "truncated": false}
+{"id": "massive_ar_17015", "text": "<tool_call>\n<function=social_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3785001609940082, "truncated": false}
+{"id": "massive_ar_17113", "text": "<tool_call>\n<function=email_sendemail>\n<parameter=person>\nلياسمين\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6895100089896005, "truncated": false}
+{"id": "massive_ar_17119", "text": "<tool_call>\n<function=email_query>\n<parameter=business_name>\nامازون\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6923176420095842, "truncated": false}
+{"id": "massive_ar_1719", "text": "<tool_call>\n<function=alarm_set>\n<parameter=date>\nيوم الاثنين\n</parameter>\n<parameter=time>\nستة الصباح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 28, "seconds": 0.9343545959854964, "truncated": false}
+{"id": "massive_ar_1784", "text": "<tool_call>\n<function=qa_factoid>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.38303894200362265, "truncated": false}
+{"id": "massive_ar_1803", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nالدوري السعودي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7171444139967207, "truncated": false}
+{"id": "massive_ar_1993", "text": "<tool_call>\n<function=iot_hue_lightup>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.47802959199179895, "truncated": false}
+{"id": "massive_ar_2057", "text": "<tool_call>\n<function=music_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3597491779946722, "truncated": false}
+{"id": "massive_ar_2093", "text": "<tool_call>\n<function=music_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3676331830210984, "truncated": false}
+{"id": "massive_ar_2165", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=meal_type>\nالغداء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.715540165983839, "truncated": false}
+{"id": "massive_ar_2203", "text": "<tool_call>\n<function=news_query>\n<parameter=media_type>\nنت\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.5987355590041261, "truncated": false}
+{"id": "massive_ar_2225", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nنقاد حق رابح صقر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 26, "seconds": 0.8686033289995976, "truncated": false}
+{"id": "massive_ar_2237", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nالعالمية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7091819680063054, "truncated": false}
+{"id": "massive_ar_2334", "text": "<tool_call>\n<function=alarm_set>\n<parameter=date>\nبكرة\n</parameter>\n<parameter=time>\nالساعة ستة الصباح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9438452890026383, "truncated": false}
+{"id": "massive_ar_2338", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=food_type>\nمكرونة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6889938870153856, "truncated": false}
+{"id": "massive_ar_2408", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4218788080033846, "truncated": false}
+{"id": "massive_ar_2412", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nالرياض\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6275690489856061, "truncated": false}
+{"id": "massive_ar_2414", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=food_type>\nبيتزا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6580578059947584, "truncated": false}
+{"id": "massive_ar_2588", "text": "<tool_call>\n<function=news_query>\n<parameter=media_type>\nالجزيرة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6499754720134661, "truncated": false}
+{"id": "massive_ar_2611", "text": "<tool_call>\n<function=weather_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3560766610025894, "truncated": false}
+{"id": "massive_ar_2703", "text": "<tool_call>\n<function=play_music>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39154119198792614, "truncated": false}
+{"id": "massive_ar_2773", "text": "<tool_call>\n<function=takeaway_query>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3681499849772081, "truncated": false}
+{"id": "massive_ar_2798", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nأليكسر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7161591000040062, "truncated": false}
+{"id": "massive_ar_281", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nالحرب في اليمن\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7037480130093172, "truncated": false}
+{"id": "massive_ar_2840", "text": "<tool_call>\n<function=datetime_query>\n<parameter=date>\nاليوم في الشهر الجاي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7100837319740094, "truncated": false}
+{"id": "massive_ar_2859", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nمكة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6554020460171159, "truncated": false}
+{"id": "massive_ar_286", "text": "<tool_call>\n<function=iot_hue_lighton>\n<parameter=house_place>\nالمطبخ\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7668353590124752, "truncated": false}
+{"id": "massive_ar_2890", "text": "<tool_call>\n<function=weather_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3672215210099239, "truncated": false}
+{"id": "massive_ar_2960", "text": "<tool_call>\n<function=iot_cleaning>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4037092060025316, "truncated": false}
+{"id": "massive_ar_2965", "text": "<tool_call>\n<function=iot_hue_lightchange>\n<parameter=color_type>\nأضواء المكتب\n</parameter>\n</function>\n</tool_call>", "n_tokens": 25, "seconds": 0.7946154439996462, "truncated": false}
+{"id": "massive_ar_2985", "text": "<tool_call>\n<function=alarm_query>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3871859610080719, "truncated": false}
+{"id": "massive_ar_3060", "text": "<tool_call>\n<function=news_query>\n<parameter=media_type>\nوكالة الأنباء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7146023029927164, "truncated": false}
+{"id": "massive_ar_3099", "text": "<tool_call>\n<function=news_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3655106550140772, "truncated": false}
+{"id": "massive_ar_3162", "text": "<tool_call>\n<function=alarm_query>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40761418399051763, "truncated": false}
+{"id": "massive_ar_3207", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nالسيدة كوكا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7588728230039123, "truncated": false}
+{"id": "massive_ar_3212", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3671842409821693, "truncated": false}
+{"id": "massive_ar_3213", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4298764650011435, "truncated": false}
+{"id": "massive_ar_3280", "text": "<tool_call>\n<function=iot_hue_lightchange>\n<parameter=color_type>\nblue\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7199090479989536, "truncated": false}
+{"id": "massive_ar_3306", "text": "<tool_call>\n<function=weather_query>\n<parameter=date>\nالأسبوع\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6398844239884056, "truncated": false}
+{"id": "massive_ar_3406", "text": "<tool_call>\n<function=weather_query>\n<parameter=date>\nالعشرة أيام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6561287780059502, "truncated": false}
+{"id": "massive_ar_3486", "text": "<tool_call>\n<function=audio_volume_up>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39542483899276704, "truncated": false}
+{"id": "massive_ar_3532", "text": "<tool_call>\n<function=datetime_convert>\n<parameter=place_name>\nالسعودية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6706693849992007, "truncated": false}
+{"id": "massive_ar_3623", "text": "<tool_call>\n<function=news_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6357244159735274, "truncated": false}
+{"id": "massive_ar_369", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.48340633598854765, "truncated": false}
+{"id": "massive_ar_3741", "text": "<tool_call>\n<function=qa_definition>\n<parameter=definition_word>\nOrnir\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.648229963000631, "truncated": false}
+{"id": "massive_ar_3812", "text": "<tool_call>\n<function=weather_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37144087001797743, "truncated": false}
+{"id": "massive_ar_3819", "text": "<tool_call>\n<function=music_dislikeness>\n<parameter=music_genre>\nالغناء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7743994719930924, "truncated": false}
+{"id": "massive_ar_3852", "text": "<tool_call>\n<function=weather_query>\n<parameter=date>\nاليوم\n</parameter>\n<parameter=place_name>\nالرياض\n</parameter>\n</function>\n</tool_call>", "n_tokens": 27, "seconds": 0.902710162976291, "truncated": false}
+{"id": "massive_ar_397", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nنبيل سيف\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7090408169897273, "truncated": false}
+{"id": "massive_ar_3982", "text": "<tool_call>\n<function=play_music>\n<parameter=song_name>\nالأغنية الأولى\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7397058659989852, "truncated": false}
+{"id": "massive_ar_3993", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.4791022880235687, "truncated": false}
+{"id": "massive_ar_4017", "text": "<tool_call>\n<function=alarm_remove>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43124173098476604, "truncated": false}
+{"id": "massive_ar_4077", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.46271761300158687, "truncated": false}
+{"id": "massive_ar_4112", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nمكة المكرمة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6916896189795807, "truncated": false}
+{"id": "massive_ar_4183", "text": "<tool_call>\n<function=datetime_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3721266339998692, "truncated": false}
+{"id": "massive_ar_426", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4128949670121074, "truncated": false}
+{"id": "massive_ar_427", "text": "<tool_call>\n<function=iot_hue_lightoff>\n<parameter=house_place>\nالحمام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7821732479787897, "truncated": false}
+{"id": "massive_ar_428", "text": "<tool_call>\n<function=iot_hue_lightoff>\n<parameter=house_place>\nالحمام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7707727559900377, "truncated": false}
+{"id": "massive_ar_4347", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.4749061679758597, "truncated": false}
+{"id": "massive_ar_4383", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.38447606898262165, "truncated": false}
+{"id": "massive_ar_441", "text": "<tool_call>\n<function=news_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.36336667399154976, "truncated": false}
+{"id": "massive_ar_4412", "text": "<tool_call>\n<function=weather_query>\n<parameter=place_name>\nمكة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6313433360191993, "truncated": false}
+{"id": "massive_ar_4601", "text": "<tool_call>\n<function=alarm_set>\n<parameter=time>\nخمسة العصر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6358310169889592, "truncated": false}
+{"id": "massive_ar_4618", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.45375670201610774, "truncated": false}
+{"id": "massive_ar_468", "text": "<tool_call>\n<function=iot_hue_lightdim>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.47364991300855763, "truncated": false}
+{"id": "massive_ar_47", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nالسعودية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6267514339997433, "truncated": false}
+{"id": "massive_ar_4710", "text": "<tool_call>\n<function=datetime_query>\n<parameter=date>\nعيد الفطر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6160097779938951, "truncated": false}
+{"id": "massive_ar_473", "text": "<tool_call>\n<function=play_radio>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3917096119839698, "truncated": false}
+{"id": "massive_ar_4882", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nالمدينة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6537972769874614, "truncated": false}
+{"id": "massive_ar_4913", "text": "<tool_call>\n<function=general_joke>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.37943756600725465, "truncated": false}
+{"id": "massive_ar_4921", "text": "<tool_call>\n<function=alarm_set>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.37352013899362646, "truncated": false}
+{"id": "massive_ar_4934", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=business_name>\nDomino's\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6749523530015722, "truncated": false}
+{"id": "massive_ar_4966", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.4617866289918311, "truncated": false}
+{"id": "massive_ar_4968", "text": "<tool_call>\n<function=qa_factoid>\n<parameter=date>\nهذا العام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6203740460041445, "truncated": false}
+{"id": "massive_ar_5050", "text": "<tool_call>\n<function=iot_wemo_on>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.39851592198829167, "truncated": false}
+{"id": "massive_ar_5062", "text": "<tool_call>\n<function=play_music>\n<parameter=music_genre>\nالثمانينات\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7157775179948658, "truncated": false}
+{"id": "massive_ar_5116", "text": "<tool_call>\n<function=alarm_query>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39341302899993025, "truncated": false}
+{"id": "massive_ar_5165", "text": "<tool_call>\n<function=iot_hue_lightdim>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.47413942500134, "truncated": false}
+{"id": "massive_ar_5245", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nالبيئية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7183703579939902, "truncated": false}
+{"id": "massive_ar_5297", "text": "<tool_call>\n<function=news_query>\n<parameter=media_type>\nالجزيرة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.682432155997958, "truncated": false}
+{"id": "massive_ar_5324", "text": "<tool_call>\n<function=takeaway_order>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4086306380049791, "truncated": false}
+{"id": "massive_ar_5411", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nأهم أخبار\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7053055400028825, "truncated": false}
+{"id": "massive_ar_5433", "text": "<tool_call>\n<function=weather_query>\n<parameter=weather_descriptor>\nتمطر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6526611520093866, "truncated": false}
+{"id": "massive_ar_5525", "text": "<tool_call>\n<function=social_query>\n<parameter=media_type>\nصورة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6457990909984801, "truncated": false}
+{"id": "massive_ar_5635", "text": "<tool_call>\n<function=alarm_set>\n<parameter=time>\nستة الصبح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6790685119922273, "truncated": false}
+{"id": "massive_ar_5650", "text": "<tool_call>\n<function=weather_query>\n<parameter=date>\nاليوم\n</parameter>\n<parameter=timeofday>\nالمساء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 28, "seconds": 0.9086635209969245, "truncated": false}
+{"id": "massive_ar_5671", "text": "<tool_call>\n<function=datetime_query>\n<parameter=place_name>\nالرياض\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6361811079841573, "truncated": false}
+{"id": "massive_ar_5688", "text": "<tool_call>\n<function=news_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3653448219993152, "truncated": false}
+{"id": "massive_ar_5707", "text": "<tool_call>\n<function=play_music>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4083782270026859, "truncated": false}
+{"id": "massive_ar_5774", "text": "<tool_call>\n<function=datetime_query>\n<parameter=time_zone>\nمكة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6669959670107346, "truncated": false}
+{"id": "massive_ar_5812", "text": "<tool_call>\n<function=audio_volume_mute>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.41714147801394574, "truncated": false}
+{"id": "massive_ar_590", "text": "<tool_call>\n<function=weather_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.35573648900026456, "truncated": false}
+{"id": "massive_ar_5996", "text": "<tool_call>\n<function=weather_query>\n<parameter=time>\nبعد الظهر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6389552800101228, "truncated": false}
+{"id": "massive_ar_5997", "text": "<tool_call>\n<function=datetime_query>\n<parameter=time_zone>\nالمركزية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6958055369905196, "truncated": false}
+{"id": "massive_ar_6027", "text": "<tool_call>\n<function=play_music>\n<parameter=music_descriptor>\nالأغاني المفضلة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 24, "seconds": 0.7965850530017633, "truncated": false}
+{"id": "massive_ar_6045", "text": "<tool_call>\n<function=play_music>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4029813419911079, "truncated": false}
+{"id": "massive_ar_6055", "text": "<tool_call>\n<function=iot_hue_lightoff>\n</function>\n</tool_call>", "n_tokens": 14, "seconds": 0.469681845017476, "truncated": false}
+{"id": "massive_ar_6083", "text": "<tool_call>\n<function=alarm_query>\n<parameter=date>\nعشرة صباح اليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.7107293349981774, "truncated": false}
+{"id": "massive_ar_6127", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4179038500005845, "truncated": false}
+{"id": "massive_ar_6147", "text": "<tool_call>\n<function=general_joke>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40070466199540533, "truncated": false}
+{"id": "massive_ar_6162", "text": "<tool_call>\n<function=alarm_remove>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.43084287899546325, "truncated": false}
+{"id": "massive_ar_6220", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42181575801805593, "truncated": false}
+{"id": "massive_ar_6289", "text": "<tool_call>\n<function=weather_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6056236109870952, "truncated": false}
+{"id": "massive_ar_6293", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4282296169840265, "truncated": false}
+{"id": "massive_ar_63", "text": "<tool_call>\n<function=alarm_query>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.40320344499195926, "truncated": false}
+{"id": "massive_ar_6325", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42857337900204584, "truncated": false}
+{"id": "massive_ar_6353", "text": "<tool_call>\n<function=takeaway_order>\n<parameter=food_type>\nغاز\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6579187470197212, "truncated": false}
+{"id": "massive_ar_6568", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4198958089982625, "truncated": false}
+{"id": "massive_ar_6578", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.41601558300317265, "truncated": false}
+{"id": "massive_ar_6722", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37494862501625903, "truncated": false}
+{"id": "massive_ar_6729", "text": "<tool_call>\n<function=calendar_remove>\n<parameter=date>\nالفطور\n</parameter>\n<parameter=place_name>\nبيت رينا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9489701229904313, "truncated": false}
+{"id": "massive_ar_6789", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nالسبت\n</parameter>\n<parameter=time>\nالرابعة مساء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.937090408988297, "truncated": false}
+{"id": "massive_ar_6801", "text": "<tool_call>\n<function=calendar_query>\n<parameter=date>\nالجمعة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6392062599770725, "truncated": false}
+{"id": "massive_ar_6856", "text": "<tool_call>\n<function=calendar_set>\n<parameter=time>\nبكرة\n</parameter>\n<parameter=timeofday>\nعاشرة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9586040160211269, "truncated": false}
+{"id": "massive_ar_6937", "text": "<tool_call>\n<function=calendar_set>\n<parameter=event_name>\nالظهر الغداء\n</parameter>\n<parameter=person>\nالمدير\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9521670479734894, "truncated": false}
+{"id": "massive_ar_7025", "text": "<tool_call>\n<function=calendar_remove>\n<parameter=date>\nيوم التأسيس\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6855984010035172, "truncated": false}
+{"id": "massive_ar_7039", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nالثلاثاء الجاي\n</parameter>\n<parameter=event_name>\nاجتماع\n</parameter>\n<parameter=person>\nأحمد\n</parameter>\n<parameter=time>\n11 الصبح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 46, "seconds": 1.4791707920085173, "truncated": false}
+{"id": "massive_ar_7170", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nاليوم\n</parameter>\n<parameter=event_name>\nإشعار\n</parameter>\n</function>\n</tool_call>", "n_tokens": 28, "seconds": 0.9396059610007796, "truncated": false}
+{"id": "massive_ar_7189", "text": "<tool_call>\n<function=general_quirky>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4411916450189892, "truncated": false}
+{"id": "massive_ar_7224", "text": "<tool_call>\n<function=calendar_query>\n<parameter=event_name>\nالعرس\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6936125369975343, "truncated": false}
+{"id": "massive_ar_7499", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nبكرة\n</parameter>\n<parameter=event_name>\nجدول\n</parameter>\n</function>\n</tool_call>", "n_tokens": 27, "seconds": 0.904782352008624, "truncated": false}
+{"id": "massive_ar_7528", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nيوم 13 صفر\n</parameter>\n<parameter=event_name>\nحفل التخرج من الجامعة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 34, "seconds": 1.1226540869974997, "truncated": false}
+{"id": "massive_ar_7531", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nإيام\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6256984009814914, "truncated": false}
+{"id": "massive_ar_7542", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nبكرة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.612294179998571, "truncated": false}
+{"id": "massive_ar_7606", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nبكرة\n</parameter>\n<parameter=time>\nثلاثة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 26, "seconds": 0.87489432701841, "truncated": false}
+{"id": "massive_ar_7662", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6258349900017492, "truncated": false}
+{"id": "massive_ar_767", "text": "<tool_call>\n<function=news_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.38446082899463363, "truncated": false}
+{"id": "massive_ar_7680", "text": "<tool_call>\n<function=calendar_remove>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.41104041002108715, "truncated": false}
+{"id": "massive_ar_7863", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nالليلة\n</parameter>\n<parameter=event_name>\nأطبخ العشاء\n</parameter>\n<parameter=time>\nخمسة العصر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 39, "seconds": 1.257918260002043, "truncated": false}
+{"id": "massive_ar_7870", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3679798840021249, "truncated": false}
+{"id": "massive_ar_7876", "text": "<tool_call>\n<function=news_query>\n<parameter=date>\nآخر شهرين\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.660817889001919, "truncated": false}
+{"id": "massive_ar_7889", "text": "<tool_call>\n<function=calendar_query>\n<parameter=event_name>\nمباراة الكرة الليلة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7766836840019096, "truncated": false}
+{"id": "massive_ar_7908", "text": "<tool_call>\n<function=calendar_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6198158439947292, "truncated": false}
+{"id": "massive_ar_7978", "text": "<tool_call>\n<function=calendar_query>\n<parameter=time>\nقبل الظهر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6444691060169134, "truncated": false}
+{"id": "massive_ar_8033", "text": "<tool_call>\n<function=news_query>\n<parameter=news_topic>\nعيد الأضحى\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7298251920146868, "truncated": false}
+{"id": "massive_ar_8056", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nالجمعة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.646303393994458, "truncated": false}
+{"id": "massive_ar_8073", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nيوم الأربعاء\n</parameter>\n<parameter=event_name>\nاجتماع مبيعات\n</parameter>\n<parameter=time>\nالساعة الحادية عشرة صباحا\n</parameter>\n</function>\n</tool_call>", "n_tokens": 41, "seconds": 1.3042322900146246, "truncated": false}
+{"id": "massive_ar_8107", "text": "<tool_call>\n<function=calendar_set>\n<parameter=event_name>\nعيد ميلاد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6735364769992884, "truncated": false}
+{"id": "massive_ar_8119", "text": "<tool_call>\n<function=calendar_query>\n<parameter=event_name>\nحفل عيد ميلاد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.752363404026255, "truncated": false}
+{"id": "massive_ar_8248", "text": "<tool_call>\n<function=calendar_set>\n<parameter=date>\nبكرة\n</parameter>\n<parameter=event_name>\nموعد العشاء\n</parameter>\n</function>\n</tool_call>", "n_tokens": 29, "seconds": 0.9772036400099751, "truncated": false}
+{"id": "massive_ar_8261", "text": "<tool_call>\n<function=calendar_set>\n<parameter=time>\nقبل ساعة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6125642409897409, "truncated": false}
+{"id": "massive_ar_827", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nحسين الجسمي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7368649419804569, "truncated": false}
+{"id": "massive_ar_8294", "text": "<tool_call>\n<function=calendar_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.38551922401529737, "truncated": false}
+{"id": "massive_ar_8469", "text": "<tool_call>\n<function=calendar_query>\n<parameter=date>\nاليوم\n</parameter>\n</function>\n</tool_call>", "n_tokens": 18, "seconds": 0.6173221619974356, "truncated": false}
+{"id": "massive_ar_8498", "text": "<tool_call>\n<function=calendar_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.38741606299299747, "truncated": false}
+{"id": "massive_ar_862", "text": "<tool_call>\n<function=alarm_set>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.39644155398127623, "truncated": false}
+{"id": "massive_ar_8651", "text": "<tool_call>\n<function=calendar_set>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.37778646798687987, "truncated": false}
+{"id": "massive_ar_8666", "text": "<tool_call>\n<function=calendar_remove>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4067989999894053, "truncated": false}
+{"id": "massive_ar_8741", "text": "<tool_call>\n<function=alarm_set>\n<parameter=time>\nاثنين بعد الظهر\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7240857959841378, "truncated": false}
+{"id": "massive_ar_8795", "text": "<tool_call>\n<function=calendar_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.36445688898675144, "truncated": false}
+{"id": "massive_ar_891", "text": "<tool_call>\n<function=play_music>\n<parameter=music_genre>\nموسيقى شعبية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 23, "seconds": 0.7558304879930802, "truncated": false}
+{"id": "massive_ar_8925", "text": "<tool_call>\n<function=calendar_remove>\n<parameter=event_name>\nفعاليات\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.696211039001355, "truncated": false}
+{"id": "massive_ar_897", "text": "<tool_call>\n<function=iot_hue_lightchange>\n<parameter=color_type>\nأصفر ذهبي\n</parameter>\n</function>\n</tool_call>", "n_tokens": 27, "seconds": 0.8389691249758471, "truncated": false}
+{"id": "massive_ar_9198", "text": "<tool_call>\n<function=alarm_set>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.4225049999949988, "truncated": false}
+{"id": "massive_ar_9270", "text": "<tool_call>\n<function=play_audiobook>\n<parameter=audiobook_author>\nتسعمائة وسبعة وثلاثون\n</parameter>\n</function>\n</tool_call>", "n_tokens": 31, "seconds": 0.9633975369797554, "truncated": false}
+{"id": "massive_ar_9305", "text": "<tool_call>\n<function=play_radio>\n<parameter=radio_name>\nالشرق\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.690331193007296, "truncated": false}
+{"id": "massive_ar_9317", "text": "<tool_call>\n<function=play_radio>\n<parameter=radio_name>\nNow!\n</parameter>\n</function>\n</tool_call>", "n_tokens": 19, "seconds": 0.6294135859934613, "truncated": false}
+{"id": "massive_ar_9362", "text": "<tool_call>\n<function=play_radio>\n<parameter=radio_name>\nشانلز\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6422265139990486, "truncated": false}
+{"id": "massive_ar_939", "text": "<tool_call>\n<function=alarm_set>\n<parameter=time>\nسبع الصبح\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6893187880050391, "truncated": false}
+{"id": "massive_ar_9507", "text": "<tool_call>\n<function=play_radio>\n<parameter=radio_name>\nتريديو\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.6887215049937367, "truncated": false}
+{"id": "massive_ar_9520", "text": "<tool_call>\n<function=play_radio>\n</function>\n</tool_call>", "n_tokens": 11, "seconds": 0.3934435799892526, "truncated": false}
+{"id": "massive_ar_9554", "text": "<tool_call>\n<function=play_music>\n<parameter=artist_name>\nناش واو ميم اثنان وتسعون\n</parameter>\n</function>\n</tool_call>", "n_tokens": 30, "seconds": 0.951521523995325, "truncated": false}
+{"id": "massive_ar_9569", "text": "<tool_call>\n<function=play_game>\n<parameter=game_name>\n106.7.\n</parameter>\n</function>\n</tool_call>", "n_tokens": 20, "seconds": 0.6744618010125123, "truncated": false}
+{"id": "massive_ar_9591", "text": "<tool_call>\n<function=play_radio>\n<parameter=radio_name>\n91.3 FM\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7298743120045401, "truncated": false}
+{"id": "massive_ar_9617", "text": "<tool_call>\n<function=play_audiobook>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.42048361198976636, "truncated": false}
+{"id": "massive_ar_9680", "text": "<tool_call>\n<function=play_audiobook>\n</function>\n</tool_call>", "n_tokens": 12, "seconds": 0.4245359410124365, "truncated": false}
+{"id": "massive_ar_9738", "text": "<tool_call>\n<function=play_music>\n<parameter=music_genre>\nكلاسيكية\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7251058599795215, "truncated": false}
+{"id": "massive_ar_9855", "text": "<tool_call>\n<function=play_music>\n<parameter=song_name>\nTwilight من الجديد\n</parameter>\n</function>\n</tool_call>", "n_tokens": 22, "seconds": 0.7151500949985348, "truncated": false}
+{"id": "massive_ar_9923", "text": "<tool_call>\n<function=lists_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.3707929269876331, "truncated": false}
+{"id": "massive_ar_9956", "text": "<tool_call>\n<function=cooking_recipe>\n<parameter=ingredient>\nالزبدة\n</parameter>\n</function>\n</tool_call>", "n_tokens": 21, "seconds": 0.689664890000131, "truncated": false}
+{"id": "massive_ar_9986", "text": "<tool_call>\n<function=datetime_query>\n</function>\n</tool_call>", "n_tokens": 10, "seconds": 0.36690747999818996, "truncated": false}
