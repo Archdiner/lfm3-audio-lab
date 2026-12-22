@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# s2a-3b box runner. Usage: s2a_run.sh pilot|train|eval|text_control|ar_canary|merge.
+# s2a-3b/t4b box runner. Usage: s2a_run.sh pilot|train|eval|text_control|ar_canary|merge|b3_h2|t4b_pilot|t4b_train|t4b_eval|t4b_merge|t4b_canary.
 set -euo pipefail
-PHASE="${1:?pilot|train|eval|text_control|ar_canary|merge}"
+PHASE="${1:?phase required}"
 W=/w; OUT="$W/out"; LOGS="$OUT/logs"
-mkdir -p "$OUT" "$LOGS" "$W/adapters/s2a"
+mkdir -p "$OUT" "$LOGS" "$W/adapters/s2a" "$W/adapters/t4b"
 cd "$W"
 export PYTHONPATH="$W/src:$W/third_party/audio_fc" HF_HOME="$W/.cache/huggingface" TOKENIZERS_PARALLELISM=false
 if [[ ! -f "$W/.deps_ok" ]]; then
@@ -84,5 +84,56 @@ case "$PHASE" in
     rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
     log "end:merge:alpha=$ALPHA:rc=$rc"
     (( rc == 0 )) || exit "$rc" ;;
+  b3_h2)
+    log start:b3_h2_asr
+    "${CTRL[@]}" partb-asr --out "$OUT/raw" --system base --sources massive_ar,slurp_tn > "$LOGS/asr_base.log" 2>&1 || { log end:b3_h2_asr:rc=1; exit 1; }
+    "${CTRL[@]}" partb-asr --out "$OUT/raw" --system s2a --sources massive_ar,slurp_tn --weights "$W/adapters/s2a/trainable_weights.pt" > "$LOGS/asr_s2a.log" 2>&1 || { log end:b3_h2_asr:rc=1; exit 1; }
+    log end:b3_h2_asr:rc=0
+    log start:b3_text_ft
+    if [[ ! -f "$OUT/controls/text_weights/trainable_weights.pt" ]]; then
+      "${CTRL[@]}" text-control --out "$OUT/controls" --transcripts "$W/controls/train_transcripts.json" --asr-dir "$W/controls/asr" > "$LOGS/text_control.log" 2>&1 || { log end:b3_text_ft:rc=1; exit 1; }
+    fi
+    "${CTRL[@]}" text-cascade-eval --out "$OUT/raw" --weights "$OUT/controls/text_weights/trainable_weights.pt" --asr-dir "$OUT/raw" --asr-prefix asr_lfm3_base --mode-name cascade_lfm3 --sources massive_ar,slurp_tn > "$LOGS/cascade_lfm3.log" 2>&1 || { log end:b3_text_ft:rc=1; exit 1; }
+    log end:b3_text_ft:rc=0 ;;
+  t4b_pilot)
+    log start:t4b_pilot
+    "${CTRL[@]}" t4b-train --out "$OUT/t4b_pilot" --max-steps 4 > "$LOGS/t4b_pilot.log" 2>&1 || { log end:t4b_pilot:rc=1; exit 1; }
+    log end:t4b_pilot:rc=0 ;;
+  t4b_train)
+    log start:t4b_train
+    "${CTRL[@]}" t4b-train --out "$OUT/t4b_train" > "$LOGS/t4b_train.log" 2>&1 || { log end:t4b_train:rc=1; exit 1; }
+    cp "$OUT/t4b_train/t4b_weights/trainable_weights.pt" "$W/adapters/t4b/trainable_weights.pt"
+    "${CTRL[@]}" t4b-audit --out "$OUT/t4b_train" --weights "$W/adapters/t4b/trainable_weights.pt" > "$OUT/t4b_train/audit.json"
+    log end:t4b_train:rc=0 ;;
+  t4b_eval)
+    PARQUET=$(fetch_audiofc_parquet)
+    SHARDS=$(python3 -c "import torch; gb = torch.cuda.get_device_properties(0).total_memory / 1024**3; print(3 if gb >= 22 else 2)")
+    log "start:t4b_eval:shards=$SHARDS"
+    pids=()
+    for ((i = 0; i < SHARDS; i++)); do
+      "${CTRL[@]}" merge-eval --out "$OUT/raw" --audiofc-parquet "$PARQUET" --alpha 1.0 --tag t4b --weights "$W/adapters/t4b/trainable_weights.pt" --encoder-lora --include-slurp-en --shard "$i" --num-shards "$SHARDS" > "$LOGS/t4b_eval.$i.log" 2>&1 & pids+=($!)
+    done
+    rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
+    log "end:t4b_eval:rc=$rc"
+    (( rc == 0 )) || exit "$rc" ;;
+  t4b_merge)
+    ALPHA="${2:?alpha required, e.g. 0.5 or 0.3}"
+    TAG="t4b_a$(python3 -c "print(round(float('$ALPHA')*100))")"
+    PARQUET=$(fetch_audiofc_parquet)
+    SHARDS=$(python3 -c "import torch; gb = torch.cuda.get_device_properties(0).total_memory / 1024**3; print(3 if gb >= 22 else 2)")
+    log "start:t4b_merge:alpha=$ALPHA:tag=$TAG:shards=$SHARDS"
+    pids=()
+    for ((i = 0; i < SHARDS; i++)); do
+      "${CTRL[@]}" merge-eval --out "$OUT/raw" --audiofc-parquet "$PARQUET" --alpha "$ALPHA" --tag "$TAG" --weights "$W/adapters/t4b/trainable_weights.pt" --encoder-lora --include-slurp-en --shard "$i" --num-shards "$SHARDS" > "$LOGS/${TAG}.$i.log" 2>&1 & pids+=($!)
+    done
+    rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
+    log "end:t4b_merge:alpha=$ALPHA:rc=$rc"
+    (( rc == 0 )) || exit "$rc" ;;
+  t4b_canary)
+    log start:t4b_canary
+    "${CTRL[@]}" en-canary --out "$OUT/canary" --librispeech-manifest artifacts/urdu/manifests/librispeech_test_clean.jsonl --canary-n 500 --tag t4b --weights "$W/adapters/t4b/trainable_weights.pt" --alpha 1.0 --encoder-lora > "$LOGS/t4b_en_canary.log" 2>&1 || { log end:t4b_canary:rc=1; exit 1; }
+    "${CTRL[@]}" ar-canary --out "$OUT/canary" --tag t4b --weights "$W/adapters/t4b/trainable_weights.pt" --alpha 1.0 --encoder-lora > "$LOGS/t4b_ar_canary.log" 2>&1 || { log end:t4b_canary:rc=1; exit 1; }
+    "${CTRL[@]}" partb-asr --out "$OUT/raw" --system t4b --sources massive_ar,slurp_tn --weights "$W/adapters/t4b/trainable_weights.pt" --encoder-lora > "$LOGS/asr_t4b.log" 2>&1 || { log end:t4b_canary:rc=1; exit 1; }
+    log end:t4b_canary:rc=0 ;;
 esac
 log "phase_done:$PHASE"

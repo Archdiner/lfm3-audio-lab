@@ -1,0 +1,1478 @@
+{
+  "sources": {
+    "slurp_en": {
+      "counts": {
+        "n_total": 300,
+        "exact_slurp_id": 0,
+        "exact_nlub_id": 3,
+        "exact_en_text": 3,
+        "seen_lineage": 3,
+        "unseen_lineage": 297,
+        "seen_via_en_speech": 1,
+        "seen_via_en_text": 2,
+        "seen_via_ar_speech": 0,
+        "seen_item_ids": [
+          "slurp_en_10335",
+          "slurp_en_3127",
+          "slurp_en_6815"
+        ]
+      },
+      "systems": {
+        "oracle": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.6466666666666666,
+              "ci_low": 0.5940569140806697,
+              "ci_high": 0.7030874731386677,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.2833333333333333,
+              "ci_low": 0.22977236945683546,
+              "ci_high": 0.3389814482278736,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6498316498316499,
+              "ci_low": 0.5972083333333333,
+              "ci_high": 0.7043730794961051,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.28619528619528617,
+              "ci_low": 0.23207456546798363,
+              "ci_high": 0.3431421568627451,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.31649831649832594,
+            "exact_call": 0.28619528619528434
+          }
+        },
+        "oracle_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.92,
+              "ci_low": 0.8911547787431804,
+              "ci_high": 0.9494949494949495,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.5966666666666667,
+              "ci_low": 0.54,
+              "ci_high": 0.6546335742018982,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.9225589225589226,
+              "ci_low": 0.8929676101546542,
+              "ci_high": 0.9504991206357477,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.5993265993265994,
+              "ci_low": 0.541243180440493,
+              "ci_high": 0.6564651618223046,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.25589225589225384,
+            "exact_call": 0.26599326599326956
+          }
+        },
+        "cascade": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.5966666666666667,
+              "ci_low": 0.540533738436423,
+              "ci_high": 0.6556525520101679,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.23333333333333334,
+              "ci_low": 0.17785234899328858,
+              "ci_high": 0.2899599179322306,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.5959595959595959,
+              "ci_low": 0.5379467313169672,
+              "ci_high": 0.6555211632594299,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.23232323232323232,
+              "ci_low": 0.17784290033671576,
+              "ci_high": 0.29000255972696243,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.07070707070707671,
+            "exact_call": -0.10101010101010166
+          }
+        },
+        "cascade_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.8666666666666667,
+              "ci_low": 0.8333333333333334,
+              "ci_high": 0.8996655518394648,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.47333333333333333,
+              "ci_low": 0.4199948805460751,
+              "ci_high": 0.531052935070926,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8686868686868687,
+              "ci_low": 0.8338626492942455,
+              "ci_high": 0.9013238783433994,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.47474747474747475,
+              "ci_low": 0.4205250308676619,
+              "ci_high": 0.5318060754391016,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.20202020202020332,
+            "exact_call": 0.14141414141414232
+          }
+        },
+        "base": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.6066666666666667,
+              "ci_low": 0.5607905405405406,
+              "ci_high": 0.6580804800176153,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.17333333333333334,
+              "ci_low": 0.12714632969003206,
+              "ci_high": 0.22330177993527509,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6094276094276094,
+              "ci_low": 0.5601340206185567,
+              "ci_high": 0.6610455794777829,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.1717171717171717,
+              "ci_low": 0.12583967485299205,
+              "ci_high": 0.2203403768956289,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.27609427609427417,
+            "exact_call": -0.16161616161616266
+          }
+        },
+        "s2a": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.87,
+              "ci_low": 0.8311258278145696,
+              "ci_high": 0.9054133679133679,
+              "n": 300,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.4533333333333333,
+              "ci_low": 0.3912487015877727,
+              "ci_high": 0.5134635025027496,
+              "n": 300,
+              "n_speakers": 107
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8720538720538721,
+              "ci_low": 0.8333196721311475,
+              "ci_high": 0.9072847682119205,
+              "n": 297,
+              "n_speakers": 107
+            },
+            "exact_call": {
+              "mean": 0.45454545454545453,
+              "ci_low": 0.38962663094128613,
+              "ci_high": 0.5153610006685198,
+              "n": 297,
+              "n_speakers": 107
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            },
+            "exact_call": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n": 3,
+              "n_speakers": 3
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.20538720538720856,
+            "exact_call": 0.12121212121212199
+          }
+        }
+      }
+    },
+    "massive_ar": {
+      "counts": {
+        "n_total": 300,
+        "exact_slurp_id": 0,
+        "exact_nlub_id": 5,
+        "exact_en_text": 6,
+        "seen_lineage": 6,
+        "unseen_lineage": 294,
+        "seen_via_en_speech": 2,
+        "seen_via_en_text": 2,
+        "seen_via_ar_speech": 2,
+        "seen_item_ids": [
+          "massive_ar_10260",
+          "massive_ar_11767",
+          "massive_ar_14126",
+          "massive_ar_2798",
+          "massive_ar_3280",
+          "massive_ar_6722"
+        ]
+      },
+      "systems": {
+        "oracle": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.48,
+              "ci_low": 0.4280815758352222,
+              "ci_high": 0.5292099009238185,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.14333333333333334,
+              "ci_low": 0.10595152230454834,
+              "ci_high": 0.18507748694604365,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.47619047619047616,
+              "ci_low": 0.42372587099811676,
+              "ci_high": 0.5263245614035087,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.14285714285714285,
+              "ci_low": 0.10472972972972973,
+              "ci_high": 0.18621274108708358,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.16666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 0.375,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.3809523809523818,
+            "exact_call": -0.047619047619049115
+          }
+        },
+        "oracle_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.7966666666666666,
+              "ci_low": 0.7442603888677087,
+              "ci_high": 0.8464177364756977,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.4033333333333333,
+              "ci_low": 0.34538890067911715,
+              "ci_high": 0.4651277163553183,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.7993197278911565,
+              "ci_low": 0.7464609692050609,
+              "ci_high": 0.8506982697740113,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.40816326530612246,
+              "ci_low": 0.34883106780216183,
+              "ci_high": 0.47194921415218444,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.16666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 0.375,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.2653061224489828,
+            "exact_call": 0.48299319727891366
+          }
+        },
+        "cascade": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.4066666666666667,
+              "ci_low": 0.3606158543294092,
+              "ci_high": 0.4542333546734955,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.1,
+              "ci_low": 0.06711409395973154,
+              "ci_high": 0.13534366235258335,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.40476190476190477,
+              "ci_low": 0.35393176411217653,
+              "ci_high": 0.45794423830138115,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.10204081632653061,
+              "ci_low": 0.06917472871501543,
+              "ci_high": 0.13898305084745763,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.5,
+              "ci_low": 0.125,
+              "ci_high": 1.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.1904761904761909,
+            "exact_call": 0.2040816326530609
+          }
+        },
+        "cascade_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.73,
+              "ci_low": 0.6688481220765988,
+              "ci_high": 0.7918766655757632,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.33666666666666667,
+              "ci_low": 0.2895511234796949,
+              "ci_high": 0.38666666666666666,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.7312925170068028,
+              "ci_low": 0.6666379310344828,
+              "ci_high": 0.7973563730653918,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.3435374149659864,
+              "ci_low": 0.2939136032886033,
+              "ci_high": 0.39457563430777715,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6666666666666666,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.12925170068027736,
+            "exact_call": 0.6870748299319718
+          }
+        },
+        "cascade_lfm3": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.43333333333333335,
+              "ci_low": 0.3798532423951887,
+              "ci_high": 0.48527228834493596,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.15333333333333332,
+              "ci_low": 0.11072953891745839,
+              "ci_high": 0.20068464144551101,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.43537414965986393,
+              "ci_low": 0.3809441423628275,
+              "ci_high": 0.48979934255581425,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.15306122448979592,
+              "ci_low": 0.10883626476906552,
+              "ci_high": 0.20202196177805934,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 0.6666666666666666,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.16666666666666666,
+              "ci_low": 0.0,
+              "ci_high": 0.375,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.20408163265305812,
+            "exact_call": -0.027210884353739972
+          }
+        },
+        "base": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.16333333333333333,
+              "ci_low": 0.11919719353494188,
+              "ci_high": 0.2131317128321085,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.01,
+              "ci_low": 0.0,
+              "ci_high": 0.022727272727272728,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.16666666666666666,
+              "ci_low": 0.12142316017316017,
+              "ci_high": 0.21724894131881425,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.01020408163265306,
+              "ci_low": 0.0,
+              "ci_high": 0.0231023102310231,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.3333333333333327,
+            "exact_call": 0.02040816326530602
+          }
+        },
+        "arm_a": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.18,
+              "ci_low": 0.1418807788051209,
+              "ci_high": 0.2203403768956289,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.016666666666666666,
+              "ci_low": 0.0033780940030940032,
+              "ci_high": 0.030944112859468246,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.1836734693877551,
+              "ci_low": 0.14472757598220906,
+              "ci_high": 0.2263545884734909,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.017006802721088437,
+              "ci_low": 0.003459909318697053,
+              "ci_high": 0.03181875544949748,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.36734693877551183,
+            "exact_call": 0.03401360544217705
+          }
+        },
+        "s2a": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.43666666666666665,
+              "ci_low": 0.38282615026208505,
+              "ci_high": 0.49315299888930025,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.11,
+              "ci_low": 0.07791748887155248,
+              "ci_high": 0.1433558633920007,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.43537414965986393,
+              "ci_low": 0.3791742245601306,
+              "ci_high": 0.49341238433671,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.11224489795918367,
+              "ci_low": 0.08051624355607431,
+              "ci_high": 0.14618345352888745,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.5,
+              "ci_low": 0.125,
+              "ci_high": 1.0,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.1292517006802718,
+            "exact_call": 0.22448979591836726
+          }
+        },
+        "s2a_a50": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.41333333333333333,
+              "ci_low": 0.35215027000119037,
+              "ci_high": 0.4768304868130591,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.07,
+              "ci_low": 0.04318579349189237,
+              "ci_high": 0.1,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.41496598639455784,
+              "ci_low": 0.35113717893528484,
+              "ci_high": 0.4819809698498223,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.07142857142857142,
+              "ci_low": 0.04421393981321342,
+              "ci_high": 0.10163934426229508,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.16326530612245094,
+            "exact_call": 0.1428571428571418
+          }
+        },
+        "s2a_a70": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.4266666666666667,
+              "ci_low": 0.3720855694692904,
+              "ci_high": 0.4814936247723133,
+              "n": 300,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.11,
+              "ci_low": 0.07919493588703133,
+              "ci_high": 0.14482758620689656,
+              "n": 300,
+              "n_speakers": 37
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.42857142857142855,
+              "ci_low": 0.370242214532872,
+              "ci_high": 0.486579418344519,
+              "n": 294,
+              "n_speakers": 37
+            },
+            "exact_call": {
+              "mean": 0.11224489795918367,
+              "ci_low": 0.08107425607425608,
+              "ci_high": 0.14766343524732786,
+              "n": 294,
+              "n_speakers": 37
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 6,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 6,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.19047619047618536,
+            "exact_call": 0.22448979591836726
+          }
+        }
+      }
+    },
+    "slurp_tn": {
+      "counts": {
+        "n_total": 300,
+        "exact_slurp_id": 0,
+        "exact_nlub_id": 5,
+        "exact_en_text": 0,
+        "seen_lineage": 5,
+        "unseen_lineage": 295,
+        "seen_via_en_speech": 1,
+        "seen_via_en_text": 3,
+        "seen_via_ar_speech": 1,
+        "seen_item_ids": [
+          "slurp_tn_155",
+          "slurp_tn_227",
+          "slurp_tn_40",
+          "slurp_tn_732",
+          "slurp_tn_844"
+        ]
+      },
+      "systems": {
+        "oracle": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.43,
+              "ci_low": 0.3691275167785235,
+              "ci_high": 0.4966887417218543,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.16666666666666666,
+              "ci_low": 0.11371237458193979,
+              "ci_high": 0.21001755852842807,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.43728813559322033,
+              "ci_low": 0.37626037993402345,
+              "ci_high": 0.5017900851518599,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.1694915254237288,
+              "ci_low": 0.11562672366243795,
+              "ci_high": 0.2143039980497318,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.7288135593220335,
+            "exact_call": 0.28248587570621486
+          }
+        },
+        "oracle_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.7133333333333334,
+              "ci_low": 0.5986285380799533,
+              "ci_high": 0.8079470198675497,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.33,
+              "ci_low": 0.2358362315136835,
+              "ci_high": 0.4348297101449275,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.711864406779661,
+              "ci_low": 0.5965939051532272,
+              "ci_high": 0.8074723160660661,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.3288135593220339,
+              "ci_low": 0.23231719929672148,
+              "ci_high": 0.44030069436271624,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.14689265536723672,
+            "exact_call": -0.11864406779661385
+          }
+        },
+        "cascade": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.2966666666666667,
+              "ci_low": 0.245845777822522,
+              "ci_high": 0.35218881506090804,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.1,
+              "ci_low": 0.06060097620500305,
+              "ci_high": 0.13578421633554083,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.2983050847457627,
+              "ci_low": 0.2465753424657534,
+              "ci_high": 0.35451505016722407,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.09830508474576272,
+              "ci_low": 0.05704221005140177,
+              "ci_high": 0.1360544217687075,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.1638418079096038,
+            "exact_call": -0.16949152542372892
+          }
+        },
+        "cascade_ft": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.61,
+              "ci_low": 0.4965833333333333,
+              "ci_high": 0.7090301003344481,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.26666666666666666,
+              "ci_low": 0.17389855072463767,
+              "ci_high": 0.38127090301003347,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6101694915254238,
+              "ci_low": 0.4949045246990453,
+              "ci_high": 0.7084853146041329,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.26440677966101694,
+              "ci_low": 0.17229729729729729,
+              "ci_high": 0.38065118535490505,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6,
+              "ci_low": 0.2,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.016949152542378165,
+            "exact_call": -0.2259887005649719
+          }
+        },
+        "cascade_lfm3": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.44333333333333336,
+              "ci_low": 0.31208053691275167,
+              "ci_high": 0.5662362030905077,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.21666666666666667,
+              "ci_low": 0.11257349244858261,
+              "ci_high": 0.33562602410720294,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.43728813559322033,
+              "ci_low": 0.304340481786134,
+              "ci_high": 0.5604232296945624,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.2135593220338983,
+              "ci_low": 0.10883431338637149,
+              "ci_high": 0.3355716190125954,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.6045197740113029,
+            "exact_call": -0.31073446327683774
+          }
+        },
+        "base": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.23333333333333334,
+              "ci_low": 0.16170011296431655,
+              "ci_high": 0.3143859775410308,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.05,
+              "ci_low": 0.02006521739130435,
+              "ci_high": 0.08333333333333333,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.23389830508474577,
+              "ci_low": 0.16333333333333333,
+              "ci_high": 0.3117609029913334,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.05084745762711865,
+              "ci_low": 0.020202020202020204,
+              "ci_high": 0.08503401360544217,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": 0.05649717514124297,
+            "exact_call": 0.08474576271186446
+          }
+        },
+        "arm_a": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.23666666666666666,
+              "ci_low": 0.17331893687707642,
+              "ci_high": 0.29432407140800465,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.02666666666666667,
+              "ci_low": 0.006621970144034271,
+              "ci_high": 0.05040168451931191,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.23389830508474577,
+              "ci_low": 0.17332203389830508,
+              "ci_high": 0.2905405405405405,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.023728813559322035,
+              "ci_low": 0.006688963210702341,
+              "ci_high": 0.04421768707482993,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.27683615819208973,
+            "exact_call": -0.2937853107344634
+          }
+        },
+        "s2a": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.6333333333333333,
+              "ci_low": 0.5566295986622073,
+              "ci_high": 0.7186163829503532,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.25333333333333335,
+              "ci_low": 0.13665531561461794,
+              "ci_high": 0.37333333333333335,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.6305084745762712,
+              "ci_low": 0.5540540540540541,
+              "ci_high": 0.7157441756937231,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.2542372881355932,
+              "ci_low": 0.13511246145474334,
+              "ci_high": 0.3771595262974573,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.28248587570620654,
+            "exact_call": 0.09039548022598543
+          }
+        },
+        "s2a_a50": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.5466666666666666,
+              "ci_low": 0.46178763097367753,
+              "ci_high": 0.635481884057971,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.22333333333333333,
+              "ci_low": 0.1062639126592615,
+              "ci_high": 0.35099780726040447,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.5423728813559322,
+              "ci_low": 0.4591766843723791,
+              "ci_high": 0.6301369863013698,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.22372881355932203,
+              "ci_low": 0.10508474576271186,
+              "ci_high": 0.353777269528501,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.42937853107344326,
+            "exact_call": 0.03954802259887036
+          }
+        },
+        "s2a_a70": {
+          "all": {
+            "tool_accuracy": {
+              "mean": 0.58,
+              "ci_low": 0.49158249158249157,
+              "ci_high": 0.6677852348993288,
+              "n": 300,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.23666666666666666,
+              "ci_low": 0.11370289855072463,
+              "ci_high": 0.36577181208053694,
+              "n": 300,
+              "n_speakers": 11
+            }
+          },
+          "unseen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.576271186440678,
+              "ci_low": 0.48982754556882463,
+              "ci_high": 0.6632311171891436,
+              "n": 295,
+              "n_speakers": 11
+            },
+            "exact_call": {
+              "mean": 0.23728813559322035,
+              "ci_low": 0.11408442010280354,
+              "ci_high": 0.370389461626575,
+              "n": 295,
+              "n_speakers": 11
+            }
+          },
+          "seen_lineage": {
+            "tool_accuracy": {
+              "mean": 0.8,
+              "ci_low": 0.4,
+              "ci_high": 1.0,
+              "n": 5,
+              "n_speakers": 5
+            },
+            "exact_call": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n": 5,
+              "n_speakers": 5
+            }
+          },
+          "unseen_minus_all_pp": {
+            "tool_accuracy": -0.3728813559321975,
+            "exact_call": 0.0621468926553681
+          }
+        }
+      }
+    }
+  },
+  "cross_test_slurp_id_overlap": {
+    "slurp_en__massive_ar": 28,
+    "slurp_en__slurp_tn": 31,
+    "massive_ar__slurp_tn": 27
+  }
+}

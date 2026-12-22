@@ -89,21 +89,30 @@ AFC_SYSTEMS = {
     "base_clarify": "base_clarify",
     "arm_a": "arm_a",
     "s2a": "s2a",
+    "s2a_a30": "s2a_a30",
     "s2a_a50": "s2a_a50",
     "s2a_a70": "s2a_a70",
+    "t4b": "t4b",
+    "t4b_a30": "t4b_a30",
+    "t4b_a50": "t4b_a50",
 }
 PB_SYSTEMS = {
     "oracle": "oracle",
     "oracle_ft": "oracle_ft",
     "cascade": "cascade",
     "cascade_ft": "cascade_ft",
+    "cascade_lfm3": "cascade_lfm3",
     "base": "native_base_default",
     "arm_a": "native_arm_a",
     "s2a": "native_s2a",
+    "s2a_a30": "native_s2a_a30",
     "s2a_a50": "native_s2a_a50",
     "s2a_a70": "native_s2a_a70",
+    "t4b": "native_t4b",
+    "t4b_a30": "native_t4b_a30",
+    "t4b_a50": "native_t4b_a50",
 }
-COMPARE_TO = ("base", "arm_a", "cascade", "cascade_ft", "oracle_ft")
+COMPARE_TO = ("base", "arm_a", "cascade", "cascade_ft", "cascade_lfm3", "oracle_ft", "s2a")
 
 
 def _paths(raw_dirs: Sequence[Path], pattern: str) -> list[Path]:
@@ -216,11 +225,11 @@ def score_audiofc(
             t: float(np.mean([d["local_gate_pass"] for d in items.values() if d["task"] == t]))
             for t in tasks
         }
-    for cand in ("s2a", "s2a_a50", "s2a_a70"):
+    for cand in ("s2a", "s2a_a30", "s2a_a50", "s2a_a70", "t4b", "t4b_a30", "t4b_a50"):
         if cand not in per:
             continue
-        for ref in ("base", "base_clarify", "arm_a"):
-            if ref in per:
+        for ref in ("base", "base_clarify", "arm_a", "s2a"):
+            if ref in per and ref != cand:
                 out["deltas"][f"{cand}_minus_{ref}"] = _deltas(
                     per[ref], per[cand], group_of, metrics
                 )
@@ -323,11 +332,20 @@ def score_part_b(
         block: dict[str, Any] = {"systems": {}, "deltas": {}}
         for name, items in per.items():
             block["systems"][name] = {**_metric_block(items, group_of, metrics), "n": len(items)}
-        for cand in ("s2a", "s2a_a50", "s2a_a70"):
+        for cand in (
+            "s2a",
+            "s2a_a30",
+            "s2a_a50",
+            "s2a_a70",
+            "cascade_lfm3",
+            "t4b",
+            "t4b_a30",
+            "t4b_a50",
+        ):
             if cand not in per:
                 continue
             for ref in COMPARE_TO:
-                if ref in per:
+                if ref in per and ref != cand:
                     block["deltas"][f"{cand}_minus_{ref}"] = _deltas(
                         per[ref], per[cand], group_of, metrics
                     )
@@ -366,7 +384,7 @@ def score_canary(canary_dir: Path, manifest: Path, n: int) -> dict[str, Any]:
     rows = load_manifest_jsonl(manifest)[:n]
     systems: dict[str, list[tuple[int, int, str]]] = {}
     out: dict[str, Any] = {"systems": {}, "deltas": {}}
-    for system in ("base", "arm_a", "s2a"):
+    for system in ("base", "arm_a", "s2a", "t4b", "t4b_a50"):
         path = canary_dir / f"librispeech_canary__{system}.jsonl"
         if not path.exists():
             continue
@@ -387,10 +405,11 @@ def score_canary(canary_dir: Path, manifest: Path, n: int) -> dict[str, Any]:
             "cer": jiwer.cer(refs, hyps),
             "n": len(rows),
         }
-    if "s2a" in systems:
-        for ref in ("base", "arm_a"):
-            if ref in systems:
-                out["deltas"][f"s2a_minus_{ref}"] = _paired_wer(systems[ref], systems["s2a"])
+    for cand in ("s2a", "t4b", "t4b_a50"):
+        if cand in systems:
+            for ref in ("base", "arm_a", "s2a"):
+                if ref in systems and ref != cand:
+                    out["deltas"][f"{cand}_minus_{ref}"] = _paired_wer(systems[ref], systems[cand])
     return out
 
 

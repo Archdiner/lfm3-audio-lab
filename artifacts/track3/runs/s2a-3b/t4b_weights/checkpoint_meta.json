@@ -1,0 +1,14 @@
+{
+  "arm_name": "t4b-encoder-lm-lora",
+  "step": 195,
+  "loss": 0.18070478818845004,
+  "tensor_count": 482,
+  "param_count": 19176192,
+  "unfreeze_projector": false,
+  "lr": 0.0002,
+  "projector_lr": null,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "model_id": "LiquidAI/LFM3-Audio-2B",
+  "model_revision": "58b8831d765fdb2e68e67595b0ff638616c7f8ce"
+}

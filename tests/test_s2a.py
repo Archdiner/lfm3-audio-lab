@@ -14,7 +14,15 @@ import pytest
 from lfm3_lab.data.audio import AudioValidationError, decode_and_validate_audio
 from lfm3_lab.eval.tool_xml import parse_tool_output, schema_errors
 from lfm3_lab.ops import s2a_prepare
-from lfm3_lab.ops.s2a_controls import scale_lora_state
+from lfm3_lab.ops.s2a_controls import T4B_CONFIG, audit_t4b_weights, scale_lora_state
+from lfm3_lab.ops.s2a_diagnostics import (
+    QuadrantRow,
+    _summarize_quadrants,
+    classify_quadrant,
+    compute_lineage_items,
+    normalize_en_lineage,
+    slot_value_in_transcript,
+)
 from lfm3_lab.ops.s2a_score import clarification_check
 from lfm3_lab.ops.s2a_stage import resolve_tools
 from lfm3_lab.ops.track3_prepare import verify_lock
@@ -333,3 +341,115 @@ def test_scale_lora_state_matches_linear_weight_merge() -> None:
     merged_via_lora = w0 + scaled["layer.lora_B.weight"] @ scaled["layer.lora_A.weight"]
     merged_direct = (1.0 - alpha) * w0 + alpha * (w0 + b @ a)
     assert torch.allclose(merged_via_lora, merged_direct, atol=1e-5)
+
+
+def test_h2_slot_in_transcript_and_quadrant_classification() -> None:
+    assert slot_value_in_transcript("الرياض", "ايش اقدر اسوي في الرياض اليوم")
+    assert slot_value_in_transcript("أحمد", "ابعث ايميل لاحمد") is False
+    assert slot_value_in_transcript("أحمد", "ابعث ايميل احمد") is True
+    assert slot_value_in_transcript("seven am", "set alarm for seven am please") is True
+    assert slot_value_in_transcript("seven", "seventeen") is False
+    assert classify_quadrant(True, True) == "Q1_asr_ok_tool_ok"
+    assert classify_quadrant(False, True) == "Q2_asr_mangled_tool_ok"
+    assert classify_quadrant(True, False) == "Q3_asr_ok_tool_fail"
+    assert classify_quadrant(False, False) == "Q4_asr_mangled_tool_fail"
+
+    rows = [
+        QuadrantRow("1", "s1", 1, 1, True, 0.0, True, True),
+        QuadrantRow("2", "s1", 1, 0, False, 0.5, True, False),
+        QuadrantRow("3", "s2", 1, 1, True, 0.2, False, False),
+        QuadrantRow("4", "s2", 1, 0, False, 0.8, False, False),
+    ]
+    q_tool = _summarize_quadrants(rows, metric="tool_correct")
+    assert q_tool["counts"] == {
+        "Q1_asr_ok_tool_ok": 1,
+        "Q2_asr_mangled_tool_ok": 1,
+        "Q3_asr_ok_tool_fail": 1,
+        "Q4_asr_mangled_tool_fail": 1,
+    }
+    assert q_tool["p_ok_given_asr_slot_mangled"]["mean"] == pytest.approx(0.5)
+    q_exact = _summarize_quadrants(rows, metric="exact_call")
+    assert q_exact["counts"]["Q2_asr_mangled_tool_ok"] == 0
+    assert q_exact["p_ok_given_asr_slot_mangled"]["mean"] == pytest.approx(0.0)
+
+
+def test_lineage_audit_zero_exact_slurp_id_overlap() -> None:
+    if not (TRACK3 / "audio" / "slurp_metadata.json").exists():
+        pytest.skip("slurp_metadata.json missing")
+    assert normalize_en_lineage("What's on my list, today?") == "what s on my list today"
+    lineage = compute_lineage_items(REPO)
+    for src, items in lineage.items():
+        assert len(items) == 300, src
+        assert sum(it.in_train_slurp_id for it in items) == 0, src
+
+
+def test_t4b_config_and_weight_audit(tmp_path: Path) -> None:
+    import torch
+
+    assert T4B_CONFIG.freeze_audio_encoder is False
+    assert T4B_CONFIG.freeze_audio_codec is True
+    assert T4B_CONFIG.unfreeze_projector is False
+
+    ckpt = tmp_path / "t4b.pt"
+    enc_prefix = "base_model.model.audio_encoder.lfm.layers.0.self_attn.q_proj"
+    lm_prefix = "base_model.model.language_model.layers.0.self_attn.q_proj"
+    torch.save(
+        {
+            f"{enc_prefix}.lora_A.default.weight": torch.ones(2, 4),
+            f"{enc_prefix}.lora_B.default.weight": torch.full((4, 2), 0.5),
+            f"{lm_prefix}.lora_A.default.weight": torch.ones(2, 4),
+            f"{lm_prefix}.lora_B.default.weight": torch.full((4, 2), 0.25),
+        },
+        ckpt,
+    )
+    audit = audit_t4b_weights(ckpt)
+    assert audit["encoder_tensors"] == 2
+    assert audit["lm_tensors"] == 2
+    assert audit["non_lora"] == []
+    assert audit["forbidden_part_tensors"] == []
+    assert audit["non_finite"] == []
+    assert audit["encoder_lora_b_l2"] > 0.0
+    assert audit["lm_lora_b_l2"] > 0.0
+
+
+def test_report_renders_none_metrics_without_crashing() -> None:
+    from lfm3_lab.ops.s2a_report import render
+
+    summary: dict[str, Any] = {
+        "audiofc": {
+            "systems": {
+                "base": {"local_gate_pass": {"rate": 0.637}, "clarification_grounded_pass": None},
+                "t4b": {"local_gate_pass": {"rate": 0.482}, "decision_accuracy": {"rate": 0.828}},
+            },
+            "deltas": {
+                "t4b_minus_s2a": {
+                    "local_gate_pass": {
+                        "delta": 0.01,
+                        "ci_low": -0.03,
+                        "ci_high": 0.05,
+                        "p_value": 0.802,
+                    }
+                }
+            },
+        },
+        "part_b": {
+            "slurp_en": {
+                "systems": {
+                    "t4b": {
+                        "tool_accuracy": {"rate": 0.876},
+                        "arabic_script_all": None,
+                        "slot_omission": None,
+                    }
+                },
+                "deltas": {},
+            }
+        },
+        "canary": {"systems": {"base": {"wer": 0.021, "cer": 0.008}}},
+    }
+    text = render(summary)
+    assert "t4b" in text
+    assert "n/a" in text
+    assert "48.2" in text
+    assert "87.6" in text
+    assert "p=0.802" in text
+    assert "2.10" in text

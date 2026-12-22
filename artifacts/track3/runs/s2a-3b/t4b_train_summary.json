@@ -1,0 +1,23 @@
+{
+  "arm": "t4b-encoder-lm-lora",
+  "examples": 3115,
+  "epochs": 1,
+  "max_steps": 195,
+  "global_step": 195,
+  "final_loss": 0.18070478818845004,
+  "peak_vram_gb": 10.885847091674805,
+  "train_seconds": 2620.1705415670003,
+  "audit": {
+    "tensors": 482,
+    "params": 19176192,
+    "encoder_tensors": 198,
+    "encoder_params": 3428352,
+    "encoder_lora_b_l2": 1.9127978801250385,
+    "lm_tensors": 284,
+    "lm_params": 15747840,
+    "lm_lora_b_l2": 5.228696733855054,
+    "non_lora": [],
+    "forbidden_part_tensors": [],
+    "non_finite": []
+  }
+}

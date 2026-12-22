@@ -1,0 +1,1564 @@
+{
+  "sources": {
+    "massive_ar": {
+      "asr_metrics": {
+        "cohere": {
+          "n": 300,
+          "wer": 0.23841059602649006,
+          "cer": 0.1536877332990089,
+          "ci_low": 0.18874601924459816,
+          "ci_high": 0.29524599695858306,
+          "n_slot_bearing": 207,
+          "slot_value_recall_in_asr": 0.7212543554006968,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.6473429951690821,
+            "ci_low": 0.5794334690478393,
+            "ci_high": 0.7247730692684821,
+            "n": 207,
+            "n_speakers": 36
+          }
+        },
+        "lfm3_base": {
+          "n": 300,
+          "wer": 0.786092715231788,
+          "cer": 0.4826876045823143,
+          "ci_low": 0.7510767541274856,
+          "ci_high": 0.8212880169923598,
+          "n_slot_bearing": 207,
+          "slot_value_recall_in_asr": 0.21254355400696864,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.17391304347826086,
+            "ci_low": 0.12933722476725285,
+            "ci_high": 0.21622953002263348,
+            "n": 207,
+            "n_speakers": 36
+          }
+        },
+        "lfm3_s2a": {
+          "n": 300,
+          "wer": 0.7350993377483444,
+          "cer": 0.42875530956365043,
+          "ci_low": 0.6986516544619511,
+          "ci_high": 0.770982806862057,
+          "n_slot_bearing": 207,
+          "slot_value_recall_in_asr": 0.24738675958188153,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.1932367149758454,
+            "ci_low": 0.14215624066885638,
+            "ci_high": 0.24365797913983384,
+            "n": 207,
+            "n_speakers": 36
+          }
+        }
+      },
+      "pairings": {
+        "s2a__vs__lfm3_s2a_asr": {
+          "tool_system": "s2a",
+          "asr_system": "lfm3_s2a",
+          "n_all": 300,
+          "n_slot_bearing": 207,
+          "n_slot_free": 93,
+          "slot_bearing_tool_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 22,
+              "Q2_asr_mangled_tool_ok": 71,
+              "Q3_asr_ok_tool_fail": 18,
+              "Q4_asr_mangled_tool_fail": 96
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.10628019323671498,
+              "Q2_asr_mangled_tool_ok": 0.34299516908212563,
+              "Q3_asr_ok_tool_fail": 0.08695652173913043,
+              "Q4_asr_mangled_tool_fail": 0.463768115942029
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.55,
+              "ci_low": 0.41025641025641024,
+              "ci_high": 0.6857142857142857,
+              "n": 40,
+              "n_speakers": 26
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.4251497005988024,
+              "ci_low": 0.3503175717010328,
+              "ci_high": 0.5,
+              "n": 167,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 5,
+              "Q2_asr_mangled_tool_ok": 1,
+              "Q3_asr_ok_tool_fail": 35,
+              "Q4_asr_mangled_tool_fail": 166
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.024154589371980676,
+              "Q2_asr_mangled_tool_ok": 0.004830917874396135,
+              "Q3_asr_ok_tool_fail": 0.16908212560386474,
+              "Q4_asr_mangled_tool_fail": 0.8019323671497585
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.125,
+              "ci_low": 0.02857142857142857,
+              "ci_high": 0.22857142857142856,
+              "n": 40,
+              "n_speakers": 26
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.005988023952095809,
+              "ci_low": 0.0,
+              "ci_high": 0.0189873417721519,
+              "n": 167,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 11,
+            "perfect_asr_tool_acc": {
+              "mean": 0.45454545454545453,
+              "ci_low": 0.2,
+              "ci_high": 0.6924999999999998,
+              "n": 11,
+              "n_speakers": 9
+            },
+            "filler_only_asr_err_n": 29,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.5862068965517241,
+              "ci_low": 0.4230769230769231,
+              "ci_high": 0.7421370967741934,
+              "n": 29,
+              "n_speakers": 25
+            },
+            "slot_mangled_asr_err_n": 167,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.4251497005988024,
+              "ci_low": 0.3503175717010328,
+              "ci_high": 0.5,
+              "n": 167,
+              "n_speakers": 36
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.005988023952095809,
+              "ci_low": 0.0,
+              "ci_high": 0.0189873417721519,
+              "n": 167,
+              "n_speakers": 36
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.40860215053763443,
+            "ci_low": 0.32689606741573035,
+            "ci_high": 0.49397944720056697,
+            "n": 93,
+            "n_speakers": 34
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.4065934065934066,
+            "ci_low": 0.31866883116883116,
+            "ci_high": 0.4939860565858941,
+            "n": 91,
+            "n_speakers": 34
+          }
+        },
+        "s2a__vs__lfm3_base_asr": {
+          "tool_system": "s2a",
+          "asr_system": "lfm3_base",
+          "n_all": 300,
+          "n_slot_bearing": 207,
+          "n_slot_free": 93,
+          "slot_bearing_tool_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 15,
+              "Q2_asr_mangled_tool_ok": 78,
+              "Q3_asr_ok_tool_fail": 21,
+              "Q4_asr_mangled_tool_fail": 93
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.07246376811594203,
+              "Q2_asr_mangled_tool_ok": 0.37681159420289856,
+              "Q3_asr_ok_tool_fail": 0.10144927536231885,
+              "Q4_asr_mangled_tool_fail": 0.4492753623188406
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.4166666666666667,
+              "ci_low": 0.24242424242424243,
+              "ci_high": 0.575,
+              "n": 36,
+              "n_speakers": 24
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.45614035087719296,
+              "ci_low": 0.3749817251461988,
+              "ci_high": 0.5349044850498338,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 5,
+              "Q2_asr_mangled_tool_ok": 1,
+              "Q3_asr_ok_tool_fail": 31,
+              "Q4_asr_mangled_tool_fail": 170
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.024154589371980676,
+              "Q2_asr_mangled_tool_ok": 0.004830917874396135,
+              "Q3_asr_ok_tool_fail": 0.1497584541062802,
+              "Q4_asr_mangled_tool_fail": 0.821256038647343
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.1388888888888889,
+              "ci_low": 0.03125,
+              "ci_high": 0.2581918505942274,
+              "n": 36,
+              "n_speakers": 24
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.005847953216374269,
+              "ci_low": 0.0,
+              "ci_high": 0.018075027382256293,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 9,
+            "perfect_asr_tool_acc": {
+              "mean": 0.3333333333333333,
+              "ci_low": 0.1111111111111111,
+              "ci_high": 0.625,
+              "n": 9,
+              "n_speakers": 8
+            },
+            "filler_only_asr_err_n": 27,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.4444444444444444,
+              "ci_low": 0.25,
+              "ci_high": 0.64,
+              "n": 27,
+              "n_speakers": 22
+            },
+            "slot_mangled_asr_err_n": 171,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.45614035087719296,
+              "ci_low": 0.3749817251461988,
+              "ci_high": 0.5349044850498338,
+              "n": 171,
+              "n_speakers": 36
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.005847953216374269,
+              "ci_low": 0.0,
+              "ci_high": 0.018075027382256293,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.40860215053763443,
+            "ci_low": 0.32689606741573035,
+            "ci_high": 0.49397944720056697,
+            "n": 93,
+            "n_speakers": 34
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.4065934065934066,
+            "ci_low": 0.31866883116883116,
+            "ci_high": 0.4939860565858941,
+            "n": 91,
+            "n_speakers": 34
+          }
+        },
+        "s2a__vs__cohere_asr": {
+          "tool_system": "s2a",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 207,
+          "n_slot_free": 93,
+          "slot_bearing_tool_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 62,
+              "Q2_asr_mangled_tool_ok": 31,
+              "Q3_asr_ok_tool_fail": 72,
+              "Q4_asr_mangled_tool_fail": 42
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.2995169082125604,
+              "Q2_asr_mangled_tool_ok": 0.1497584541062802,
+              "Q3_asr_ok_tool_fail": 0.34782608695652173,
+              "Q4_asr_mangled_tool_fail": 0.2028985507246377
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.4626865671641791,
+              "ci_low": 0.3833244680851064,
+              "ci_high": 0.5426567239635995,
+              "n": 134,
+              "n_speakers": 36
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.4246575342465753,
+              "ci_low": 0.31078701941377995,
+              "ci_high": 0.5384868421052631,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 4,
+              "Q2_asr_mangled_tool_ok": 2,
+              "Q3_asr_ok_tool_fail": 130,
+              "Q4_asr_mangled_tool_fail": 71
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.01932367149758454,
+              "Q2_asr_mangled_tool_ok": 0.00966183574879227,
+              "Q3_asr_ok_tool_fail": 0.6280193236714976,
+              "Q4_asr_mangled_tool_fail": 0.34299516908212563
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.029850746268656716,
+              "ci_low": 0.007142857142857143,
+              "ci_high": 0.058823529411764705,
+              "n": 134,
+              "n_speakers": 36
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0273972602739726,
+              "ci_low": 0.0,
+              "ci_high": 0.06756756756756757,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 95,
+            "perfect_asr_tool_acc": {
+              "mean": 0.49473684210526314,
+              "ci_low": 0.3917525773195876,
+              "ci_high": 0.6173518518518517,
+              "n": 95,
+              "n_speakers": 33
+            },
+            "filler_only_asr_err_n": 39,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.38461538461538464,
+              "ci_low": 0.20586349924585218,
+              "ci_high": 0.525,
+              "n": 39,
+              "n_speakers": 25
+            },
+            "slot_mangled_asr_err_n": 73,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.4246575342465753,
+              "ci_low": 0.31078701941377995,
+              "ci_high": 0.5384868421052631,
+              "n": 73,
+              "n_speakers": 28
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0273972602739726,
+              "ci_low": 0.0,
+              "ci_high": 0.06756756756756757,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.40860215053763443,
+            "ci_low": 0.32689606741573035,
+            "ci_high": 0.49397944720056697,
+            "n": 93,
+            "n_speakers": 34
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.5238095238095238,
+            "ci_low": 0.4090198863636364,
+            "ci_high": 0.6470588235294118,
+            "n": 42,
+            "n_speakers": 22
+          }
+        },
+        "cascade_ft__vs__cohere_asr": {
+          "tool_system": "cascade_ft",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 207,
+          "n_slot_free": 93,
+          "slot_bearing_tool_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 111,
+              "Q2_asr_mangled_tool_ok": 46,
+              "Q3_asr_ok_tool_fail": 23,
+              "Q4_asr_mangled_tool_fail": 27
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.5362318840579711,
+              "Q2_asr_mangled_tool_ok": 0.2222222222222222,
+              "Q3_asr_ok_tool_fail": 0.1111111111111111,
+              "Q4_asr_mangled_tool_fail": 0.13043478260869565
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.8283582089552238,
+              "ci_low": 0.7562355376933382,
+              "ci_high": 0.8903225806451613,
+              "n": 134,
+              "n_speakers": 36
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.6301369863013698,
+              "ci_low": 0.5135046230440967,
+              "ci_high": 0.746268656716418,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 47,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 87,
+              "Q4_asr_mangled_tool_fail": 73
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.22705314009661837,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.42028985507246375,
+              "Q4_asr_mangled_tool_fail": 0.3526570048309179
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.35074626865671643,
+              "ci_low": 0.27082941729323307,
+              "ci_high": 0.4318181818181818,
+              "n": 134,
+              "n_speakers": 36
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 95,
+            "perfect_asr_tool_acc": {
+              "mean": 0.8210526315789474,
+              "ci_low": 0.75,
+              "ci_high": 0.8933404255319148,
+              "n": 95,
+              "n_speakers": 33
+            },
+            "filler_only_asr_err_n": 39,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.8461538461538461,
+              "ci_low": 0.7072812051649928,
+              "ci_high": 0.953514799154334,
+              "n": 39,
+              "n_speakers": 25
+            },
+            "slot_mangled_asr_err_n": 73,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.6301369863013698,
+              "ci_low": 0.5135046230440967,
+              "ci_high": 0.746268656716418,
+              "n": 73,
+              "n_speakers": 28
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 73,
+              "n_speakers": 28
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.6666666666666666,
+            "ci_low": 0.5578648941942485,
+            "ci_high": 0.7813210227272727,
+            "n": 93,
+            "n_speakers": 34
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.6428571428571429,
+            "ci_low": 0.4807291666666667,
+            "ci_high": 0.8484848484848485,
+            "n": 42,
+            "n_speakers": 22
+          }
+        },
+        "cascade_lfm3__vs__lfm3_base_asr": {
+          "tool_system": "cascade_lfm3",
+          "asr_system": "lfm3_base",
+          "n_all": 300,
+          "n_slot_bearing": 207,
+          "n_slot_free": 93,
+          "slot_bearing_tool_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 22,
+              "Q2_asr_mangled_tool_ok": 70,
+              "Q3_asr_ok_tool_fail": 14,
+              "Q4_asr_mangled_tool_fail": 101
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.10628019323671498,
+              "Q2_asr_mangled_tool_ok": 0.33816425120772947,
+              "Q3_asr_ok_tool_fail": 0.06763285024154589,
+              "Q4_asr_mangled_tool_fail": 0.48792270531400966
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.6111111111111112,
+              "ci_low": 0.4239304812834225,
+              "ci_high": 0.7647058823529411,
+              "n": 36,
+              "n_speakers": 24
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.4093567251461988,
+              "ci_low": 0.34883056478405317,
+              "ci_high": 0.4770180250783699,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 207,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 16,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 20,
+              "Q4_asr_mangled_tool_fail": 171
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.07729468599033816,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.0966183574879227,
+              "Q4_asr_mangled_tool_fail": 0.8260869565217391
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.4444444444444444,
+              "ci_low": 0.2856227106227106,
+              "ci_high": 0.5898437499999999,
+              "n": 36,
+              "n_speakers": 24
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 9,
+            "perfect_asr_tool_acc": {
+              "mean": 0.7777777777777778,
+              "ci_low": 0.4444444444444444,
+              "ci_high": 1.0,
+              "n": 9,
+              "n_speakers": 8
+            },
+            "filler_only_asr_err_n": 27,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.5555555555555556,
+              "ci_low": 0.33303571428571427,
+              "ci_high": 0.7586206896551724,
+              "n": 27,
+              "n_speakers": 22
+            },
+            "slot_mangled_asr_err_n": 171,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.4093567251461988,
+              "ci_low": 0.34883056478405317,
+              "ci_high": 0.4770180250783699,
+              "n": 171,
+              "n_speakers": 36
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 171,
+              "n_speakers": 36
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.40860215053763443,
+            "ci_low": 0.30337078651685395,
+            "ci_high": 0.5,
+            "n": 93,
+            "n_speakers": 34
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.4065934065934066,
+            "ci_low": 0.3,
+            "ci_high": 0.5046904833685056,
+            "n": 91,
+            "n_speakers": 34
+          }
+        }
+      },
+      "paired_mangled_comparisons": {
+        "s2a_minus_cascade_ft_on_cohere_slot_mangled": {
+          "tool_correct": {
+            "delta": -0.2054794520547945,
+            "ci_low": -0.388963963963964,
+            "ci_high": -0.014705882352941176,
+            "p_value": 0.042,
+            "n": 73
+          },
+          "exact_call": {
+            "delta": 0.0273972602739726,
+            "ci_low": 0.0,
+            "ci_high": 0.06756756756756757,
+            "p_value": 0.242,
+            "n": 73
+          }
+        },
+        "s2a_minus_cascade_lfm3_on_lfm3_base_slot_mangled": {
+          "tool_correct": {
+            "delta": 0.04678362573099415,
+            "ci_low": -0.0424505928853755,
+            "ci_high": 0.1345145840060273,
+            "p_value": 0.35,
+            "n": 171
+          },
+          "exact_call": {
+            "delta": 0.005847953216374269,
+            "ci_low": 0.0,
+            "ci_high": 0.018075027382256293,
+            "p_value": 0.734,
+            "n": 171
+          }
+        }
+      }
+    },
+    "slurp_tn": {
+      "asr_metrics": {
+        "cohere": {
+          "n": 300,
+          "wer": 0.6594960049170252,
+          "cer": 0.3654437869822485,
+          "ci_low": 0.5907363261991764,
+          "ci_high": 0.7314150842597517,
+          "n_slot_bearing": 171,
+          "slot_value_recall_in_asr": 0.32751091703056767,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.28654970760233917,
+            "ci_low": 0.23727698483496878,
+            "ci_high": 0.33544405879951,
+            "n": 171,
+            "n_speakers": 11
+          }
+        },
+        "lfm3_base": {
+          "n": 300,
+          "wer": 1.0147510755992624,
+          "cer": 0.6938461538461539,
+          "ci_low": 0.9668023247333395,
+          "ci_high": 1.0574655359205805,
+          "n_slot_bearing": 171,
+          "slot_value_recall_in_asr": 0.07860262008733625,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.05263157894736842,
+            "ci_low": 0.012987012987012988,
+            "ci_high": 0.10588235294117647,
+            "n": 171,
+            "n_speakers": 11
+          }
+        },
+        "lfm3_s2a": {
+          "n": 300,
+          "wer": 0.9661954517516902,
+          "cer": 0.60698224852071,
+          "ci_low": 0.931026519073027,
+          "ci_high": 1.0006064950586533,
+          "n_slot_bearing": 171,
+          "slot_value_recall_in_asr": 0.09170305676855896,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.07602339181286549,
+            "ci_low": 0.040925794215267895,
+            "ci_high": 0.1243114406779661,
+            "n": 171,
+            "n_speakers": 11
+          }
+        }
+      },
+      "pairings": {
+        "s2a__vs__lfm3_s2a_asr": {
+          "tool_system": "s2a",
+          "asr_system": "lfm3_s2a",
+          "n_all": 300,
+          "n_slot_bearing": 171,
+          "n_slot_free": 129,
+          "slot_bearing_tool_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 11,
+              "Q2_asr_mangled_tool_ok": 88,
+              "Q3_asr_ok_tool_fail": 2,
+              "Q4_asr_mangled_tool_fail": 70
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.06432748538011696,
+              "Q2_asr_mangled_tool_ok": 0.5146198830409356,
+              "Q3_asr_ok_tool_fail": 0.011695906432748537,
+              "Q4_asr_mangled_tool_fail": 0.4093567251461988
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.8461538461538461,
+              "ci_low": 0.5,
+              "ci_high": 1.0,
+              "n": 13,
+              "n_speakers": 8
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.5569620253164557,
+              "ci_low": 0.48248048741637467,
+              "ci_high": 0.6341731860714833,
+              "n": 158,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 2,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 11,
+              "Q4_asr_mangled_tool_fail": 158
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.011695906432748537,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.06432748538011696,
+              "Q4_asr_mangled_tool_fail": 0.9239766081871345
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.15384615384615385,
+              "ci_low": 0.0,
+              "ci_high": 0.45454545454545453,
+              "n": 13,
+              "n_speakers": 8
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 158,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 0,
+            "perfect_asr_tool_acc": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n": 0,
+              "n_speakers": 0
+            },
+            "filler_only_asr_err_n": 13,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.8461538461538461,
+              "ci_low": 0.5,
+              "ci_high": 1.0,
+              "n": 13,
+              "n_speakers": 8
+            },
+            "slot_mangled_asr_err_n": 158,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.5569620253164557,
+              "ci_low": 0.48248048741637467,
+              "ci_high": 0.6341731860714833,
+              "n": 158,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 158,
+              "n_speakers": 11
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.7054263565891473,
+            "ci_low": 0.5587952488687783,
+            "ci_high": 0.8095388788426763,
+            "n": 129,
+            "n_speakers": 11
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.7054263565891473,
+            "ci_low": 0.5587952488687783,
+            "ci_high": 0.8095388788426763,
+            "n": 129,
+            "n_speakers": 11
+          }
+        },
+        "s2a__vs__lfm3_base_asr": {
+          "tool_system": "s2a",
+          "asr_system": "lfm3_base",
+          "n_all": 300,
+          "n_slot_bearing": 171,
+          "n_slot_free": 129,
+          "slot_bearing_tool_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 7,
+              "Q2_asr_mangled_tool_ok": 92,
+              "Q3_asr_ok_tool_fail": 2,
+              "Q4_asr_mangled_tool_fail": 70
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.04093567251461988,
+              "Q2_asr_mangled_tool_ok": 0.5380116959064327,
+              "Q3_asr_ok_tool_fail": 0.011695906432748537,
+              "Q4_asr_mangled_tool_fail": 0.4093567251461988
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.7777777777777778,
+              "ci_low": 0.25,
+              "ci_high": 1.0,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.5679012345679012,
+              "ci_low": 0.4899328859060403,
+              "ci_high": 0.64741387283237,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 1,
+              "Q2_asr_mangled_tool_ok": 1,
+              "Q3_asr_ok_tool_fail": 8,
+              "Q4_asr_mangled_tool_fail": 161
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.005847953216374269,
+              "Q2_asr_mangled_tool_ok": 0.005847953216374269,
+              "Q3_asr_ok_tool_fail": 0.04678362573099415,
+              "Q4_asr_mangled_tool_fail": 0.9415204678362573
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.1111111111111111,
+              "ci_low": 0.0,
+              "ci_high": 0.5,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.006172839506172839,
+              "ci_low": 0.0,
+              "ci_high": 0.01910828025477707,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 0,
+            "perfect_asr_tool_acc": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n": 0,
+              "n_speakers": 0
+            },
+            "filler_only_asr_err_n": 9,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.7777777777777778,
+              "ci_low": 0.25,
+              "ci_high": 1.0,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "slot_mangled_asr_err_n": 162,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.5679012345679012,
+              "ci_low": 0.4899328859060403,
+              "ci_high": 0.64741387283237,
+              "n": 162,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.006172839506172839,
+              "ci_low": 0.0,
+              "ci_high": 0.01910828025477707,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.7054263565891473,
+            "ci_low": 0.5587952488687783,
+            "ci_high": 0.8095388788426763,
+            "n": 129,
+            "n_speakers": 11
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.7054263565891473,
+            "ci_low": 0.5587952488687783,
+            "ci_high": 0.8095388788426763,
+            "n": 129,
+            "n_speakers": 11
+          }
+        },
+        "s2a__vs__cohere_asr": {
+          "tool_system": "s2a",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 171,
+          "n_slot_free": 129,
+          "slot_bearing_tool_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 33,
+              "Q2_asr_mangled_tool_ok": 66,
+              "Q3_asr_ok_tool_fail": 16,
+              "Q4_asr_mangled_tool_fail": 56
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.19298245614035087,
+              "Q2_asr_mangled_tool_ok": 0.38596491228070173,
+              "Q3_asr_ok_tool_fail": 0.0935672514619883,
+              "Q4_asr_mangled_tool_fail": 0.32748538011695905
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.673469387755102,
+              "ci_low": 0.5434048178613395,
+              "ci_high": 0.8,
+              "n": 49,
+              "n_speakers": 11
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.5409836065573771,
+              "ci_low": 0.4671994535519126,
+              "ci_high": 0.6126274859765425,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 2,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 47,
+              "Q4_asr_mangled_tool_fail": 122
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.011695906432748537,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.27485380116959063,
+              "Q4_asr_mangled_tool_fail": 0.7134502923976608
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.04081632653061224,
+              "ci_low": 0.0,
+              "ci_high": 0.09618902439024388,
+              "n": 49,
+              "n_speakers": 11
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 2,
+            "perfect_asr_tool_acc": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n": 2,
+              "n_speakers": 1
+            },
+            "filler_only_asr_err_n": 47,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.6595744680851063,
+              "ci_low": 0.5262828947368421,
+              "ci_high": 0.7826863354037267,
+              "n": 47,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_n": 122,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.5409836065573771,
+              "ci_low": 0.4671994535519126,
+              "ci_high": 0.6126274859765425,
+              "n": 122,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.7054263565891473,
+            "ci_low": 0.5587952488687783,
+            "ci_high": 0.8095388788426763,
+            "n": 129,
+            "n_speakers": 11
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.7008547008547008,
+            "ci_low": 0.5546816986386138,
+            "ci_high": 0.8106060606060606,
+            "n": 117,
+            "n_speakers": 11
+          }
+        },
+        "cascade_ft__vs__cohere_asr": {
+          "tool_system": "cascade_ft",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 171,
+          "n_slot_free": 129,
+          "slot_bearing_tool_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 34,
+              "Q2_asr_mangled_tool_ok": 70,
+              "Q3_asr_ok_tool_fail": 15,
+              "Q4_asr_mangled_tool_fail": 52
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.19883040935672514,
+              "Q2_asr_mangled_tool_ok": 0.4093567251461988,
+              "Q3_asr_ok_tool_fail": 0.08771929824561403,
+              "Q4_asr_mangled_tool_fail": 0.30409356725146197
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.6938775510204082,
+              "ci_low": 0.5097946725860155,
+              "ci_high": 0.8666666666666667,
+              "n": 49,
+              "n_speakers": 11
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.5737704918032787,
+              "ci_low": 0.4645527559055118,
+              "ci_high": 0.6759325396825396,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 11,
+              "Q2_asr_mangled_tool_ok": 1,
+              "Q3_asr_ok_tool_fail": 38,
+              "Q4_asr_mangled_tool_fail": 121
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.06432748538011696,
+              "Q2_asr_mangled_tool_ok": 0.005847953216374269,
+              "Q3_asr_ok_tool_fail": 0.2222222222222222,
+              "Q4_asr_mangled_tool_fail": 0.7076023391812866
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.22448979591836735,
+              "ci_low": 0.10869565217391304,
+              "ci_high": 0.3488662790697674,
+              "n": 49,
+              "n_speakers": 11
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.00819672131147541,
+              "ci_low": 0.0,
+              "ci_high": 0.03009850206912628,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 2,
+            "perfect_asr_tool_acc": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n": 2,
+              "n_speakers": 1
+            },
+            "filler_only_asr_err_n": 47,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.6808510638297872,
+              "ci_low": 0.5,
+              "ci_high": 0.8536712398373983,
+              "n": 47,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_n": 122,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.5737704918032787,
+              "ci_low": 0.4645527559055118,
+              "ci_high": 0.6759325396825396,
+              "n": 122,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.00819672131147541,
+              "ci_low": 0.0,
+              "ci_high": 0.03009850206912628,
+              "n": 122,
+              "n_speakers": 11
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.6124031007751938,
+            "ci_low": 0.46017699115044247,
+            "ci_high": 0.7479053843759726,
+            "n": 129,
+            "n_speakers": 11
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.6239316239316239,
+            "ci_low": 0.46290849673202616,
+            "ci_high": 0.775025,
+            "n": 117,
+            "n_speakers": 11
+          }
+        },
+        "cascade_lfm3__vs__lfm3_base_asr": {
+          "tool_system": "cascade_lfm3",
+          "asr_system": "lfm3_base",
+          "n_all": 300,
+          "n_slot_bearing": 171,
+          "n_slot_free": 129,
+          "slot_bearing_tool_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 7,
+              "Q2_asr_mangled_tool_ok": 56,
+              "Q3_asr_ok_tool_fail": 2,
+              "Q4_asr_mangled_tool_fail": 106
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.04093567251461988,
+              "Q2_asr_mangled_tool_ok": 0.32748538011695905,
+              "Q3_asr_ok_tool_fail": 0.011695906432748537,
+              "Q4_asr_mangled_tool_fail": 0.6198830409356725
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.7777777777777778,
+              "ci_low": 0.25,
+              "ci_high": 1.0,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.345679012345679,
+              "ci_low": 0.2339035087719298,
+              "ci_high": 0.4580712365591398,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 171,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 5,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 4,
+              "Q4_asr_mangled_tool_fail": 162
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.029239766081871343,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.023391812865497075,
+              "Q4_asr_mangled_tool_fail": 0.9473684210526315
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.5555555555555556,
+              "ci_low": 0.125,
+              "ci_high": 0.875,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 0,
+            "perfect_asr_tool_acc": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n": 0,
+              "n_speakers": 0
+            },
+            "filler_only_asr_err_n": 9,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.7777777777777778,
+              "ci_low": 0.25,
+              "ci_high": 1.0,
+              "n": 9,
+              "n_speakers": 5
+            },
+            "slot_mangled_asr_err_n": 162,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.345679012345679,
+              "ci_low": 0.2339035087719298,
+              "ci_high": 0.4580712365591398,
+              "n": 162,
+              "n_speakers": 11
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 162,
+              "n_speakers": 11
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.5426356589147286,
+            "ci_low": 0.3608041237113402,
+            "ci_high": 0.6800068027210885,
+            "n": 129,
+            "n_speakers": 11
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.5426356589147286,
+            "ci_low": 0.3608041237113402,
+            "ci_high": 0.6800068027210885,
+            "n": 129,
+            "n_speakers": 11
+          }
+        }
+      },
+      "paired_mangled_comparisons": {
+        "s2a_minus_cascade_ft_on_cohere_slot_mangled": {
+          "tool_correct": {
+            "delta": -0.03278688524590164,
+            "ci_low": -0.1750109649122807,
+            "ci_high": 0.09919421487603304,
+            "p_value": 0.702,
+            "n": 122
+          },
+          "exact_call": {
+            "delta": -0.00819672131147541,
+            "ci_low": -0.0300985020691263,
+            "ci_high": 0.0,
+            "p_value": 0.702,
+            "n": 122
+          }
+        },
+        "s2a_minus_cascade_lfm3_on_lfm3_base_slot_mangled": {
+          "tool_correct": {
+            "delta": 0.2222222222222222,
+            "ci_low": 0.09025013269639066,
+            "ci_high": 0.33536986521181,
+            "p_value": 0.0,
+            "n": 162
+          },
+          "exact_call": {
+            "delta": 0.006172839506172839,
+            "ci_low": 0.0,
+            "ci_high": 0.01910828025477707,
+            "p_value": 0.708,
+            "n": 162
+          }
+        }
+      }
+    },
+    "slurp_en": {
+      "asr_metrics": {
+        "cohere": {
+          "n": 300,
+          "wer": 0.1375609756097561,
+          "cer": 0.07048671708357572,
+          "ci_low": 0.1136470685794842,
+          "ci_high": 0.15937733881756572,
+          "n_slot_bearing": 206,
+          "slot_value_recall_in_asr": 0.7602739726027398,
+          "all_slots_preserved_in_asr": {
+            "mean": 0.6990291262135923,
+            "ci_low": 0.6421477172958736,
+            "ci_high": 0.7546388888888889,
+            "n": 206,
+            "n_speakers": 100
+          }
+        }
+      },
+      "pairings": {
+        "s2a__vs__cohere_asr": {
+          "tool_system": "s2a",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 206,
+          "n_slot_free": 94,
+          "slot_bearing_tool_quadrants": {
+            "n": 206,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 121,
+              "Q2_asr_mangled_tool_ok": 56,
+              "Q3_asr_ok_tool_fail": 23,
+              "Q4_asr_mangled_tool_fail": 6
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.587378640776699,
+              "Q2_asr_mangled_tool_ok": 0.27184466019417475,
+              "Q3_asr_ok_tool_fail": 0.11165048543689321,
+              "Q4_asr_mangled_tool_fail": 0.02912621359223301
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.8402777777777778,
+              "ci_low": 0.7708192567567568,
+              "ci_high": 0.9015336637047163,
+              "n": 144,
+              "n_speakers": 91
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.9032258064516129,
+              "ci_low": 0.8214285714285714,
+              "ci_high": 0.967741935483871,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 206,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 49,
+              "Q2_asr_mangled_tool_ok": 8,
+              "Q3_asr_ok_tool_fail": 95,
+              "Q4_asr_mangled_tool_fail": 54
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.23786407766990292,
+              "Q2_asr_mangled_tool_ok": 0.038834951456310676,
+              "Q3_asr_ok_tool_fail": 0.46116504854368934,
+              "Q4_asr_mangled_tool_fail": 0.2621359223300971
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.3402777777777778,
+              "ci_low": 0.2582781456953642,
+              "ci_high": 0.4257004504504504,
+              "n": 144,
+              "n_speakers": 91
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.12903225806451613,
+              "ci_low": 0.05082627118644068,
+              "ci_high": 0.2153846153846154,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 100,
+            "perfect_asr_tool_acc": {
+              "mean": 0.88,
+              "ci_low": 0.8064433838051349,
+              "ci_high": 0.9400148514851484,
+              "n": 100,
+              "n_speakers": 72
+            },
+            "filler_only_asr_err_n": 44,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.75,
+              "ci_low": 0.6041666666666666,
+              "ci_high": 0.8837209302325582,
+              "n": 44,
+              "n_speakers": 37
+            },
+            "slot_mangled_asr_err_n": 62,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.9032258064516129,
+              "ci_low": 0.8214285714285714,
+              "ci_high": 0.967741935483871,
+              "n": 62,
+              "n_speakers": 53
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.12903225806451613,
+              "ci_low": 0.05082627118644068,
+              "ci_high": 0.2153846153846154,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.8936170212765957,
+            "ci_low": 0.8282746823069403,
+            "ci_high": 0.9494949494949495,
+            "n": 94,
+            "n_speakers": 66
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.8461538461538461,
+            "ci_low": 0.7222222222222222,
+            "ci_high": 0.95,
+            "n": 39,
+            "n_speakers": 36
+          }
+        },
+        "cascade_ft__vs__cohere_asr": {
+          "tool_system": "cascade_ft",
+          "asr_system": "cohere",
+          "n_all": 300,
+          "n_slot_bearing": 206,
+          "n_slot_free": 94,
+          "slot_bearing_tool_quadrants": {
+            "n": 206,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 125,
+              "Q2_asr_mangled_tool_ok": 51,
+              "Q3_asr_ok_tool_fail": 19,
+              "Q4_asr_mangled_tool_fail": 11
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.6067961165048543,
+              "Q2_asr_mangled_tool_ok": 0.24757281553398058,
+              "Q3_asr_ok_tool_fail": 0.09223300970873786,
+              "Q4_asr_mangled_tool_fail": 0.05339805825242718
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.8680555555555556,
+              "ci_low": 0.8068965517241379,
+              "ci_high": 0.9200132450331127,
+              "n": 144,
+              "n_speakers": 91
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.8225806451612904,
+              "ci_low": 0.7333098591549295,
+              "ci_high": 0.9123185117967332,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_bearing_exact_quadrants": {
+            "n": 206,
+            "counts": {
+              "Q1_asr_ok_tool_ok": 69,
+              "Q2_asr_mangled_tool_ok": 0,
+              "Q3_asr_ok_tool_fail": 75,
+              "Q4_asr_mangled_tool_fail": 62
+            },
+            "rates": {
+              "Q1_asr_ok_tool_ok": 0.33495145631067963,
+              "Q2_asr_mangled_tool_ok": 0.0,
+              "Q3_asr_ok_tool_fail": 0.3640776699029126,
+              "Q4_asr_mangled_tool_fail": 0.30097087378640774
+            },
+            "p_ok_given_asr_slot_preserved": {
+              "mean": 0.4791666666666667,
+              "ci_low": 0.40816326530612246,
+              "ci_high": 0.5547457754224577,
+              "n": 144,
+              "n_speakers": 91
+            },
+            "p_ok_given_asr_slot_mangled": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_bearing_error_decomposition": {
+            "perfect_asr_n": 100,
+            "perfect_asr_tool_acc": {
+              "mean": 0.9,
+              "ci_low": 0.8332943925233646,
+              "ci_high": 0.9578947368421052,
+              "n": 100,
+              "n_speakers": 72
+            },
+            "filler_only_asr_err_n": 44,
+            "filler_only_asr_err_tool_acc": {
+              "mean": 0.7954545454545454,
+              "ci_low": 0.6817940038684719,
+              "ci_high": 0.9090909090909091,
+              "n": 44,
+              "n_speakers": 37
+            },
+            "slot_mangled_asr_err_n": 62,
+            "slot_mangled_asr_err_tool_acc": {
+              "mean": 0.8225806451612904,
+              "ci_low": 0.7333098591549295,
+              "ci_high": 0.9123185117967332,
+              "n": 62,
+              "n_speakers": 53
+            },
+            "slot_mangled_asr_err_exact_acc": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 62,
+              "n_speakers": 53
+            }
+          },
+          "slot_free_tool_acc": {
+            "mean": 0.8936170212765957,
+            "ci_low": 0.8260869565217391,
+            "ci_high": 0.9505071830712483,
+            "n": 94,
+            "n_speakers": 66
+          },
+          "slot_free_wer_gt0_tool_acc": {
+            "mean": 0.8461538461538461,
+            "ci_low": 0.7297297297297297,
+            "ci_high": 0.95,
+            "n": 39,
+            "n_speakers": 36
+          }
+        }
+      },
+      "paired_mangled_comparisons": {
+        "s2a_minus_cascade_ft_on_cohere_slot_mangled": {
+          "tool_correct": {
+            "delta": 0.08064516129032258,
+            "ci_low": 0.0,
+            "ci_high": 0.1618189488910318,
+            "p_value": 0.094,
+            "n": 62
+          },
+          "exact_call": {
+            "delta": 0.12903225806451613,
+            "ci_low": 0.05082627118644068,
+            "ci_high": 0.2153846153846154,
+            "p_value": 0.002,
+            "n": 62
+          }
+        }
+      }
+    }
+  }
+}

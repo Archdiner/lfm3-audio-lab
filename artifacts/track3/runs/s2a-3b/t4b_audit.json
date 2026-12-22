@@ -1,0 +1,13 @@
+{
+  "tensors": 482,
+  "params": 19176192,
+  "encoder_tensors": 198,
+  "encoder_params": 3428352,
+  "encoder_lora_b_l2": 1.9127978801250385,
+  "lm_tensors": 284,
+  "lm_params": 15747840,
+  "lm_lora_b_l2": 5.228696733855054,
+  "non_lora": [],
+  "forbidden_part_tensors": [],
+  "non_finite": []
+}
