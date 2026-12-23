@@ -25,9 +25,10 @@ from lfm3_lab.eval.tool_xml import ToolCall, parse_tool_output, schema_errors
 from lfm3_lab.eval.track3_stats import paired_delta, rate_ci
 
 REPO = Path(__file__).resolve().parents[1]
-AUDIOFC_PARQUET = Path(
-    "/Users/asadr/.cache/huggingface/hub/datasets--LiquidAI--audio-fc/snapshots/"
-    "960a9181620488a1770e61376643aef218ee9f41/data/v1.0.parquet"
+AUDIOFC_PARQUET = (
+    Path.home()
+    / ".cache/huggingface/hub/datasets--LiquidAI--audio-fc/snapshots"
+    / "960a9181620488a1770e61376643aef218ee9f41/data/v1.0.parquet"
 )
 AUDIOFC_COLUMNS = [
     "id",

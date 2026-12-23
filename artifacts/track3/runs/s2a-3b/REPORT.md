@@ -36,8 +36,10 @@ the pre-registered Track 3B/4 diagnostic plan:
   start + **`$0.3089`** RTX 4080 run completing all of `oracle_ft`/`cascade_ft`, `FLEURS ar_eg`, and
   `alpha ∈ {0.5, 0.7}` merge sweep + **`$0.6694`** RTX 4080 run `s2a-b3-t4b` covering B3
   `cascade_lfm3`, H2 quadrants, T4b train/eval and `alpha ∈ {0.3, 0.5}` merge sweep). Clean
-  single-pass cost for full 3B + all controls is **`~$1.61`**. `barge ls` confirms **`0` active
-  boxes**.
+  single-pass cost for full 3B + all controls is **`$1.6108`** (`$0.9414` 3B + `$0.6694` B3/H2/T4b).
+  *(Ledger footnote: `$2.2706` covers all booted boxes; including the failed container-start attempt
+  `s2a-3b-ctrl2` at `$0.0926`, gross billed Track 3B + Track 4 spend is **`$2.3632`**.)* `barge ls`
+  confirms **`0` active boxes**.
 
 ---
 

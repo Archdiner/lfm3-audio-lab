@@ -9,7 +9,7 @@
     "reused_existing_prep": true
   },
   "artifacts": {
-    "eval_lock": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/eval_lock.json"
+    "eval_lock": "artifacts/urdu/eval_lock.json"
   },
   "diagnosis": null
 }

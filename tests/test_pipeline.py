@@ -490,7 +490,7 @@ def test_preflight_invariants_untar_relative_audio_hydration_and_stage3_to_stage
     # (2) Relative audio path rejection & remote hydration with SHA-256 verification
     bad_row = ManifestRow(
         id="abs_1",
-        audio_path="/Users/asadr/Desktop/leak.wav",
+        audio_path="/tmp/leak.wav",
         audio_sha256="a" * 64,
         duration_s=1.0,
         split="test",

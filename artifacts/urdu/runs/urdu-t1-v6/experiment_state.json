@@ -1,7 +1,7 @@
 {
   "track": "track1_urdu_asr",
   "run_id": "urdu-t1-v6",
-  "eval_lock_path": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/eval_lock.json",
+  "eval_lock_path": "artifacts/urdu/eval_lock.json",
   "completed_stages": [
     "STAGE_0_PREP",
     "STAGE_1_BASELINE",
@@ -14,11 +14,11 @@
   "halted": false,
   "halt_reason": null,
   "stage_result_paths": {
-    "STAGE_0_PREP": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_0_prep/stage_result.json",
-    "STAGE_1_BASELINE": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_1_baseline/stage_result.json",
-    "STAGE_2_SMOKE": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_2_smoke/stage_result.json",
-    "STAGE_3_FULL_TRAIN": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_3_full_train/stage_result.json",
-    "STAGE_4_MERGE_AND_RETENTION": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_4_merge_and_retention/stage_result.json",
-    "STAGE_5_REPORT": "/Users/asadr/Desktop/lfm3-audio-lab/artifacts/urdu/runs/urdu-t1-v6/stage_5_report/stage_result.json"
+    "STAGE_0_PREP": "artifacts/urdu/runs/urdu-t1-v6/stage_0_prep/stage_result.json",
+    "STAGE_1_BASELINE": "artifacts/urdu/runs/urdu-t1-v6/stage_1_baseline/stage_result.json",
+    "STAGE_2_SMOKE": "artifacts/urdu/runs/urdu-t1-v6/stage_2_smoke/stage_result.json",
+    "STAGE_3_FULL_TRAIN": "artifacts/urdu/runs/urdu-t1-v6/stage_3_full_train/stage_result.json",
+    "STAGE_4_MERGE_AND_RETENTION": "artifacts/urdu/runs/urdu-t1-v6/stage_4_merge_and_retention/stage_result.json",
+    "STAGE_5_REPORT": "artifacts/urdu/runs/urdu-t1-v6/stage_5_report/stage_result.json"
   }
 }
